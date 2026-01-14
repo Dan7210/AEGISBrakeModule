@@ -37,9 +37,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.8,
-          "height": 1.27,
-          "width": 2.54
+          "drill": 0.0,
+          "height": 1.525,
+          "width": 0.7
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -52,7 +52,92 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "solder_mask_bridge|100108000|106611500|205e35ad-5c07-41a3-8bf3-d8074b360467|c3c32035-c03b-4c4d-a9bb-3519a78da4e4",
+          ""
+        ],
+        [
+          "solder_mask_bridge|100108000|106624000|205e35ad-5c07-41a3-8bf3-d8074b360467|113b1c85-3c86-4dd2-a0ab-ca67c43730cc",
+          ""
+        ],
+        [
+          "solder_mask_bridge|100245500|105124000|19a71c97-d00a-4311-a178-02896c506b0c|4a08138b-5681-4035-849b-6d6444bef5e2",
+          ""
+        ],
+        [
+          "solder_mask_bridge|100245500|105624000|8aa08da7-c926-47ac-98c9-e07987fe5b1b|19a71c97-d00a-4311-a178-02896c506b0c",
+          ""
+        ],
+        [
+          "solder_mask_bridge|100245500|105624000|8aa08da7-c926-47ac-98c9-e07987fe5b1b|4a08138b-5681-4035-849b-6d6444bef5e2",
+          ""
+        ],
+        [
+          "solder_mask_bridge|100245500|106624000|113b1c85-3c86-4dd2-a0ab-ca67c43730cc|c3c32035-c03b-4c4d-a9bb-3519a78da4e4",
+          ""
+        ],
+        [
+          "solder_mask_bridge|76644000|84837000|df39f023-bdc9-4afa-b989-7bb94a50629d|9936a275-41c2-44d2-b899-9b9d73d5e58c",
+          ""
+        ],
+        [
+          "solder_mask_bridge|76644000|85337000|9936a275-41c2-44d2-b899-9b9d73d5e58c|cbe81797-7a09-4053-a584-3f8a330d7034",
+          ""
+        ],
+        [
+          "solder_mask_bridge|76644000|85837000|cbe81797-7a09-4053-a584-3f8a330d7034|7094d516-97f4-48a9-83a5-9b4d242e5cd8",
+          ""
+        ],
+        [
+          "solder_mask_bridge|78114000|85097000|90965b85-2b28-4394-9c10-53fbf6f5f5b7|ed586a5b-36a4-415f-b292-18cc82f49b23",
+          ""
+        ],
+        [
+          "solder_mask_bridge|78114000|85597000|8d8ab3eb-aebd-4bd4-8005-ab178425242f|90965b85-2b28-4394-9c10-53fbf6f5f5b7",
+          ""
+        ],
+        [
+          "solder_mask_bridge|78114000|86097000|a2731c9a-63d0-440f-99fe-1df5a8c7d46e|8d8ab3eb-aebd-4bd4-8005-ab178425242f",
+          ""
+        ],
+        [
+          "solder_mask_bridge|98745500|105474000|fd89736e-301d-4288-a0ec-55470e36ef91|397cda62-07ad-4642-881a-120e1a6993f9",
+          ""
+        ],
+        [
+          "solder_mask_bridge|98745500|105974000|397cda62-07ad-4642-881a-120e1a6993f9|ecf59fd3-5ece-4d08-934f-7807f17a2505",
+          ""
+        ],
+        [
+          "solder_mask_bridge|98745500|106474000|ecf59fd3-5ece-4d08-934f-7807f17a2505|32550325-12c7-4bba-b32c-18762781f281",
+          ""
+        ],
+        [
+          "solder_mask_bridge|99120500|105474000|fd89736e-301d-4288-a0ec-55470e36ef91|5749f68a-6660-433d-8d18-2f3a7acc823e",
+          ""
+        ],
+        [
+          "solder_mask_bridge|99120500|105624000|397cda62-07ad-4642-881a-120e1a6993f9|5749f68a-6660-433d-8d18-2f3a7acc823e",
+          ""
+        ],
+        [
+          "solder_mask_bridge|99120500|106474000|ecf59fd3-5ece-4d08-934f-7807f17a2505|efcb1da8-96d0-4e40-bffc-f0aae51c00d1",
+          ""
+        ],
+        [
+          "solder_mask_bridge|99120500|106974000|32550325-12c7-4bba-b32c-18762781f281|efcb1da8-96d0-4e40-bffc-f0aae51c00d1",
+          ""
+        ],
+        [
+          "solder_mask_bridge|99608000|106986500|efcb1da8-96d0-4e40-bffc-f0aae51c00d1|205e35ad-5c07-41a3-8bf3-d8074b360467",
+          ""
+        ],
+        [
+          "solder_mask_bridge|99758000|105486500|4a08138b-5681-4035-849b-6d6444bef5e2|5749f68a-6660-433d-8d18-2f3a7acc823e",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -458,7 +543,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.127,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
