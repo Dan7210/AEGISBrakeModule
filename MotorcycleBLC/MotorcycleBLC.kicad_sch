@@ -8436,6 +8436,26 @@
 	)
 	(wire
 		(pts
+			(xy 300.99 105.41) (xy 309.88 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "214326c4-938b-49e8-9e90-926fb446931a")
+	)
+	(wire
+		(pts
+			(xy 299.72 107.95) (xy 309.88 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21ef7ef8-457c-459e-aafb-1116a274d84f")
+	)
+	(wire
+		(pts
 			(xy 274.32 71.12) (xy 273.05 71.12)
 		)
 		(stroke
@@ -9206,16 +9226,6 @@
 	)
 	(wire
 		(pts
-			(xy 299.72 107.95) (xy 309.88 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7eecd7c4-9e7a-4bb5-bca7-b7cdeafcd17e")
-	)
-	(wire
-		(pts
 			(xy 195.58 69.85) (xy 199.39 69.85)
 		)
 		(stroke
@@ -9693,16 +9703,6 @@
 			(type default)
 		)
 		(uuid "aacc9188-0dd0-428c-8164-541dabf52089")
-	)
-	(wire
-		(pts
-			(xy 299.72 105.41) (xy 309.88 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aaeeefd5-1cc3-4cf5-8818-980b55d6b884")
 	)
 	(wire
 		(pts
@@ -10564,6 +10564,16 @@
 		)
 		(uuid "2d2fc63d-6bb2-4fe0-bed4-0f4bf7f7d9b3")
 	)
+	(label "12V_1"
+		(at 27.94 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30934dd2-9d2a-407b-8a3f-4a89cdd43832")
+	)
 	(label "I2C_SCL"
 		(at 218.44 133.35 0)
 		(effects
@@ -10575,7 +10585,7 @@
 		(uuid "45ff9f3f-10aa-4e73-b75f-33b97242d71d")
 	)
 	(label "I2C_SDA"
-		(at 299.72 107.95 0)
+		(at 300.99 105.41 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10624,6 +10634,16 @@
 		)
 		(uuid "867d11e6-2c15-4b79-8256-271450336b7c")
 	)
+	(label "12V_2"
+		(at 57.15 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8ef0fcdc-a912-49f1-b3c5-870634d191c6")
+	)
 	(label "IO40"
 		(at 356.87 116.84 180)
 		(effects
@@ -10635,7 +10655,7 @@
 		(uuid "bccf6fb7-ce59-4415-acd4-305d53f28cb0")
 	)
 	(label "I2C_SCL"
-		(at 299.72 105.41 0)
+		(at 299.72 107.95 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14293,15 +14313,15 @@
 	(symbol
 		(lib_id "Device:R_Small")
 		(at 191.77 85.09 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "83ea8c37-3bbd-44e3-a76f-80d7e66a52cc")
 		(property "Reference" "R15"
-			(at 194.31 83.8199 0)
+			(at 189.23 83.8199 0)
 			(effects
 				(font
 					(size 1.016 1.016)
@@ -14310,7 +14330,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 194.31 86.3599 0)
+			(at 189.23 86.3599 0)
 			(effects
 				(font
 					(size 1.27 1.27)
