@@ -7,7 +7,7 @@
 	(title_block
 		(title "Motorcycle Brake Light Controller")
 		(date "2026-01-11")
-		(rev "0.1")
+		(rev "2")
 		(comment 4 "Author: Daniel Marquez")
 	)
 	(lib_symbols
