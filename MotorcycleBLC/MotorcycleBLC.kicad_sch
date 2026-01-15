@@ -10802,7 +10802,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "311-0.0ARCT-ND"
+		(property "Note" "Jumper for protection circuit - DNC"
 			(at 87.63 16.51 0)
 			(effects
 				(font
@@ -10811,7 +10811,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "Jumper for protection circuit - DNC"
+		(property "DKPN" "311-0.0ARCT-ND"
 			(at 87.63 16.51 0)
 			(effects
 				(font
@@ -11075,7 +11075,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "296-TPS2116DRLRTR-ND "
+		(property "Note" ""
 			(at 217.17 77.47 0)
 			(effects
 				(font
@@ -11084,7 +11084,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "296-TPS2116DRLRCT-ND"
 			(at 217.17 77.47 0)
 			(effects
 				(font
@@ -11248,7 +11248,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "311-215KCRCT-ND"
+		(property "Note" ""
 			(at 63.5 60.96 0)
 			(effects
 				(font
@@ -11257,7 +11257,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "311-215KCRCT-ND"
 			(at 63.5 60.96 0)
 			(effects
 				(font
@@ -11335,7 +11335,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "311-510KCRCT-ND"
+		(property "Note" ""
 			(at 69.85 53.34 0)
 			(effects
 				(font
@@ -11344,7 +11344,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "311-510KCRCT-ND"
 			(at 69.85 53.34 0)
 			(effects
 				(font
@@ -11423,7 +11423,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "1276-1764-1-ND"
+		(property "Note" "High quality capacitor (X5R or X7R)"
 			(at 364.49 53.34 0)
 			(effects
 				(font
@@ -11432,7 +11432,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "High quality capacitor (X5R or X7R)"
+		(property "DKPN" "1276-1764-1-ND"
 			(at 364.49 53.34 0)
 			(effects
 				(font
@@ -11650,7 +11650,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "L62501CT-ND"
+		(property "Note" ""
 			(at 251.46 77.47 0)
 			(effects
 				(font
@@ -11659,7 +11659,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "L62501CT-ND"
 			(at 251.46 77.47 0)
 			(effects
 				(font
@@ -11737,7 +11737,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "296-50511-2-ND "
+		(property "Note" ""
 			(at 50.8 60.96 0)
 			(effects
 				(font
@@ -11746,7 +11746,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "296-50511-1-ND"
 			(at 50.8 60.96 0)
 			(effects
 				(font
@@ -11904,7 +11904,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "P10ADCT-ND"
+		(property "Note" ""
 			(at 55.88 114.3 0)
 			(effects
 				(font
@@ -11913,7 +11913,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "P10ADCT-ND"
 			(at 55.88 114.3 0)
 			(effects
 				(font
@@ -12055,7 +12055,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "541-1.00KCCT-ND"
+		(property "Note" ""
 			(at 361.95 119.38 90)
 			(effects
 				(font
@@ -12064,7 +12064,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "541-1.00KCCT-ND"
 			(at 361.95 119.38 90)
 			(effects
 				(font
@@ -12143,7 +12143,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "478-KGM21AR71A105KUCT-ND"
+		(property "Note" ""
 			(at 289.56 59.69 0)
 			(effects
 				(font
@@ -12152,7 +12152,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "478-KGM21AR71A105KUCT-ND"
 			(at 289.56 59.69 0)
 			(effects
 				(font
@@ -12233,7 +12233,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "LTC4365CDDB#TRPBFTR-ND "
+		(property "Note" ""
 			(at 83.82 55.88 0)
 			(effects
 				(font
@@ -12242,7 +12242,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "LTC4365CDDB#TRPBFCT-ND"
 			(at 83.82 55.88 0)
 			(effects
 				(font
@@ -12341,7 +12341,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "541-2.74MCCT-ND "
+		(property "Note" ""
 			(at 63.5 53.34 0)
 			(effects
 				(font
@@ -12350,7 +12350,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "541-2.74MCCT-ND"
 			(at 63.5 53.34 0)
 			(effects
 				(font
@@ -12508,7 +12508,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "3502-MC3419TR-ND"
+		(property "Note" ""
 			(at 254 140.97 0)
 			(effects
 				(font
@@ -12517,7 +12517,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "3502-MC3419CT-ND"
 			(at 254 140.97 0)
 			(effects
 				(font
@@ -12626,7 +12626,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "277-1766-ND "
+		(property "Note" ""
 			(at 16.51 59.69 0)
 			(effects
 				(font
@@ -12635,7 +12635,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "277-1766-ND"
 			(at 16.51 59.69 0)
 			(effects
 				(font
@@ -12720,7 +12720,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "ERJ-P06J100V"
+		(property "Note" ""
 			(at 92.71 45.72 0)
 			(effects
 				(font
@@ -12729,7 +12729,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "P10ADCT-ND"
 			(at 92.71 45.72 0)
 			(effects
 				(font
@@ -12808,7 +12808,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "P200KDACT-ND"
+		(property "Note" ""
 			(at 162.56 130.81 0)
 			(effects
 				(font
@@ -12817,7 +12817,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "P200KDACT-ND"
 			(at 162.56 130.81 0)
 			(effects
 				(font
@@ -12896,7 +12896,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "P51KDACT-ND"
+		(property "Note" ""
 			(at 186.69 44.45 0)
 			(effects
 				(font
@@ -12905,7 +12905,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "P51KDACT-ND"
 			(at 186.69 44.45 0)
 			(effects
 				(font
@@ -13185,7 +13185,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "478-KGM21AR71A105KUCT-ND"
+		(property "Note" "High quality capacitor (X5R or X7R)"
 			(at 281.94 138.43 0)
 			(effects
 				(font
@@ -13194,7 +13194,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "High quality capacitor (X5R or X7R)"
+		(property "DKPN" "478-KGM21AR71A105KUCT-ND"
 			(at 281.94 138.43 0)
 			(effects
 				(font
@@ -13336,7 +13336,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "2223-TS02-66-43-BK-260-LCR-D-ND"
+		(property "Note" ""
 			(at 279.4 73.66 0)
 			(effects
 				(font
@@ -13345,7 +13345,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "2223-TS02-66-43-BK-260-LCR-D-ND"
 			(at 279.4 73.66 0)
 			(effects
 				(font
@@ -13428,7 +13428,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "P10ADCT-ND"
+		(property "Note" ""
 			(at 60.96 116.84 90)
 			(effects
 				(font
@@ -13437,7 +13437,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "P10ADCT-ND"
 			(at 60.96 116.84 90)
 			(effects
 				(font
@@ -13516,7 +13516,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "RMCF0805FT10K0CT-ND"
+		(property "Note" ""
 			(at 289.56 49.53 0)
 			(effects
 				(font
@@ -13525,7 +13525,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "RMCF0805FT10K0CT-ND"
 			(at 289.56 49.53 0)
 			(effects
 				(font
@@ -13603,7 +13603,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "P4.7KDACT-ND"
+		(property "Note" ""
 			(at 227.33 138.43 0)
 			(effects
 				(font
@@ -13612,7 +13612,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "P4.7KDACT-ND"
 			(at 227.33 138.43 0)
 			(effects
 				(font
@@ -13832,7 +13832,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "L62501CT-ND"
+		(property "Note" ""
 			(at 360.68 93.98 0)
 			(effects
 				(font
@@ -13841,7 +13841,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "L62501CT-ND"
 			(at 360.68 93.98 0)
 			(effects
 				(font
@@ -14050,7 +14050,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "2223-TS02-66-43-BK-260-LCR-D-ND"
+		(property "Note" ""
 			(at 279.4 53.34 0)
 			(effects
 				(font
@@ -14059,7 +14059,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "2223-TS02-66-43-BK-260-LCR-D-ND"
 			(at 279.4 53.34 0)
 			(effects
 				(font
@@ -14144,7 +14144,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "ESD7104MUTAGOSTR-ND "
+		(property "Note" ""
 			(at 77.47 119.38 0)
 			(effects
 				(font
@@ -14153,7 +14153,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "ESD7104MUTAGOSCT-ND"
 			(at 77.47 119.38 0)
 			(effects
 				(font
@@ -14253,7 +14253,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "308-1459-1-ND"
+		(property "Note" "Big shielded inductor"
 			(at 182.88 40.64 90)
 			(effects
 				(font
@@ -14262,7 +14262,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "Big shielded inductor"
+		(property "DKPN" "308-1459-1-ND"
 			(at 182.88 40.64 90)
 			(effects
 				(font
@@ -14341,7 +14341,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "541-84.5KCCT-ND"
+		(property "Note" ""
 			(at 63.5 72.39 0)
 			(effects
 				(font
@@ -14350,7 +14350,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "541-84.5KCCT-ND"
 			(at 63.5 72.39 0)
 			(effects
 				(font
@@ -14429,7 +14429,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "311-100KCRCT-ND"
+		(property "Note" ""
 			(at 191.77 85.09 0)
 			(effects
 				(font
@@ -14438,7 +14438,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "311-100KCRCT-ND"
 			(at 191.77 85.09 0)
 			(effects
 				(font
@@ -14583,7 +14583,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "478-KGM21AR71A105KUCT-ND"
+		(property "Note" "High quality capacitor (X5R or X7R)"
 			(at 354.33 53.34 0)
 			(effects
 				(font
@@ -14592,7 +14592,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "High quality capacitor (X5R or X7R)"
+		(property "DKPN" "478-KGM21AR71A105KUCT-ND"
 			(at 354.33 53.34 0)
 			(effects
 				(font
@@ -14668,7 +14668,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "2073-USB4105-GF-ATR-ND "
+		(property "Note" ""
 			(at 29.21 124.46 0)
 			(effects
 				(font
@@ -14677,7 +14677,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "2073-USB4105-GF-ACT-ND"
 			(at 29.21 124.46 0)
 			(effects
 				(font
@@ -14867,7 +14867,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "P200KDACT-ND"
+		(property "Note" ""
 			(at 191.77 76.2 0)
 			(effects
 				(font
@@ -14876,7 +14876,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "P200KDACT-ND"
 			(at 191.77 76.2 0)
 			(effects
 				(font
@@ -14956,7 +14956,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "SISB46DN-T1-GE3TR-ND "
+		(property "Note" ""
 			(at 73.66 38.1 0)
 			(effects
 				(font
@@ -14965,7 +14965,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "SISB46DN-T1-GE3CT-ND"
 			(at 73.66 38.1 0)
 			(effects
 				(font
@@ -15258,7 +15258,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "478-KGM21AR71A105KUCT-ND"
+		(property "Note" "High quality capacitor (X5R or X7R)"
 			(at 173.99 36.83 0)
 			(effects
 				(font
@@ -15267,7 +15267,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "High quality capacitor (X5R or X7R)"
+		(property "DKPN" "478-KGM21AR71A105KUCT-ND"
 			(at 173.99 36.83 0)
 			(effects
 				(font
@@ -15410,7 +15410,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "SF-0603FP300-2TR-ND"
+		(property "Note" ""
 			(at 38.1 48.26 90)
 			(effects
 				(font
@@ -15419,7 +15419,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "SF-0603FP300-2CT-ND"
 			(at 38.1 48.26 90)
 			(effects
 				(font
@@ -15497,7 +15497,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "478-KGM21AR71A105KUCT-ND"
+		(property "Note" ""
 			(at 294.64 77.47 0)
 			(effects
 				(font
@@ -15506,7 +15506,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "478-KGM21AR71A105KUCT-ND"
 			(at 294.64 77.47 0)
 			(effects
 				(font
@@ -15585,7 +15585,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "1276-1764-1-ND"
+		(property "Note" "High quality capacitor (X5R or X7R)"
 			(at 128.27 120.65 0)
 			(effects
 				(font
@@ -15594,7 +15594,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "High quality capacitor (X5R or X7R)"
+		(property "DKPN" "1276-1764-1-ND"
 			(at 128.27 120.65 0)
 			(effects
 				(font
@@ -15801,7 +15801,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "296-52607-2-ND "
+		(property "Note" ""
 			(at 153.67 41.91 0)
 			(effects
 				(font
@@ -15810,7 +15810,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "296-53047-1-ND"
 			(at 153.67 41.91 0)
 			(effects
 				(font
@@ -16033,7 +16033,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "490-GRM21BZ71A226ME15LCT-ND"
+		(property "Note" "Large, 10V capable capacitor - High quality capacitor (X5R or X7R)"
 			(at 199.39 44.45 0)
 			(effects
 				(font
@@ -16042,7 +16042,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "Large, 10V capable capacitor - High quality capacitor (X5R or X7R)"
+		(property "DKPN" "490-GRM21BZ71A226ME15LCT-ND"
 			(at 199.39 44.45 0)
 			(effects
 				(font
@@ -16121,7 +16121,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "490-1696-1-ND"
+		(property "Note" "High quality capacitor (X5R or X7R)"
 			(at 125.73 33.02 0)
 			(effects
 				(font
@@ -16130,7 +16130,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "High quality capacitor (X5R or X7R)"
+		(property "DKPN" "490-1696-1-ND"
 			(at 125.73 33.02 0)
 			(effects
 				(font
@@ -16209,7 +16209,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "RMCF0805FT22K1CT-ND"
+		(property "Note" ""
 			(at 186.69 52.07 0)
 			(effects
 				(font
@@ -16218,7 +16218,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "RMCF0805FT22K1CT-ND"
 			(at 186.69 52.07 0)
 			(effects
 				(font
@@ -16297,7 +16297,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "408-RG2012P-105-B-T5CT-ND"
+		(property "Note" ""
 			(at 162.56 120.65 0)
 			(effects
 				(font
@@ -16306,7 +16306,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "408-RG2012P-105-B-T5CT-ND"
 			(at 162.56 120.65 0)
 			(effects
 				(font
@@ -16583,7 +16583,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "1276-1764-1-ND"
+		(property "Note" "Large, 10V capable capacitor - High quality capacitor (X5R or X7R)"
 			(at 177.8 120.65 0)
 			(effects
 				(font
@@ -16592,7 +16592,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "Large, 10V capable capacitor - High quality capacitor (X5R or X7R)"
+		(property "DKPN" "1276-1764-1-ND"
 			(at 177.8 120.65 0)
 			(effects
 				(font
@@ -16800,7 +16800,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "5407-ESP32-S3-MINI-1-N8TR-ND "
+		(property "Note" ""
 			(at 325.12 80.01 0)
 			(effects
 				(font
@@ -16809,7 +16809,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "5407-ESP32-S3-MINI-1-N8CT-ND"
 			(at 325.12 80.01 0)
 			(effects
 				(font
@@ -17151,7 +17151,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "846-BV1HJ180EFJ-CE2TR-ND"
+		(property "Note" ""
 			(at 364.49 116.84 0)
 			(effects
 				(font
@@ -17160,7 +17160,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "846-BV1HJ180EFJ-CE2CT-ND"
 			(at 364.49 116.84 0)
 			(effects
 				(font
@@ -17259,7 +17259,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "P4.7KDACT-ND"
+		(property "Note" ""
 			(at 233.68 143.51 0)
 			(effects
 				(font
@@ -17268,7 +17268,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "P4.7KDACT-ND"
 			(at 233.68 143.51 0)
 			(effects
 				(font
@@ -17346,7 +17346,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "296-53047-2-ND"
+		(property "Note" ""
 			(at 146.05 116.84 0)
 			(effects
 				(font
@@ -17355,7 +17355,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "296-53047-1-ND"
 			(at 146.05 116.84 0)
 			(effects
 				(font
@@ -17579,7 +17579,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "RG20P100BCT-ND"
+		(property "Note" ""
 			(at 351.79 93.98 90)
 			(effects
 				(font
@@ -17588,7 +17588,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "RG20P100BCT-ND"
 			(at 351.79 93.98 90)
 			(effects
 				(font
@@ -17665,7 +17665,7 @@
 				(hide yes)
 			)
 		)
-		(property "DGKNM" "RG20P100BCT-ND"
+		(property "Note" ""
 			(at 242.57 77.47 90)
 			(effects
 				(font
@@ -17674,7 +17674,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" ""
+		(property "DKPN" "RG20P100BCT-ND"
 			(at 242.57 77.47 90)
 			(effects
 				(font
