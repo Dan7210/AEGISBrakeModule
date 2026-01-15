@@ -637,6 +637,17 @@
 			(uuid "e1cf5794-522e-49e6-90d6-ef465dece198")
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/0686F3000-01.stp"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
@@ -4903,6 +4914,17 @@
 			(uuid "db6ae3e1-b923-4885-ab83-6e187480c7a8")
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/ESD7104MUTAG.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
@@ -5429,7 +5451,7 @@
 			(effects
 				(font
 					(size 0.48 0.48)
-					(thickness 0.15)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -6175,6 +6197,17 @@
 			(uuid "5749f68a-6660-433d-8d18-2f3a7acc823e")
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/LGA-12 2x2mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
@@ -6952,6 +6985,17 @@
 			(uuid "2f5df75a-fff5-4d7e-a0c3-99057cfba3e3")
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/SISB46DN-T1-GE3.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
 		(layer "F.Cu")
@@ -7568,7 +7612,7 @@
 			)
 			(fill yes)
 			(layer "F.Mask")
-			(uuid "ffb18933-eb04-478d-ae60-992484e16ccd")
+			(uuid "40a128b6-47a0-48a8-a022-5bc8ec87c7d9")
 		)
 		(fp_line
 			(start -7.7 -12.775)
@@ -7578,7 +7622,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "85dca559-3490-48f0-a8eb-937e2c54a171")
+			(uuid "5c18689b-b3f0-4dc2-800c-ea31d47e49b5")
 		)
 		(fp_line
 			(start -7.7 -7.725)
@@ -7588,7 +7632,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "096808f3-f098-4dca-8a24-3d86ae6e3447")
+			(uuid "5c6b1a0b-8af0-40c7-91da-e03b24660dbc")
 		)
 		(fp_line
 			(start 7.7 -12.775)
@@ -7598,7 +7642,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "857437d9-f007-4340-b328-195e3def1624")
+			(uuid "f2e61960-b448-47a0-9c19-a39627d64d1a")
 		)
 		(fp_line
 			(start 7.7 7.725)
@@ -7608,7 +7652,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "044c4d0c-30dd-4219-88d7-a48f7c1fcf8a")
+			(uuid "797ba2b9-534f-4f81-866f-032301f9d56e")
 		)
 		(fp_circle
 			(center -8.45 -5.95)
@@ -7619,7 +7663,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "771fbc19-819d-4cb0-8bfb-32ad68364b52")
+			(uuid "2e688da9-d92b-45f7-88fd-1f3273d60989")
 		)
 		(fp_poly
 			(pts
@@ -7631,7 +7675,7 @@
 			)
 			(fill yes)
 			(layer "F.Paste")
-			(uuid "46c565fb-fa2c-44dc-926d-5bce37acec92")
+			(uuid "ca868e61-cd60-492c-9adf-6ca5a9e6b02e")
 		)
 		(fp_line
 			(start -7.95 -13.025)
@@ -7641,7 +7685,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "dd6e8d4e-e354-4cfa-814c-3e6ad4da4103")
+			(uuid "90f53496-6027-4857-ba1e-41e56c60a331")
 		)
 		(fp_line
 			(start -7.95 7.975)
@@ -7651,7 +7695,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "3be49087-07cc-495f-9d1b-7a04d5fe7e03")
+			(uuid "b53c03fd-99e1-4a45-84d8-07fc41ecc2dd")
 		)
 		(fp_line
 			(start 7.95 -13.025)
@@ -7661,7 +7705,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "d6588e7c-4baf-4aa8-9ca9-419c4fca08ad")
+			(uuid "dafcf8c1-0c45-4e9e-90c3-878f5297b863")
 		)
 		(fp_line
 			(start 7.95 7.975)
@@ -7671,7 +7715,7 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "c230ef0f-ac99-4ece-b35d-4a505dfa9396")
+			(uuid "c8335063-1f8b-47e7-998f-93a874909dc5")
 		)
 		(fp_line
 			(start -7.7 -12.775)
@@ -7681,7 +7725,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "c07f4f2a-e114-4e6c-aad6-0570c1e6d228")
+			(uuid "cbf5d273-7e24-4785-bdbc-f6766f8d988c")
 		)
 		(fp_line
 			(start -7.7 -7.725)
@@ -7691,7 +7735,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "e02280fd-cb50-48b2-b544-32f777b03f45")
+			(uuid "fcf0b9a2-11a6-4e34-a464-50ea8f8096a9")
 		)
 		(fp_line
 			(start -7.7 -7.725)
@@ -7701,7 +7745,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "3cc1153f-8559-4ceb-af39-672e85ab7317")
+			(uuid "1a32fb93-3671-4ae3-a2b9-b8909383fca4")
 		)
 		(fp_line
 			(start -7.7 7.725)
@@ -7711,7 +7755,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "5bfa99f7-29d7-49f1-9b58-f01f2c548f41")
+			(uuid "6ef4956a-dfe5-4613-b7cb-600dfc775c9f")
 		)
 		(fp_line
 			(start 7.7 -12.775)
@@ -7721,7 +7765,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "606533e2-b9d2-4463-aeca-93daf0361e8a")
+			(uuid "732edd50-a01f-430e-89d6-23e8d20b76d7")
 		)
 		(fp_line
 			(start 7.7 -7.725)
@@ -7731,7 +7775,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "7905b59a-9010-43a9-ae32-46776a3060de")
+			(uuid "2d9b4d95-79ed-4e02-8c0c-8eb2732ad13a")
 		)
 		(fp_line
 			(start 7.7 7.725)
@@ -7741,7 +7785,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "db097003-fa23-4445-b599-8e47f5c1e589")
+			(uuid "94f7305e-a36d-411d-b5d2-a28089b9ecbe")
 		)
 		(fp_circle
 			(center -8.45 -5.95)
@@ -7752,7 +7796,7 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "7cd823fd-c5a0-429c-bbfa-f6a7bffd1796")
+			(uuid "f9fb32ca-9dcd-4889-88d5-f87965a35315")
 		)
 		(pad "1" smd rect
 			(at -7 -5.95)
@@ -8500,7 +8544,7 @@
 			(net 0)
 			(net_name "")
 			(layer "F.Cu")
-			(uuid "e8ae3085-39e1-4f0e-acd8-3c04d723ab9c")
+			(uuid "06a900b0-150f-4f2d-803b-35e6a8a1260a")
 			(hatch full 0.508)
 			(connect_pads
 				(clearance 0)
@@ -8532,7 +8576,7 @@
 			(net 0)
 			(net_name "")
 			(layers "F.Cu" "B.Cu")
-			(uuid "a917cc81-09d8-42d8-806f-8cf7b8d0fc15")
+			(uuid "051736c3-afad-4c2d-9730-0159f8e525f0")
 			(hatch full 0.508)
 			(connect_pads
 				(clearance 0)
@@ -8564,7 +8608,7 @@
 			(net 0)
 			(net_name "")
 			(layer "B.Cu")
-			(uuid "3e1baab4-9b76-4d78-9e91-64a07ff74248")
+			(uuid "e3a6f5bb-de76-41fd-8af9-fe1d6ca9a7d5")
 			(hatch full 0.508)
 			(connect_pads
 				(clearance 0)
@@ -8593,6 +8637,17 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/ESP32_S3_MINI_1_N8/ESP32-S3-MINI-1-N8.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
@@ -9022,7 +9077,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "618d0863-aad5-4ebb-8499-431b76a1942a")
+			(uuid "0228d104-a598-4350-9056-aef2334f59be")
 		)
 		(fp_rect
 			(start -4 -3)
@@ -9033,7 +9088,7 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "0da7d360-291e-4bc0-a4a8-9fdc8a65585a")
+			(uuid "082d53c3-ccdc-4a04-9c51-7150ba4186e2")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 9 90)
@@ -9084,6 +9139,17 @@
 			(uuid "972c2696-3a28-4fc3-8f0a-543a66b460ed")
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/TS02-66-43-BK-260-LCR-D--3DModel-STEP-242080.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
@@ -9601,6 +9667,17 @@
 			(uuid "45294405-ab68-4610-97cf-79c06f663509")
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/LTC4365CDDB#TRPBF.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
 		(layer "F.Cu")
@@ -10972,6 +11049,17 @@
 			(uuid "df096737-0703-4368-bb56-462837d59fdb")
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/TPS560430XFDBVR.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "1_MyLibrary:SOIC127P600X100-9N"
 		(layer "F.Cu")
@@ -11314,15 +11402,15 @@
 			(uuid "08373552-6948-4abd-9b82-6a334432b2a5")
 		)
 		(embedded_fonts no)
-		(model "BV1HJ180EFJ-CE2.stp"
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/TPS2116DRLR--3DModel-STEP-510211.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
 			(scale
-				(xyz 1 1 1)
+				(xyz 3.5 3.5 3.5)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 -0 -90)
 			)
 		)
 	)
@@ -11940,6 +12028,17 @@
 			(uuid "ed586a5b-36a4-415f-b292-18cc82f49b23")
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/TPS2116DRLR--3DModel-STEP-510211.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
@@ -13204,7 +13303,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "553e8490-ebf2-4a80-9b11-47c740b86080")
+			(uuid "9b29383e-af7d-4fce-9b9a-2329f1c66f69")
 		)
 		(fp_rect
 			(start -4 -3)
@@ -13215,7 +13314,7 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "a2cc098a-339a-49fd-a7b1-74c117239575")
+			(uuid "ca57b62a-576c-4cd4-b21e-3359dd67e451")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 9 270)
@@ -13266,6 +13365,17 @@
 			(uuid "2cb366eb-f1e2-4d42-a93e-8609ed1a618b")
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/TS02-66-43-BK-260-LCR-D--3DModel-STEP-242080.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
@@ -13503,6 +13613,17 @@
 			(uuid "65093054-d9de-423a-969e-6d162edfcca1")
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/CDRH127NP-120MC.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 -0)
+			)
+		)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
@@ -13872,6 +13993,17 @@
 			(uuid "051a2fb6-bcf9-49be-95bc-25660446da90")
 		)
 		(embedded_fonts no)
+		(model "C:/Users/merky/OneDrive/Documents/KiCad Projects/MotoBikeLights/Imports/1988820.stp"
+			(offset
+				(xyz 124 69.5 -39)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 -0 90)
+			)
+		)
 	)
 	(footprint "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
 		(layer "F.Cu")
