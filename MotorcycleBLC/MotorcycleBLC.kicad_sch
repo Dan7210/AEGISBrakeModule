@@ -6,8 +6,8 @@
 	(paper "User" 419.989 190.5)
 	(title_block
 		(title "Motorcycle Brake Light Controller")
-		(date "2026-01-11")
-		(rev "3")
+		(date "2026-01-15")
+		(rev "1")
 		(comment 4 "Author: Daniel Marquez")
 	)
 	(lib_symbols

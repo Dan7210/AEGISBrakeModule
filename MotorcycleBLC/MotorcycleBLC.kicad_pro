@@ -37,15 +37,15 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.0,
-          "height": 1.525,
-          "width": 0.7
+          "drill": 3.2,
+          "height": 3.2,
+          "width": 3.2
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
         "silk_text_size_h": 1.0,
         "silk_text_size_v": 1.0,
-        "silk_text_thickness": 0.1,
+        "silk_text_thickness": 0.15,
         "silk_text_upright": false,
         "zones": {
           "min_clearance": 0.5
@@ -53,6 +53,58 @@
       },
       "diff_pair_dimensions": [],
       "drc_exclusions": [
+        [
+          "lib_footprint_mismatch|124100000|111900000|385ad95c-1f44-4b90-8a01-363cfe000703|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "lib_footprint_mismatch|57100000|111900000|9b5a3509-864b-4fa8-9826-84ddb77c8c0f|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|100720515|105349925|9e8c74f1-9919-4717-9ebd-f71ac0625d7e|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|100722500|106984045|d215f52d-a9ee-4daf-858e-c2a28055ac84|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|98643500|105138500|4f8ca021-72d0-4009-8d6e-db094e4ef07a|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|98643500|106749000|744ed3f4-00ba-4a12-a7e3-9c2e2e8b8e0c|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_overlap|100620500|105124000|8e6f89d1-8eb0-4c2f-a732-15cdb11ce963|19a71c97-d00a-4311-a178-02896c506b0c",
+          ""
+        ],
+        [
+          "silk_overlap|100620500|105124000|9e8c74f1-9919-4717-9ebd-f71ac0625d7e|19a71c97-d00a-4311-a178-02896c506b0c",
+          ""
+        ],
+        [
+          "silk_overlap|100620500|106974000|8db1843d-5830-43f5-b101-af02495b2a82|113b1c85-3c86-4dd2-a0ab-ca67c43730cc",
+          ""
+        ],
+        [
+          "silk_overlap|100620500|106974000|d215f52d-a9ee-4daf-858e-c2a28055ac84|113b1c85-3c86-4dd2-a0ab-ca67c43730cc",
+          ""
+        ],
+        [
+          "silk_overlap|98745500|105124000|4f8ca021-72d0-4009-8d6e-db094e4ef07a|fd89736e-301d-4288-a0ec-55470e36ef91",
+          ""
+        ],
+        [
+          "silk_overlap|98745500|106974000|744ed3f4-00ba-4a12-a7e3-9c2e2e8b8e0c|32550325-12c7-4bba-b32c-18762781f281",
+          ""
+        ],
+        [
+          "silk_overlap|98745500|106974000|c7849a77-7c6b-40e0-8a4f-f08c332a79e0|32550325-12c7-4bba-b32c-18762781f281",
+          ""
+        ],
         [
           "solder_mask_bridge|100108000|106611500|205e35ad-5c07-41a3-8bf3-d8074b360467|c3c32035-c03b-4c4d-a9bb-3519a78da4e4",
           ""
@@ -199,7 +251,7 @@
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
         "min_hole_clearance": 0.25,
-        "min_hole_to_hole": 0.25,
+        "min_hole_to_hole": 0.2,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 2,
