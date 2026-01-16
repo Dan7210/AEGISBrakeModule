@@ -15092,7 +15092,7 @@
 			(justify bottom)
 		)
 	)
-	(gr_text "12V AEGIS Module - Rev 1.0"
+	(gr_text "12V AEGIS Module - Rev 1.1"
 		(at 61.1 60.7 0)
 		(layer "F.SilkS")
 		(uuid "5f786ab0-45e1-43b2-8329-41a08fe4ef3f")
