@@ -38,6 +38,7 @@
 		(41 "User.2" user)
 		(43 "User.3" user)
 		(45 "User.4" user)
+		(49 "User.6" user)
 	)
 	(setup
 		(pad_to_mask_clearance 0)
@@ -15066,6 +15067,17 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "fa08c51a-7e3f-4130-a975-44e069b9c603")
+	)
+	(gr_rect
+		(start 51.1 54)
+		(end 130.1 117)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "User.6")
+		(uuid "ebc22562-d7c5-4843-a5e6-ca9bf8485a99")
 	)
 	(gr_text "Designed by Daniel Rafael Marquez"
 		(at 61.1 59 0)
