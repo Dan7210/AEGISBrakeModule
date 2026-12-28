@@ -15,8 +15,8 @@ This folder has the three files JLCPCB needs:
    - If one is out, step 3 will flag it as a shortage. Stop there and fix the design rather than leave a part off. U1, Q1, U3 and F1 are safety parts.
 2. **Optional re-check in KiCad 10.**
    - Open `MotorcycleBLC.kicad_pro`.
-   - Run DRC with *Test for parity between PCB and schematic* ticked. You should get 0 errors, 0 unconnected items and 1 warning.
-   - The warning is that J2's footprint differs from KiCad 10's library copy. KiCad 10 only renamed the USB shield pads from `S1` to `SH`. Do **not** "update footprint from library", or the shield pads will lose their connection to the symbol.
+   - Run ERC: expect 0 errors and 0 warnings.
+   - Run DRC with *Test for parity between PCB and schematic* ticked: expect 0 violations and 0 unconnected items.
    - If you change anything, regenerate the files (see the end of this guide).
 
 ## 1. Upload the Gerbers and set the PCB options

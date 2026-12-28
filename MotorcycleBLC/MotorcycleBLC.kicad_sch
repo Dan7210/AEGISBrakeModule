@@ -4031,7 +4031,7 @@
 							)
 						)
 					)
-					(number "S1"
+					(number "SH"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -10518,7 +10518,7 @@
 				)
 			)
 		)
-		(pin "S1"
+		(pin "SH"
 			(uuid "d4b54edf-28ab-4788-9a65-1643c089170b")
 		)
 		(pin "A1"
