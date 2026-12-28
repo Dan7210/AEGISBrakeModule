@@ -1,4 +1,4 @@
-// AEGIS engine-braking brake-light controller, ESP32-C3 firmware (board rev 3).
+// AEGIS engine-braking brake-light controller, ESP32-C3 firmware (board rev 4).
 //
 // The board sits between the bike's switched +12 V, ground and the brake-lamp
 // wire. When the rider brakes, the bike's own switch powers the lamp wire. When
@@ -16,7 +16,7 @@
 #include <esp_task_wdt.h>
 #include "board.h"
 #include "brake_detector.h"
-#include "mma8452q.h"
+#include "mc3479.h"
 #include "settings.h"
 
 using aegis::BrakeDetector;
@@ -33,10 +33,11 @@ constexpr uint32_t FAULT_RETRY_MS = 10000;
 constexpr int FAULT_LATCH_COUNT = 3;
 constexpr uint32_t WDT_TIMEOUT_MS = 2000;
 
-constexpr MMA8452Q::Odr ACC_ODR = MMA8452Q::ODR_200;
+constexpr float VIN_USB_ONLY = 6.0f;                  // below this the 12 V rail is fed from USB VBUS only
+constexpr MC3479::Odr ACC_ODR = MC3479::ODR_200;
 constexpr int ACC_HZ = 200;                          // must match ACC_ODR; the detector decimates to 50 Hz
 
-MMA8452Q acc(Wire, board::ACC_ADDR);
+MC3479 acc(Wire, board::ACC_ADDR);
 BrakeDetector det;
 
 // ---- sensor health
@@ -77,10 +78,10 @@ void setLamp(bool on) {
 }
 
 // Feed every queued sample to the detector and keep basic plausibility checks.
-// The MMA8452Q reader task (lib/mma8452q) owns the I2C bus and re-initialises the sensor itself.
+// The accelerometer reader task (lib/mc3479) owns the I2C bus and re-initialises the sensor itself.
 void serviceAccelerometer() {
     const uint32_t now = millis();
-    MMA8452Q::Sample buf[32];
+    MC3479::Sample buf[32];
     uint32_t dropped = 0;
     const int n = acc.readSamples(buf, 32, &dropped);
     samples_dropped += dropped;
@@ -89,7 +90,7 @@ void serviceAccelerometer() {
             last_reinit_ms = now;
             stuck_count = 0;
             acc.requestReinit();
-            Serial.printf("[acc] no data (sensor %s, WHO_AM_I=0x%02X), re-initialising\n", acc.ok() ? "up" : "down",
+            Serial.printf("[acc] no data (sensor %s, chip ID 0x%02X), re-initialising\n", acc.ok() ? "up" : "down",
                           acc.whoAmI());
         }
         return;
@@ -189,7 +190,7 @@ void printStatus() {
                   cfg.on_mps2, cfg.off_mps2, (unsigned long)t.triggers, (unsigned long)t.timeouts,
                   (unsigned long)t.rejected_slow, (unsigned long)t.remounts);
     Serial.printf("  VIN %.2f V  brake wire %.2f V (%s)  lamp current ~%.2f A  power from %s\n", vin_v, brk_v,
-                  brake_wire_high ? "high" : "low", lampCurrentA(), digitalRead(board::PIN_PWR_ST) ? "12 V" : "USB");
+                  brake_wire_high ? "high" : "low", lampCurrentA(), vin_v < VIN_USB_ONLY ? "USB only" : "12 V");
     Serial.printf("  sensor %s  faults %d%s  last fault: %s\n", acc.ok() && acc_plausible ? "ok" : "FAULT", fault_count,
                   fault_latched ? " (LATCHED)" : "", last_fault);
 }
@@ -354,7 +355,6 @@ void setup() {
     digitalWrite(board::PIN_LAMP_EN, LOW);
     pinMode(board::PIN_HSS_SEN, OUTPUT);
     digitalWrite(board::PIN_HSS_SEN, HIGH);   // MultiSense on: current/fault feedback
-    pinMode(board::PIN_PWR_ST, INPUT);
 
     analogReadResolution(12);
     analogSetPinAttenuation(board::PIN_VIN_SNS, ADC_11db);
@@ -377,7 +377,7 @@ void setup() {
 
     Wire.begin(board::PIN_SDA, board::PIN_SCL, 400000);
     Wire.setTimeOut(20);
-    if (!acc.start(board::PIN_ACC_INT1, ACC_ODR, MMA8452Q::FS_8G)) Serial.println("[acc] cannot start reader task");
+    if (!acc.start(board::PIN_ACC_INT1, ACC_ODR, MC3479::FS_8G)) Serial.println("[acc] cannot start reader task");
     last_sample_ms = last_reinit_ms = millis();
 
     // prime the analog filters

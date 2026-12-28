@@ -1,7 +1,7 @@
 """Generate AEGIS.kicad_sym and MotorcycleBLC.kicad_sch from design.py."""
 import re, sys, uuid, json, os
 sys.path.insert(0, os.path.dirname(__file__))
-from design import P, CAT, SYM, PWR_FLAGS, BLOCKS, NOTES
+from design import P, CAT, SYM, PWR_FLAGS, BLOCKS, NOTES, NOBOM
 from sexp import find_top_symbol
 
 KLIB = os.environ.get('KICAD_DIR', 'C:/Program Files/KiCad/10.0') + '/share/kicad/symbols/'
@@ -15,30 +15,16 @@ G = 2.54
 # name: (ref prefix, half-width, left pins, right pins, bottom pins, top pins, description)
 # pin = (number, name, type)  -- pins sharing a name on the same side are stacked at one point
 CUSTOM = {
- 'LM74502': ('U', 7.62, [('5','VS','power_in'),('1','EN/UVLO','input'),('7','OV','input'),('3','NC','no_connect')],
-             [('6','GATE','output'),('8','SRC','input'),('4','VCAP','passive')], [('2','GND','power_in')], [],
-             'TI LM74502 reverse-polarity / overvoltage controller for back-to-back N-FETs'),
- 'AO4882':  ('Q', 7.62, [('7','D1','passive'),('8','D1','passive'),('2','G1','passive'),('4','G2','passive')],
-             [('5','D2','passive'),('6','D2','passive'),('1','S1','passive'),('3','S2','passive')], [], [],
-             'AOS AO4882 dual N-channel MOSFET 40V 8A, SOIC-8'),
- 'TPS560430X3F': ('U', 7.62, [('5','VIN','power_in'),('4','EN','input')],
-             [('6','SW','output'),('1','CB','passive'),('3','FB(VOUT)','input')], [('2','GND','power_in')], [],
-             'TI TPS560430X3F 36V 600mA buck, fixed 3.3V (FB = VOUT sense)'),
+ 'TPS560430X': ('U', 7.62, [('5','VIN','power_in'),('4','EN','input')],
+             [('6','SW','output'),('1','CB','passive'),('3','FB','input')], [('2','GND','power_in')], [],
+             'TI TPS560430X 36V 600mA buck, 1.1MHz, adjustable (VREF 1.0V)'),
  'VN7140AS': ('U', 7.62, [('8','VCC','power_in'),('5','VCC','power_in'),('1','INPUT','input'),('2','SEn','input')],
              [('6','OUTPUT','output'),('7','OUTPUT','output'),('4','MultiSense','output')], [('3','GND','passive')], [],
              'ST VN7140AS single-channel automotive high-side driver, 140 mOhm, MultiSense, SO-8'),
- 'USBLC6-2SC6': ('U', 7.62, [('1','I/O1','passive'),('3','I/O2','passive')], [('6','I/O1','passive'),('4','I/O2','passive')],
-             [('2','GND','passive')], [('5','VBUS','passive')], 'ST USBLC6-2SC6 USB ESD protection'),
- 'TLV75801P': ('U', 7.62, [('6','IN','power_in'),('4','EN','input')], [('1','OUT','power_out'),('2','FB','input'),('5','DNC','no_connect')],
-             [('3','GND','power_in'),('7','GND','power_in')], [], 'TI TLV75801P 500mA adjustable LDO, WSON-6'),
- 'TPS2116': ('U', 7.62, [('3','VIN1','power_in'),('6','VIN2','power_in'),('5','MODE','input'),('4','PR1','input')],
-             [('2','VOUT','power_out'),('7','VOUT','power_out'),('8','ST','open_collector')], [('1','GND','power_in')], [],
-             'TI TPS2116 priority power mux'),
- 'MMA8452Q': ('U', 7.62, [('14','VDD','power_in'),('1','VDDIO','power_in'),('2','BYP','passive'),('7','SA0','input')],
-             [('4','SCL','input'),('6','SDA','bidirectional'),('11','INT1','output'),('9','INT2','output'),('3','DNC','no_connect'),
-              ('8','NC','no_connect'),('13','NC','no_connect'),('15','NC','no_connect'),('16','NC','no_connect')],
-             [('5','GND','power_in'),('10','GND','power_in'),('12','GND','power_in')], [],
-             'NXP MMA8452Q 3-axis 12-bit accelerometer, QFN-16 3x3'),
+ 'LIS2DH12': ('U', 7.62, [('9','VDD','power_in'),('10','VDD_IO/NC','passive'),('2','CS','input'),('3','SA0/A6','input')],
+             [('1','SCL','input'),('4','SDA','bidirectional'),('12','INT1','output'),('11','INT2','output')],
+             [('6','GND','power_in'),('5','GND/NC','passive'),('7','GND/VPP','passive'),('8','GND/NC','passive')], [],
+             '3-axis accelerometer, LGA-12 2x2: Tokmas LIS2DH12TR (MC3479-type registers) or ST LIS2DH12'),
 }
 def eff(hide=False, justify=None):
     j = ' (justify %s)' % justify if justify else ''
@@ -192,7 +178,7 @@ for p in P:
     if mpn: props['MPN'] = mpn
     if mfr: props['Manufacturer'] = mfr
     if p['note']: props['Note'] = p['note']
-    nobom = p['key'] in ('TP', 'HOLE')
+    nobom = p['key'] in NOBOM
     x, y = p['sch']
     _, pins = get(lib_id)
     missing = [n for n in pins if n not in p['pins']] if p['key'] != 'HOLE' else []
@@ -222,7 +208,7 @@ for p in P:
 
 head = ['(kicad_sch', '(version 20250114)', '(generator "eeschema")', '(generator_version "9.0")', '(uuid "%s")' % ROOT_UUID,
         '(paper "A3")',
-        '(title_block (title "AEGIS Motorcycle Brake Light Controller") (date "2026-12-27") (rev "3") (company "") (comment 1 "Rev 3: JLCPCB Economic assembly: ESP32-C3-WROOM-02, MMA8452Q, HRO TYPE-C-31-M-12") (comment 4 "Author: Daniel Marquez"))',
+        '(title_block (title "AEGIS Motorcycle Brake Light Controller") (date "2026-12-28") (rev "4") (company "") (comment 1 "Rev 4: 52 x 38 mm, Economic PCBA, SS54 rail diode, Tokmas accelerometer") (comment 4 "Author: Daniel Marquez"))',
         '(lib_symbols']
 for lib_id in sorted(used):
     head.append(renamed(lib_id))

@@ -1,7 +1,8 @@
 """Estimate JLCPCB Economic PCBA cost from live JLC part data. Usage: cost.py <bom.csv> <jlc json dir> <smd joints/board> <tht joints/board>"""
 import csv, json, sys, os, math
 bom, jd, smdj, thtj = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
-FEE = dict(setup=8.18, stencil=1.53, ext=3.07, joint=0.0016, tht_joint=0.0173, pcb5=2.00)
+# calibrated against JLC's rev 3 quote (rev3_cost_5boards.pdf): setup $8.24, stencil $1.55, 15 Extended parts $40.17, nitrogen reflow $0.91
+FEE = dict(setup=8.24, stencil=1.55, ext=2.68, joint=0.0016, tht_joint=0.0173, pcb5=2.00, nitrogen=0.91)
 lines = []
 for r in csv.DictReader(open(bom)):
     c = r['LCSC Part #']; q = len(r['Designator'].split(','))
@@ -19,7 +20,7 @@ def order(N):
         isext = l['lib'] == 'expand' and not l['pref']
         ext += isext
         rows.append((l, n, cost, isext))
-    fees = FEE['setup'] + FEE['stencil'] + ext * FEE['ext'] + smdj * N * FEE['joint'] + thtj * N * FEE['tht_joint']
+    fees = FEE['setup'] + FEE['stencil'] + FEE['nitrogen'] + ext * FEE['ext'] + smdj * N * FEE['joint'] + thtj * N * FEE['tht_joint']
     pcb = FEE['pcb5'] if N <= 5 else FEE['pcb5'] * math.ceil(N / 5) * 0 + (2.0 if N <= 5 else 2.0 + 0.6 * (N - 5))
     return parts, fees, ext, pcb, rows
 for N in (2, 5, 10, 30):

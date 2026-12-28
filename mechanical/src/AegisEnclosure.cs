@@ -4,7 +4,7 @@
 // assembles everything, runs interference detection, and exports STL/STEP for printing.
 //
 // Coordinates (mm) are the board's: origin at the PCB centre, X right (USB/terminal-block edge is -X, antenna edge
-// is +X), Y up as in the KiCad top view, Z up with Z=0 the PCB's bottom face. Every part is modelled in place, so the
+// is +X), Y up as in the KiCad top view (KiCad (86, 79) mm is the origin), Z up with Z=0 the PCB's bottom face. Every part is modelled in place, so the
 // assembly needs no mates: each component is inserted at the origin and fixed.
 //
 // Every cut is checked: the volume it removes must match the volume computed from its sketch, otherwise the cut is
@@ -21,16 +21,16 @@ using SolidWorks.Interop.swconst;
 static class G
 {
     // ------------------------------------------------------------------ design parameters (mm)
-    // board (from MotorcycleBLC.kicad_pcb): 77.05 x 62.05, R3 corners, 1.6 thick, M3 holes H1..H4
-    static readonly double[,] HOLES = { { -33.3, 26.4 }, { 33.7, 26.4 }, { -33.4, -26.4 }, { 33.6, -26.4 } };
-    static readonly double[,] LEDS = { { -15.1, -8.7 }, { 17.3, 19.1 } };     // D1 (power), D2 (status)
+    // board (from MotorcycleBLC.kicad_pcb, rev 4): 52 x 38, R2 corners, 1.6 thick, M2 holes H1, H2
+    static readonly double[,] HOLES = { { -23.0, -4.0 }, { 3.8, -16.5 } };
+    static readonly double[,] LEDS = { { 2.8, -3.6 }, { 2.8, 2.4 } };        // D1 (lamp driven), D2 (3.3 V power)
     const double LED_TOP = 2.7;                                               // top of the 0805 LEDs
 
-    // cavity: 1.5-2 mm around the board, plus a 12 mm wiring bay in front of the terminal blocks (-X edge)
-    const double CX0 = -50.5, CX1 = 40.5, CY0 = -32.0, CY1 = 32.0, CR = 3.0;
+    // cavity: 1.5-2 mm around the board, plus a 12.5 mm wiring bay in front of the harness pads and USB-C (-X edge)
+    const double CX0 = -38.5, CX1 = 28.0, CY0 = -20.5, CY1 = 20.5, CR = 3.0;
     const double WALL = 4.5;                     // holds the gasket groove with 1.25 mm of wall each side
-    const double Z_BOT = -7.5, Z_FLOOR = -5.0;   // 2.5 mm floor; 5 mm under the PCB clears the 2.7 mm THT pins
-    const double Z_RIM = 13.1;                   // terminal blocks reach 11.6, so 1.5 mm clearance to the lid
+    const double Z_BOT = -7.5, Z_FLOOR = -5.0;   // 2.5 mm floor; 5 mm under the PCB clears the soldered harness wire ends
+    const double Z_RIM = 13.1;                   // set by the M12 gland locknut (17.3 mm across corners, centred at Z = 4)
     const double LID_T = 3.0;
     const double Z_TOP = Z_RIM + LID_T;
 
@@ -38,20 +38,20 @@ static class G
     const double GROOVE_IN = 1.25, GROOVE_OUT = 3.25, GROOVE_D = 1.15;
     const double CORD = 1.5;
 
-    // M3 heat-set inserts (4.0 mm hole) in the corner bosses (lid screws) and in the PCB standoffs
-    const double INSERT_D = 4.0, LID_INSERT_DEPTH = 7.0, PCB_INSERT_DEPTH = 6.0;
+    // M3 heat-set inserts (4.0 mm hole) in the corner bosses (lid screws); M2 inserts (3.2 mm hole) in the PCB standoffs
+    const double INSERT_D = 4.0, LID_INSERT_DEPTH = 7.0, PCB_INSERT_D = 3.2, PCB_INSERT_DEPTH = 4.0;
     const double BOSS_R = 4.5, BOSS_OFFSET = 9.5;   // corner boss hole: 9.5 mm from the cavity corner-arc centre
-    const double STANDOFF_R = 3.5;
+    const double STANDOFF_R = 2.9;               // inside the board's 2.95 mm keep-out ring around each M2 hole
     const double SCREW_CLR = 3.4;
 
-    // cable gland M12x1.5 (3.5-6 mm cable) through the -X wall, between the two terminal blocks
+    // cable gland M12x1.5 (3.5-6 mm cable) through the -X wall, level with the J1 harness pads
     // no mounting features: the flat floor is stuck down with 3M VHB / Dual Lock
-    const double GLAND_HOLE = 12.5, GLAND_Y = 1.25, GLAND_Z = 4.0;
+    const double GLAND_HOLE = 12.5, GLAND_Y = 10.0, GLAND_Z = 4.0;
 
 
     // light pipes: 3 mm clear rod with a 4.5 x 1 mm head, seated in a counterbore, held by a 6 mm tube under the lid
     const double PIPE_D = 3.0, PIPE_HOLE = 3.1, PIPE_HEAD_D = 4.5, PIPE_HEAD_T = 1.0, PIPE_CB_D = 4.6;
-    const double PIPE_GAP = 0.5, PIPE_TUBE_D = 6.0, PIPE_TUBE_L = 4.0;
+    const double PIPE_GAP = 0.5, PIPE_TUBE_D = 5.6, PIPE_TUBE_L = 4.0;   // LEDs are 6 mm apart
 
     // ------------------------------------------------------------------ derived
     static double OX0 { get { return CX0 - WALL; } } static double OX1 { get { return CX1 + WALL; } }
@@ -210,12 +210,13 @@ static class G
 
         Cut("Cavity", "Front Plane", () => CavityRR(0), THRU, 0, Z_FLOOR, CavityArea(0) * (Z_RIM - Z_FLOOR));
 
-        Sketch("Front Plane"); for (int i = 0; i < 4; i++) Circle(XY(HOLES[i, 0], HOLES[i, 1]), 2 * STANDOFF_R);
+        int nh = HOLES.GetLength(0);
+        Sketch("Front Plane"); for (int i = 0; i < nh; i++) Circle(XY(HOLES[i, 0], HOLES[i, 1]), 2 * STANDOFF_R);
         Boss("PCB standoffs", Z_FLOOR, -Z_FLOOR);
         b = Box(); Check("standoffs stay in the shell", b[5], Z_RIM);
 
-        Cut("PCB inserts", "Front Plane", () => { for (int i = 0; i < 4; i++) Circle(XY(HOLES[i, 0], HOLES[i, 1]), INSERT_D); },
-            BLIND, PCB_INSERT_DEPTH, 0, 4 * CircA(INSERT_D) * PCB_INSERT_DEPTH);   // start at Z=0 (PCB seat), into the standoff
+        Cut("PCB inserts", "Front Plane", () => { for (int i = 0; i < nh; i++) Circle(XY(HOLES[i, 0], HOLES[i, 1]), PCB_INSERT_D); },
+            BLIND, PCB_INSERT_DEPTH, 0, nh * CircA(PCB_INSERT_D) * PCB_INSERT_DEPTH);   // start at Z=0 (PCB seat), into the standoff
 
         Cut("Gasket groove", "Front Plane", () => { CavityRR(GROOVE_IN); CavityRR(GROOVE_OUT); }, BLIND, GROOVE_D, Z_RIM,
             (CavityArea(GROOVE_OUT) - CavityArea(GROOVE_IN)) * GROOVE_D);

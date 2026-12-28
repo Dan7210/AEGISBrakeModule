@@ -1,4 +1,6 @@
-import pcbnew,sys
+import pcbnew, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from design import BOARD, ANTENNA_KEEPOUT, P
 b=pcbnew.LoadBoard(sys.argv[1]); mm=pcbnew.FromMM
 gnd=b.FindNet('/GND')
 for z in list(b.Zones()):
@@ -6,7 +8,7 @@ for z in list(b.Zones()):
 for layer in (pcbnew.F_Cu,pcbnew.B_Cu):
     z=pcbnew.ZONE(b); z.SetLayer(layer); z.SetNet(gnd)
     o=z.Outline(); o.NewOutline()
-    for x,y in [(52,54.5),(129,54.5),(129,116.5),(52,116.5)]: o.Append(mm(x),mm(y))
+    for x,y in [(BOARD['x0'],BOARD['y0']),(BOARD['x1'],BOARD['y0']),(BOARD['x1'],BOARD['y1']),(BOARD['x0'],BOARD['y1'])]: o.Append(mm(x),mm(y))
     z.SetLocalClearance(mm(0.3)); z.SetMinThickness(mm(0.25))
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL); z.SetThermalReliefGap(mm(0.3)); z.SetThermalReliefSpokeWidth(mm(0.4))
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
@@ -22,7 +24,7 @@ zb = [z for z in b.Zones() if z.GetZoneName() == 'GND_B'][0]
 def solid(z, layer, x, y):
     return all(z.HitTestFilledArea(layer, pcbnew.VECTOR2I(mm(x + R * math.cos(a)), mm(y + R * math.sin(a))))
                for a in [k * math.pi / 4 for k in range(8)]) and z.HitTestFilledArea(layer, pcbnew.VECTOR2I(mm(x), mm(y)))
-holes = [(57.2, 59.1), (124.2, 59.1), (57.1, 111.9), (124.1, 111.9)]
+holes = [p['pcb'][:2] for p in P if p['key'] == 'HOLE']     # mounting holes: keep the screw-head area clear
 placed = []
 T = pcbnew.ToMM
 holes_all = [(T(v.GetPosition().x), T(v.GetPosition().y), T(v.GetDrill()) / 2) for v in b.GetTracks() if v.GetClass() == 'PCB_VIA']
@@ -31,12 +33,13 @@ for f in b.GetFootprints():
         if p.GetDrillSize().x > 0:
             holes_all.append((T(p.GetPosition().x), T(p.GetPosition().y), T(max(p.GetDrillSize().x, p.GetDrillSize().y)) / 2))
 n = 0
-y = 56.0
-while y < 115.5:
-    x = 53.5
-    while x < 128:
-        ok = not (121.9 < x and 69.5 < y < 101.5)                       # antenna keep-out
-        ok = ok and all(math.hypot(x - hx, y - hy) > 4.2 for hx, hy in holes)
+ax0, ay0, ax1, ay1 = ANTENNA_KEEPOUT
+y = BOARD['y0'] + 1.5
+while y < BOARD['y1'] - 1.0:
+    x = BOARD['x0'] + 1.5
+    while x < BOARD['x1'] - 1.0:
+        ok = not (ax0 - 0.5 < x < ax1 and ay0 - 0.5 < y < ay1 + 0.5)    # antenna keep-out
+        ok = ok and all(math.hypot(x - hx, y - hy) > 3.4 for hx, hy in holes)
         ok = ok and all(math.hypot(x - px, y - py) > 3.0 for px, py in placed)
         ok = ok and all(math.hypot(x - hx, y - hy) - hr - 0.15 > 0.4 for hx, hy, hr in holes_all)
         if ok and solid(zf, pcbnew.F_Cu, x, y) and solid(zb, pcbnew.B_Cu, x, y):

@@ -2,7 +2,65 @@
 
 Review date: 2026-12-27 · Revision reviewed: git `480b928` (PCB rev 1.1, gerbers in `MotorcycleBLC/Gerbers/AEGIS-Rev1-1.zip`)
 
-> **Status: resolved in rev 2, cost-reduced in rev 3.** Section R3 describes the rev 3 changes for Economic assembly. Section 0 describes the rev 2 redesign. Sections 1–7 are the original rev 1.1 review, kept as the record.
+> **Status: resolved in rev 2, cost-reduced in rev 3 and rev 4.** Section R4 describes the rev 4 cost and size reduction. Section R3 describes the rev 3 changes for Economic assembly. Section 0 describes the rev 2 redesign. Sections 1–7 are the original rev 1.1 review, kept as the record.
+
+## R4. Rev 4 — lower cost, smaller board (2026-12-28, branch `rev4-cost-size`)
+
+`REV4_PROPOSAL.md` has the reasoning and the approved decisions. JLC quoted rev 3 at $120.41 for 5 boards: $61.62 of parts, plus $40.17 for 15 Extended part numbers and $3.97 for hand-soldering the terminal blocks. Rev 4 goes after all three.
+
+**Circuit changes.**
+
+| Change | Parts | Why |
+|---|---|---|
+| Ideal-diode + overvoltage cutoff removed | U3 LM74502, Q1 AO4882, R1, R2, C4, R16 | 2 Extended parts. Replaced by D5 |
+| **D5 SS54 in series with the whole 12 V rail** (VIN_F → +12V) | `C22452`, Basic, 5 A / 40 V, SMA | Blocks reverse battery for everything, and stops the brake wire back-feeding the 12 V input through the VN7140's output body diode when the rider brakes. VCC of the VN7140 and the buck both sit behind it |
+| USB power path simplified | U6 TLV758, U7 TPS2116, R11, R12, R14, R15, R26, C9 removed; **D7 B5819W** `C8598` (Basic) feeds VBUS into the 12 V rail | The buck runs from 4 V, so USB alone makes 3.3 V for bench work. D5 keeps VBUS out of the bike wiring |
+| USB ESD array removed | U5 USBLC6 | USB is a lid-off service port |
+| Terminal blocks → solder pads | J5, J6 → **J1**, 3 pads (+12V, GND, BRAKE), 4.8 mm pitch | No through-hole parts, no hand-soldering fee, one less Extended part, and no 11.6 mm tall part |
+| Fixed buck → adjustable | U4 TPS560430**X3F** → TPS560430**X** `C524782`, R34 47k / R35 20k | $0.40 instead of $1.38. VOUT = 1.00 V × (1 + 47/20) = 3.35 V |
+| Accelerometer | U8 MMA8452QR1 (end of life) → Tokmas **LIS2DH12TR** `C55263869`; C22 removed | $0.68 instead of $2.82, Economic. MC3479-type registers (see Firmware) |
+| 0805 → 0603 | All resistors, the 100 nF and 1 µF capacitors | All Basic. 10 µF / 22 µF stay 0805 (1206 for 50 V) to keep their capacitance under bias |
+| VIN_SNS moved | IO0 → IO4 (PWR_ST is gone); now measured on +12V, after D5 | Reads about 0.4 V below the battery; on USB alone it reads about 4.6 V, which the firmware treats as "no bike supply" |
+
+Unchanged: F1 2 A fuse, D3/D4 SMBJ20CA, the VN7140AS lamp driver with its MultiSense and GND network (R5 100 Ω), the brake-wire and supply dividers, the buttons, the LEDs and the ESP32-C3-WROOM-02.
+
+**Failure modes accepted with this change** (discussed before approval):
+- No overvoltage cutoff. Every part on the 12 V rail is rated to at least 36 V, and the TVS clamps transients at 32.4 V. Above about 22 V sustained, the TVS conducts until F1 blows, which is fail-safe.
+- D5 drops about 0.4 V and dissipates up to about 0.5 W at 1 A of lamp current. That is within the SMA package rating, and it sits on 1.2–1.5 mm power traces.
+- With D5 blocking the whole rail, reverse battery puts no current through the VN7140's GND network, so R5 is safe without its own diode.
+
+**Pin map (ESP32-C3).** As rev 3, except: supply ADC `VIN_SNS` is IO4 (ADC1_CH4), PWR_ST is gone, and IO0 is spare.
+
+**Layout.**
+- **Board:** 52 × 38 mm (rev 3: 77 × 62), R2 corners, two M2 holes. The ESP32 antenna is at the right-hand edge with a copper keep-out on both layers. All parts are on the top side.
+- **Power routing:** the 12 V and lamp paths are hand-routed and locked (`tools/pcbgen/route_power.py`). J1 → F1 → D5 → +12V bus → VN7140 VCC loop; the VN7140 output goes through two vias inside that loop to B.Cu, then to J1.3. Everything else is autorouted (Freerouting), then GND is poured on both layers and stitched.
+- **Silkscreen:** front only. Reference designators are on the fab layer; the silkscreen has the harness labels (+12V, GND, BRAKE), BOOT/RESET, the PWR and LAMP LEDs, the RX/TX/GND/3V3 test pads, the logo and "rev 4.0".
+- **Board geometry:** the outline, keep-out, logo position and pour all come from `tools/pcbgen/design.py`.
+- **Light pipes:** D1 and D2 are 6 mm apart, so the enclosure's light pipes fit.
+
+**JLC files.** 25 BOM lines and 52 placements. 8 Extended parts: U1, U2, U4, U8, J2, L1, F1 and D3/D4. Every rotation was matched against JLC's own footprint for that LCSC part:
+- **D5 (SS54):** JLC's footprint numbers the pads the other way round from KiCad's (JLC: pad 1 = anode). `jlc.py` swaps them, the same way it does for the LEDs.
+- **U8:** matched against JLC's LIS2DH12 footprint `C110926` (same package and pin-1 corner). The Tokmas part has no EasyEDA footprint.
+
+**Verification.**
+- ERC: 0 violations.
+- DRC (all severities, with schematic parity): 0 violations, 0 unconnected, 0 parity issues.
+- Firmware builds with no warnings, and the host simulation passes.
+- Enclosure rebuilt in SolidWorks: 0 interferences.
+
+**Firmware.** New driver `firmware/lib/mc3479`. The Tokmas LIS2DH12TR is not register-compatible with ST's LIS2DH12: its register map is the MEMSIC MC3479 one.
+- **Detection:** chip ID 0xA4 at 0x18, I2C 0x4C with DOUT_A6 low.
+- **Setup:** 200 Hz, ±8 g at 4096 LSB/g, internal low-pass at 47 Hz.
+- **Sampling:** the 32-sample FIFO raises its threshold interrupt every 4 samples on INTN1, which is set push-pull active-high. Until then the MCU pin uses its pull-down, because INTN1 starts open-drain active-low.
+- **USB-only power** is now detected from VIN_SNS (below 6 V), not PWR_ST.
+
+**Cost.** About **$69.36 for 5 boards ($13.87 each)**, or $49.64 for 2. That's from JLC's live prices on 2026-12-28, with fees calibrated on the rev 3 quote ($8.24 setup, $1.55 stencil, $2.68 per Extended part, $0.91 nitrogen reflow). Rev 3 was quoted $120.41.
+
+**Open risks.**
+- **Accelerometer:** the Tokmas part is a less proven second source. Check on the first boards that `status` shows chip ID 0xA4 and no dropped samples.
+- **ST LIS2DH12 fallback:** the land pattern also fits ST's LIS2DH12 (Standard assembly only), but that would need the rev 2 driver back.
+- **No USB ESD protection:** plug USB in with the lid off and the bike off.
+
 
 ## R3. Rev 3 — redesign for JLC Economic assembly (2026-12-27, branch `rev3-economic-assembly`)
 

@@ -131,8 +131,3 @@
 	(constraint clearance (min 0.127mm))
 )
 
-
-(rule "LM74502 SOT-23-8 fine pitch pads"
-	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U3') && B.memberOfFootprint('U3')")
-	(constraint clearance (min 0.15mm))
-)

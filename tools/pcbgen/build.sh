@@ -13,6 +13,7 @@ G="$(cd "$(dirname "$0")" && pwd)"
 PROJ="$G/../../MotorcycleBLC"
 ST="$G/stage"
 KICAD_DIR="${KICAD_DIR:-C:/Program Files/KiCad/10.0}"; export KICAD_DIR
+GERBER_ZIP=AEGIS_rev4_gerbers.zip
 KC="$KICAD_DIR/bin/kicad-cli.exe"; KP="$KICAD_DIR/bin/python.exe"
 [ -x "$KC" ] || KC="$KICAD_DIR/bin/kicad-cli"
 [ -x "$KP" ] || KP="$KICAD_DIR/bin/python"
@@ -56,7 +57,12 @@ echo "== JLC BOM + CPL"
 if [ "$INSTALL" = "install" ]; then
   echo "== installing into $PROJ"
   cp "$ST"/{MotorcycleBLC.kicad_sch,MotorcycleBLC.kicad_pcb,AEGIS.kicad_sym} "$PROJ/"
+  cp "$ST/AEGIS.pretty/AEGIS_Logo.kicad_mod" "$PROJ/AEGIS.pretty/"
   rm -rf "$PROJ/AEGIS.3dshapes"; cp -r "$ST/AEGIS.3dshapes" "$PROJ/"
   cp "$ST"/jlcpcb/AEGIS_{BOM,CPL}_JLCPCB.csv "$PROJ/jlcpcb/"
-  echo "now re-export the Gerbers and drill files (see MotorcycleBLC/jlcpcb/ORDERING_JLCPCB.md)"
+  echo "== Gerbers + drill -> jlcpcb/$GERBER_ZIP"
+  rm -f "$PROJ"/Gerbers/MotorcycleBLC-*
+  "$KC" pcb export gerbers -l F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts --subtract-soldermask -o "$PROJ/Gerbers/" "$PROJ/MotorcycleBLC.kicad_pcb" >/dev/null
+  "$KC" pcb export drill --excellon-separate-th --excellon-units mm --generate-map --map-format gerberx2 -o "$PROJ/Gerbers/" "$PROJ/MotorcycleBLC.kicad_pcb" >/dev/null
+  (cd "$PROJ/Gerbers" && "$KP" -c "import zipfile,glob,sys; z=zipfile.ZipFile(sys.argv[1],'w',zipfile.ZIP_DEFLATED); [z.write(f) for f in sorted(glob.glob('MotorcycleBLC-*')) if not f.endswith('-drl_map.gbr')]" "../jlcpcb/$GERBER_ZIP")
 fi

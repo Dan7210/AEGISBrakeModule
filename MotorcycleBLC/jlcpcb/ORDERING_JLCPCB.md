@@ -1,19 +1,21 @@
-# Ordering AEGIS rev 3 from JLCPCB (PCB + Economic assembly)
+# Ordering AEGIS rev 4 from JLCPCB (PCB + Economic assembly)
 
 This folder has the three files JLCPCB needs:
 
 | File | Upload where | What it is |
 |---|---|---|
-| `AEGIS_rev3_gerbers.zip` | step 1 | Gerbers (copper, mask, silk, paste, outline) and PTH/NPTH drill, KiCad 10.0.9 |
-| `AEGIS_BOM_JLCPCB.csv` | step 3 | Bill of materials: `Comment, Designator, Footprint, LCSC Part #`. R16 is not listed (DNP) |
-| `AEGIS_CPL_JLCPCB.csv` | step 3 | Placement file: 67 parts, top side, rotations already corrected for JLC's part models |
+| `AEGIS_rev4_gerbers.zip` | step 1 | Gerbers (copper, mask, silk, paste, outline) and PTH/NPTH drill, KiCad 10 |
+| `AEGIS_BOM_JLCPCB.csv` | step 3 | Bill of materials: `Comment, Designator, Footprint, LCSC Part #`. 25 lines |
+| `AEGIS_CPL_JLCPCB.csv` | step 3 | Placement file: 52 parts, top side, rotations already corrected for JLC's part models |
+
+The harness pads (J1), test pads, mounting holes and the logo are not parts, so they are in neither file. You solder the three bike wires to J1 yourself (see the enclosure README).
 
 ## 0. Before you start
 
-1. **Check stock.** Parts sell out; the BSP762T and the 4-pole terminal did while this design was being made.
-   - Search the parts that have the least stock at <https://jlcpcb.com/parts>: MMA8452QR1 `C11360` (about 2,800 left, and end-of-life at NXP), VN7140ASTR `C443994`, DG301-5.0-02P `C5371917`, LM74502 `C3236215`, ESP32-C3-WROOM-02-N4 `C2934560`.
-   - While you're there, check that every part's page still says **PCBA Type: Economic and Standard**. All 31 did on 2026-12-27.
-   - If one is out, step 3 will flag it as a shortage. Stop there and fix the design rather than leave a part off. U1, Q1, U3 and F1 are safety parts.
+1. **Check stock.** Parts sell out; the BSP762T and a terminal block did while rev 2/3 were being made.
+   - Search the parts that have the least stock at <https://jlcpcb.com/parts>. On 2026-12-28 these were: SWPA4020S120MT `C96886` (about 2,950 left), SMBJ20CA `C8832` (3,800), VN7140ASTR `C443994` (7,000), LIS2DH12TR (Tokmas) `C55263869` (9,400), ESP32-C3-WROOM-02-N4 `C2934560` (15,900) and TPS560430XDBVR `C524782` (18,800).
+   - While you're there, check that every part's page still says **PCBA Type: Economic and Standard**.
+   - If one is out, step 3 will flag it as a shortage. Stop there and fix the design rather than leave a part off. F1, D3, D4, D5 and U1 are safety parts.
 2. **Optional re-check in KiCad 10.**
    - Open `MotorcycleBLC.kicad_pro`.
    - Run ERC: expect 0 errors and 0 warnings.
@@ -22,7 +24,7 @@ This folder has the three files JLCPCB needs:
 
 ## 1. Upload the Gerbers and set the PCB options
 
-Go to <https://jlcpcb.com>, click **Order now**, then **Add gerber file**, and pick `AEGIS_rev3_gerbers.zip`. The viewer should show a 77.05 × 62.05 mm two-layer board.
+Go to <https://jlcpcb.com>, click **Order now**, then **Add gerber file**, and pick `AEGIS_rev4_gerbers.zip`. The viewer should show a 52.05 × 38.05 mm two-layer board.
 
 Set the board options. The cheapest choices are shown; anything not listed can stay at its default.
 
@@ -30,7 +32,7 @@ Set the board options. The cheapest choices are shown; anything not listed can s
 |---|---|
 | Base material | FR-4 |
 | Layers | 2 |
-| Dimensions | 77.05 × 62.05 mm (auto-detected) |
+| Dimensions | 52.05 × 38.05 mm (auto-detected) |
 | PCB qty | 5 (the minimum; assembly can be fewer, see step 2) |
 | Product type | Industrial/Consumer electronics |
 | Different design | 1 |
@@ -53,7 +55,7 @@ Switch **PCB Assembly** on, below the PCB options.
 
 | Option | Setting |
 |---|---|
-| PCBA type | **Economic.** Rev 3 was redesigned for it: the ESP32-C3-WROOM-02 module, the MMA8452Q and the HRO TYPE-C-31-M-12 replace the three rev 2 parts that forced Standard. If JLC still forces Standard, note which part it names and check that part's page |
+| PCBA type | **Economic.** Every part's page says *Economic and Standard*. If JLC still forces Standard, note which part it names and check that part's page |
 | Assembly side | **Top side** (every part is on the top) |
 | PCBA qty | **2** is the minimum and cheapest per order. 5 brings the price per board down a lot |
 | Tooling holes | Added by JLCPCB. They go in the panel rails, not the board |
@@ -69,13 +71,12 @@ Click **NEXT**. JLC shows the bare-board render; click **NEXT** again.
 3. Click **Process BOM & CPL**.
 
 JLC lists every line of the BOM. Check that:
-- **Every line is matched and ticked.** You should see 31 BOM lines and 67 placements. R16 is deliberately absent: it is do-not-populate.
+- **Every line is matched and ticked.** You should see 25 BOM lines and 52 placements.
 - **No line says "shortage" or "not enough stock".** If one does, stop and swap the part rather than leave it off.
-- **A few lines show "Extended part"**, about 14 of them. Each costs a ~$3 loading fee per order. That's expected and already in the cost estimate.
-- **The MPN matches the Comment column**, for example AO4882 → `C477943` and VN7140ASTR → `C443994`.
-- **A "parts not in the BOM" warning** for the test points (TP1–TP9), mounting holes (H1–H4) and the logo is fine. They aren't components.
-
-**THT note.** J5 and J6 (the Degson screw terminals) are through-hole; JLC lists them for hand soldering. If the hand-soldering charge looks high, or if the Economic option refuses through-hole parts, untick J5/J6 and solder them yourself. They're two easy 5 mm-pitch parts. The USB-C shell legs are soldered with the SMT parts (pin-in-paste) and need nothing from you.
+- **8 lines show "Extended part":** U1, U2, U4, U8, J2, L1, F1 and D3/D4. Each costs about $2.70 to load, per order. That's expected and already in the cost estimate. Everything else is Basic.
+- **The MPN matches the Comment column**, for example SS54 → `C22452` and VN7140ASTR → `C443994`. U8 shows as `LIS2DH12TR(TOKMAS)`: that is the intended part.
+- **A "parts not in the BOM" warning** for J1, the test pads (TP1–TP4), the mounting holes (H1, H2) and the logo is fine. They aren't components.
+- **No hand-soldering line.** Rev 4 has no through-hole parts. The USB-C shell legs are soldered with the SMT parts (pin-in-paste).
 
 Click **NEXT**.
 
@@ -86,55 +87,53 @@ JLC draws its part models over the board. Zoom in and check:
 | Part | Check |
 |---|---|
 | U2 (ESP32-C3-WROOM-02) | Antenna end at the right-hand board edge, over the copper keep-out; pin 1 (3V3) at the top right, next to C5 |
-| U1 (VN7140AS), Q1 (AO4882) | SOIC-8 pin-1 dot matches the silkscreen dot |
-| U3 (LM74502, SOT-23-8), U4, U5, U6, U7 | Pin-1 marker matches the silkscreen triangle or dot |
-| U8 (MMA8452Q, QFN-16) | Pin-1 dot at the top left, next to the silkscreen dot |
+| U1 (VN7140AS) | SOIC-8 pin-1 dot at the top left, matching the silkscreen dot |
+| U4 (TPS560430X, SOT-23-6) | Pin-1 marker matches the silkscreen |
+| U8 (accelerometer, LGA-12 2 × 2 mm) | Pin-1 corner at the bottom left, next to the silkscreen dot |
+| D5 (SS54) | **Cathode band on the right**, towards C18 (the +12V side). Reversed, the board gets no power |
+| D7 (B5819W) | Cathode band on the right, away from C8 |
 | D1, D2 (LEDs) | Cathode mark on the same side as the silkscreen bar |
 | D3, D4 (SMBJ20CA) | Bidirectional, so either way is electrically OK, but the body should sit on its pads |
-| J2 (USB-C) | Shell flush with the board edge, pins over their pads |
-| SW1, SW2, L1, F1, J5/J6 | Body centred on the pads |
+| J2 (USB-C) | Shell at the left board edge, pins over their pads |
+| SW1, SW2, L1, F1 | Body centred on the pads |
 
-The rotations in the CPL file were already corrected against JLC's models. The table in `../../DESIGN_REVIEW_JLCPCB.md` §0.4 lists them. If anything still looks rotated, tell the engineer in the order notes, e.g. "U3 pin 1 should be at the silkscreen dot". With **Confirm parts placement** on, they will also send a confirmation to approve before soldering.
+The rotations in the CPL file were already corrected against JLC's models; `tools/pcbgen/cpl_report.txt` lists them. JLC's SS54 footprint numbers its pads the other way round from KiCad's, and the CPL allows for that. If anything still looks rotated, tell the engineer in the order notes, e.g. "D5 cathode band should be on the right, towards C18". With **Confirm parts placement** on, they will also send a confirmation to approve before soldering.
 
 Click **NEXT**.
 
 ## 5. Quote, customs and checkout
 
 1. **Product description.** Choose something like *Research / Education / DIY → Consumer electronics → Automotive lighting controller*. This is used for customs (HS code).
-2. **Check the quote.** Rev 2 on Standard assembly was quoted $174.82 for 5 boards. For rev 3 on Economic, my estimate from JLC's live part prices is about **$120 for 5** (about $24 each), before shipping and tax. It's an estimate; JLC's quote is the real number.
+2. **Check the quote.** For comparison, JLC quoted rev 2 on Standard assembly at $174.82 and rev 3 on Economic at $120.41, both for 5 boards. For rev 4, my estimate from JLC's live part prices (2026-12-28), using fees calibrated on the rev 3 quote, is about **$69 for 5** ($13.87 each) or **$50 for 2**, before shipping and tax. It's an estimate; JLC's quote is the real number.
 3. **Save to cart**, then pay. The cheapest shipping is usually Global Standard Direct Line; DHL or FedEx is faster.
 4. **Watch for emails.** JLC may send a **DFM question** (often about the USB connector's shell legs or locating holes) and the **placement confirmation**. Approve the placement within the deadline, or the order waits.
 
 ## 6. When the boards arrive
 
-1. **Inspect** U1, Q1, U3 and the USB connector for bridges.
-2. **Measure the 3.3 V rail on USB power.** Plug in USB-C only and check the 3.3 V test point is 3.3 V. The lamp output cannot switch on without 12 V on VIN.
+1. **Inspect** U1, U8, D5 and the USB connector for bridges, and check D5's cathode band is towards C18.
+2. **Measure the 3.3 V rail on USB power.** Plug in USB-C only and check the 3V3 test pad is 3.3 V. On USB alone the 12 V rail is fed through D7 at about 4.6 V, and the firmware refuses to drive the lamp below 8 V.
 3. **Flash the firmware** over the same USB-C port. See `../../firmware/README.md`:
    ```
    cd firmware
    pio run -t upload        # if it won't connect: hold BOOT (SW1, IO9), tap RESET (SW2), release BOOT
    pio device monitor       # type: status
    ```
-4. **Bench test with a 12 V supply and an LED lamp** (current-limited, about 1 A):
+4. **Bench test with a 12 V supply and an LED lamp** (current-limited, about 1 A), soldered to J1: +12V, GND and BRAKE to the lamp:
    - Type `test 2` on the console. The lamp should light for 2 s.
-   - Type `status`. It should show the lamp current and a brake-wire voltage near 12 V while the lamp is on.
+   - Type `status`. It should show the lamp current and a brake-wire voltage near 12 V while the lamp is on. VIN reads about 0.4 V below the supply, because it is measured after D5.
+   - With the lamp disconnected, reverse the supply leads for a moment: the board must stay dead (D5 blocks), and the 3V3 pad must read 0 V.
    - Put a scope on `LAMP_EN` (IO10) at power-up to check it stays low.
 5. **Protect the board before fitting it to the bike.** Brush on conformal coating (acrylic or silicone), keeping it off the USB-C connector and the two buttons. Mount it in the case, then do the first-ride calibration described in the firmware README.
 
 ## Regenerating the files after a design change
 
-From `MotorcycleBLC/`, with KiCad 10:
+The whole board is generated from `tools/pcbgen/design.py`. From `tools/pcbgen/`, with KiCad 10:
 
 ```
-kicad-cli pcb drc --schematic-parity --severity-all MotorcycleBLC.kicad_pcb
-kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts --subtract-soldermask -o Gerbers/ MotorcycleBLC.kicad_pcb
-kicad-cli pcb export drill --excellon-separate-th --excellon-units mm --generate-map --map-format gerberx2 -o Gerbers/ MotorcycleBLC.kicad_pcb
+./build.sh fromses install        # rebuild using the saved autorouter session, then install and re-export
+FREEROUTING_JAR=/path/to/freerouting-2.6.0.jar ./build.sh route install   # after moving parts: re-run the autorouter
 ```
 
-Zip every file in `Gerbers/` except `*-drl_map.gbr` and `AEGIS-Rev1-1.zip` into `jlcpcb/AEGIS_rev3_gerbers.zip`.
+`install` copies the schematic, board, BOM and CPL into `MotorcycleBLC/`, exports the Gerbers and drill files, and rebuilds `jlcpcb/AEGIS_rev4_gerbers.zip`.
 
-The BOM and CPL were generated with JLC-specific rotation and centroid corrections, so a plain KiCad position export is **not** a drop-in replacement:
-- J2's centroid is offset by 1.58 mm to match JLC's model.
-- Several SOT and SOIC parts are rotated.
-
-If parts move, regenerate the CPL with the same corrections, or let the JLC engineer fix it at step 4.
+The BOM and CPL carry JLC-specific rotation and centroid corrections (J2's centroid is offset by 1.57 mm, several parts are rotated, and D5's pads are swapped), so a plain KiCad position export is **not** a drop-in replacement.

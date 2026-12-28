@@ -4,16 +4,16 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from design import P, CAT
 PCB, OUTDIR = sys.argv[1], sys.argv[2]
 EE = os.path.join(HERE, 'jlc_footprints')   # JLC/EasyEDA footprints (easyeda2kicad), used only to match rotations
-EEFP = {'C2934560':'BULETM-SMD_ESPRESSIF_ESP32-C3-WROOM-02-N4-4MB','C11360':'QFN-16_L3.0-W3.0-P0.50-TL_MMA8452QR1','C165948':'USB-C_SMD-TYPE-C-31-M-12_1',
-        'C5371917':'CONN-TH_DEGSON_DG301-5.0-02P','C443994':'SO-8_L4.9-W3.9-P1.27-LS6.0-BL','C96886':'IND-SMD_L4.0-W4.0',
-        'C3236215':'SOT-23-8_L2.9-W1.6-P0.65-LS2.8-BL','C318884':'SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5',
-        'C477943':'SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL',
-        'C2071721':'SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR','C2876308':'WSON-6_L2.0-W2.0-P0.65-TL-EP','C3235557':'SOT-583-8_L2.1-W1.6-P0.50-LS1.6-BL',
-        'C7519':'SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL','C8832':'SMB_L4.6-W3.6-LS5.3-BI',
-        'C3105':'F1206','C2297':'LED0805-R-RD','C13585':'C1206'}
+EEFP = {'C2934560':'BULETM-SMD_ESPRESSIF_ESP32-C3-WROOM-02-N4-4MB','C55263869':'LGA-12_L2.0-W2.0-P0.50-BL','C165948':'USB-C_SMD-TYPE-C-31-M-12_1',
+        'C443994':'SO-8_L4.9-W3.9-P1.27-LS6.0-BL','C96886':'IND-SMD_L4.0-W4.0','C318884':'SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5',
+        'C524782':'SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL','C8832':'SMB_L4.6-W3.6-LS5.3-BI','C22452':'SMA_L4.4-W2.8-LS5.4-R-RD',
+        'C8598':'SOD-123_L2.7-W1.6-LS3.7-RD-1','C3105':'F1206','C2297':'LED0805-R-RD','C13585':'C1206'}
+# The LGA-12 rotation reference is JLC's footprint for ST's LIS2DH12 (C110926): the Tokmas part (C55263869) has no EasyEDA footprint
+# but the same package and pin-1 corner (Tokmas datasheet, top view).
 def eefile(lcsc, fpid):
     if lcsc in EEFP: return EEFP[lcsc]
-    return 'R0805' if 'Resistor' in fpid else 'C0805'
+    if '0603' in fpid: return 'R0603' if 'Resistor' in fpid else 'C0603'
+    return 'C0805'
 def eepads(name):
     t = open(os.path.join(EE, name + '.kicad_mod'), encoding='utf8').read()
     out = []
@@ -40,7 +40,8 @@ for p in P:
     ep = [e for e in eepads(eefile(lcsc, fpid)) if e[0] not in ('GND',)]
     if p['ref'] == 'U2':                                    # module ground pad: KiCad splits it into a via array, EasyEDA into 7 squares
         ep = [e for e in ep if e[0] != '19']; kp = [k for k in kp if k[0] != '19']
-    swap = {'1': '2', '2': '1'} if p['key'] == 'LED_G' else {}      # EasyEDA C2297: pad1 = anode; KiCad: pad1 = cathode
+    # EasyEDA pad1 = anode for C2297 (LED) and C22452 (SS54: symbol A=1/K=2, band by pad 2); KiCad pad1 = cathode
+    swap = {'1': '2', '2': '1'} if p['key'] in ('LED_G', 'SS54') else {}
     best = None
     for r in (0, 90, 180, 270):
         er = [(swap.get(n, n), *rot(x, y, r)) for n, x, y in ep]

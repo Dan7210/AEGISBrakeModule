@@ -3,7 +3,7 @@ import sys, os, json
 import pcbnew
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from design import P, CAT
+from design import P, CAT, NOBOM, BOARD, LOGO
 
 ST = sys.argv[1]
 PCB = os.path.join(ST, 'MotorcycleBLC.kicad_pcb')
@@ -12,18 +12,26 @@ sym_uuids = json.load(open(os.path.join(HERE, 'sym_uuids.json')))
 mm = pcbnew.FromMM
 
 b = pcbnew.LoadBoard(PCB)
-# ---- clear old content (keep Edge.Cuts outline + logo)
+# ---- clear old content (keep the logo footprint)
 for t in list(b.GetTracks()): b.Delete(t)
 for z in list(b.Zones()): b.Delete(z)
-for d in list(b.GetDrawings()):
-    if d.GetLayerName() != 'Edge.Cuts': b.Delete(d)
+for d in list(b.GetDrawings()): b.Delete(d)
+# ---- board outline from design.BOARD: rectangle with rounded corners
+def edge(shape):
+    shape.SetLayer(pcbnew.Edge_Cuts); shape.SetWidth(mm(0.1)); b.Add(shape)
+x0, y0, x1, y1, rr = BOARD['x0'], BOARD['y0'], BOARD['x1'], BOARD['y1'], BOARD['r']
+for (ax, ay, bx, by) in [(x0 + rr, y0, x1 - rr, y0), (x1, y0 + rr, x1, y1 - rr), (x1 - rr, y1, x0 + rr, y1), (x0, y1 - rr, x0, y0 + rr)]:
+    s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_SEGMENT); s.SetStart(pcbnew.VECTOR2I(mm(ax), mm(ay))); s.SetEnd(pcbnew.VECTOR2I(mm(bx), mm(by))); edge(s)
+for (cx, cy, sx, sy) in [(x0 + rr, y0 + rr, x0, y0 + rr), (x1 - rr, y0 + rr, x1 - rr, y0), (x1 - rr, y1 - rr, x1, y1 - rr), (x0 + rr, y1 - rr, x0 + rr, y1)]:
+    s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_ARC); s.SetCenter(pcbnew.VECTOR2I(mm(cx), mm(cy))); s.SetStart(pcbnew.VECTOR2I(mm(sx), mm(sy)))
+    s.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T)); edge(s)
 logo = None
 for f in list(b.GetFootprints()):
     if f.GetReference().startswith('G') or f.GetReference() == 'LOGO1':
         logo = f; continue
     b.Delete(f)
 
-REFPOS = {'U8': (-3.6, 3.4), 'U2': (-9.4, 0), 'D1': (0, 2.0), 'J5': (2.6, 0), 'J6': (2.6, 0)}   # per-ref silk reference offsets (dx, dy) from part centre, tuned against DRC
+REFPOS = {}   # per-ref silk reference offsets (dx, dy) from part centre, tuned against DRC
 # ---- unconnected-pin net names, as the schematic netlist gives them
 import re as _re
 NCNETS = {}
@@ -68,9 +76,9 @@ for p in P:
     fp.SetOrientationDegrees(rot)
     fp.SetPath(pcbnew.KIID_PATH('/' + sym_uuids[p['ref']]))
     fp.SetSheetname('/'); fp.SetSheetfile('MotorcycleBLC.kicad_sch')
-    if p['key'] in ('TP', 'HOLE'):
+    if p['key'] in NOBOM:
         fp.SetExcludedFromBOM(True)
-    if p['key'] in ('TP', 'HOLE') or p['dnp']:
+    if p['key'] in NOBOM or p['dnp']:
         fp.SetExcludedFromPosFiles(True)
     if p['dnp']: fp.SetDNP(True)
     for pad in fp.Pads():
@@ -82,15 +90,12 @@ for p in P:
                 nets[nn] = pcbnew.NETINFO_ITEM(b, nn); b.Add(nets[nn])
             pad.SetNet(nets[nn])
     r = fp.Reference(); r.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0))); r.SetTextThickness(mm(0.15))
-    if p['ref'][0] in 'RCH' or p['ref'].startswith('TP'):
-        r.SetLayer(pcbnew.F_Fab)      # dense passives: refdes on fab layer only
+    r.SetLayer(pcbnew.F_Fab)          # rev 4 is dense: refdes on the fab layer; route_power.py adds functional silk labels
     for it in list(fp.GraphicalItems()):
         if it.GetClass() == 'PCB_TEXT' and it.GetLayer() == pcbnew.F_SilkS:
             it.SetLayer(pcbnew.F_Fab)
     if p['key'] == 'TP':
-        fp.SetValue(p['pins']['1']); v = fp.Value(); v.SetLayer(pcbnew.F_SilkS); v.SetVisible(True)
-        v.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0))); v.SetTextThickness(mm(0.15))
-        v.SetTextAngleDegrees(0); v.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y + (2.0 if int(p['ref'][2:]) % 2 else -2.0))))
+        fp.SetValue(p['pins']['1'])      # labelled by route_power.py
     elif r.GetLayer() == pcbnew.F_SilkS:
         cy = fp.GetCourtyard(pcbnew.F_CrtYd)
         bb = cy.BBox() if cy.OutlineCount() else fp.GetBoundingBox(False)
@@ -98,6 +103,17 @@ for p in P:
         dx, dy = REFPOS.get(p['ref'], (0, None))
         r.SetPosition(pcbnew.VECTOR2I(mm(x + dx), bb.GetTop() - mm(0.75) if dy is None else mm(y + dy)))
 
-# logo footprint (LOGO1) is kept where it is
+# logo footprint (LOGO1): centred on design.LOGO and scaled to its width (idempotent: scales from the current size)
+if logo is not None:
+    logo.SetPosition(pcbnew.VECTOR2I(0, 0)); logo.SetOrientationDegrees(0)
+    shapes = [it for it in logo.GraphicalItems() if it.GetClass() == 'PCB_SHAPE']
+    bb = shapes[0].GetBoundingBox()
+    for s in shapes[1:]: bb.Merge(s.GetBoundingBox())
+    sc = mm(LOGO['w']) / bb.GetWidth(); c = bb.GetCenter()
+    for s in shapes:
+        s.Move(pcbnew.VECTOR2I(-c.x, -c.y)); s.Scale(sc)
+    for f in logo.GetFields(): f.SetPosition(pcbnew.VECTOR2I(0, 0))
+    logo.SetPosition(pcbnew.VECTOR2I(mm(LOGO['x']), mm(LOGO['y'])))
+    pcbnew.FootprintSave(os.path.join(ST, 'AEGIS.pretty'), logo)   # keep the library copy identical to the scaled board copy
 b.Save(PCB)
 print('placed', len(P))

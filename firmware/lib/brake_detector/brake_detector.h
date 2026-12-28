@@ -27,7 +27,7 @@ namespace aegis {
 constexpr float kGravity = 9.80665f;
 
 struct DetectorConfig {
-    float sample_hz = 200.0f;         // accelerometer output data rate (MMA8452Q at 200 Hz)
+    float sample_hz = 200.0f;         // accelerometer output data rate (rev 4 accelerometer at 200 Hz)
     float logic_hz = 50.0f;           // decision rate after decimation
     float lpf_hz = 2.0f;              // per-axis low-pass corner
 

@@ -580,15 +580,7 @@
       },
       {
         "netclass": "Supply",
-        "pattern": "/+3V3B"
-      },
-      {
-        "netclass": "Supply",
         "pattern": "/+3.3V"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/+3V3U"
       },
       {
         "netclass": "Supply",

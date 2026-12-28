@@ -16,7 +16,7 @@
 
 using namespace aegis;
 
-static const float FS = 200.0f;   // MMA8452Q output data rate on rev 3
+static const float FS = 200.0f;   // accelerometer output data rate (rev 4: Tokmas LIS2DH12TR / MC3479 type)
 static int g_failures = 0;
 #define CHECK(cond, ...)                                                   \
     do {                                                                   \
@@ -106,7 +106,7 @@ static void simulate(const Ride& ride, const Sensor& sensor, BrakeDetector& det,
     std::uniform_real_distribution<float> uni(0, 1);
     const Mat3& mount = sensor.M;
     const Vec3 offset = sensor.offset;
-    // 4 mg/LSB at +-8 g
+    // 4 mg/LSB at +-8 g: coarser than the rev 4 sensor (0.24 mg/LSB, 16-bit at +-8 g), so a conservative test
     const float lsb = 0.004f * kGravity, clip = 8.0f * kGravity;
     // engine vibration: two harmonics in fixed bike-frame directions, frequency drifting with "rpm"
     Vec3 vdir1 = normalized(Vec3(gauss(rng), gauss(rng), gauss(rng)));
