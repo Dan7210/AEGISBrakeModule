@@ -15,8 +15,9 @@ for (a, A), (c, C) in itertools.combinations(boxes.items(), 2):
         if pa.OutlineCount() and pa.Area() > 1e6 * 0.0001: print('overlap %-5s %-5s %.2f x %.2f  area %.3f' % (a, c, ox, oy, pa.Area() / 1e12))
 for r, A in boxes.items():
     if A[0] < BOARD['x0'] or A[1] < BOARD['y0'] or A[2] > BOARD['x1'] or A[3] > BOARD['y1']: print('outside', r, ['%.2f' % v for v in A])
-ax0, ay0, ax1, ay1 = ANTENNA_KEEPOUT
-for f in b.GetFootprints():
+if ANTENNA_KEEPOUT:
+  ax0, ay0, ax1, ay1 = ANTENNA_KEEPOUT
+  for f in b.GetFootprints():
     if f.GetReference() == 'U2': continue
     for q in f.Pads():
         x, y = T(q.GetPosition().x), T(q.GetPosition().y)

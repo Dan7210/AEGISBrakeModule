@@ -33,12 +33,12 @@ for f in b.GetFootprints():
         if p.GetDrillSize().x > 0:
             holes_all.append((T(p.GetPosition().x), T(p.GetPosition().y), T(max(p.GetDrillSize().x, p.GetDrillSize().y)) / 2))
 n = 0
-ax0, ay0, ax1, ay1 = ANTENNA_KEEPOUT
+ax0, ay0, ax1, ay1 = ANTENNA_KEEPOUT or (0, 0, 0, 0)
 y = BOARD['y0'] + 1.5
 while y < BOARD['y1'] - 1.0:
     x = BOARD['x0'] + 1.5
     while x < BOARD['x1'] - 1.0:
-        ok = not (ax0 - 0.5 < x < ax1 and ay0 - 0.5 < y < ay1 + 0.5)    # antenna keep-out
+        ok = not (ANTENNA_KEEPOUT and ax0 - 0.5 < x < ax1 and ay0 - 0.5 < y < ay1 + 0.5)    # antenna keep-out
         ok = ok and all(math.hypot(x - hx, y - hy) > 3.4 for hx, hy in holes)
         ok = ok and all(math.hypot(x - px, y - py) > 3.0 for px, py in placed)
         ok = ok and all(math.hypot(x - hx, y - hy) - hr - 0.15 > 0.4 for hx, hy, hr in holes_all)

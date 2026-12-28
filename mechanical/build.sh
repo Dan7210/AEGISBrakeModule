@@ -15,8 +15,8 @@ cp "$SWD"/SolidWorks.Interop.{sldworks,swconst}.dll bin/
   '-r:bin\SolidWorks.Interop.sldworks.dll' '-r:bin\SolidWorks.Interop.swconst.dll' 'src\AegisEnclosure.cs'
 
 if [ "$1" != "nopcba" ]; then
-  # board STEP with its centre at the origin (the board outline spans 60..112 x 60..98 mm in KiCad)
-  "$KC" pcb export step --subst-models --no-dnp --user-origin 86x79mm --force \
+  # board STEP with its centre at the origin (the board outline spans 60..100 x 60..90 mm in KiCad)
+  "$KC" pcb export step --subst-models --no-dnp --user-origin 80x75mm --force \
     -o AEGIS_PCBA.step ../MotorcycleBLC/MotorcycleBLC.kicad_pcb | grep -v -i vrml
 fi
 bin/AegisEnclosure.exe . $1

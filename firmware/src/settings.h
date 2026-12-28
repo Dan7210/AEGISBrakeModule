@@ -1,6 +1,7 @@
-// Persistent settings and calibration (NVS via Preferences).
+// Persistent settings and calibration, in the EEPROM emulation of the CH32X035 core
+// (the last 1 KB of flash; EEPROM.commit() erases and rewrites it).
 #pragma once
-#include <Preferences.h>
+#include <EEPROM.h>
 #include "brake_detector.h"
 
 namespace settings {
@@ -12,52 +13,44 @@ struct StoredConfig {
     aegis::DetectorConfig cfg;
 };
 
+constexpr int kCfgAddr = 0;
+constexpr int kCalAddr = 256;
+static_assert(sizeof(StoredConfig) <= kCalAddr, "config record overlaps the calibration record");
+static_assert(kCalAddr + sizeof(aegis::Calibration) <= 1024, "calibration does not fit the 1 KB EEPROM page");
+
+inline void begin() { EEPROM.begin(); }
+
 inline bool loadConfig(aegis::DetectorConfig& out) {
-    Preferences p;
-    if (!p.begin("aegis", true)) return false;
     StoredConfig s;
-    bool ok = p.getBytesLength("cfg") == sizeof(s) && p.getBytes("cfg", &s, sizeof(s)) == sizeof(s) &&
-              s.magic == StoredConfig::kMagic && s.size == sizeof(aegis::DetectorConfig);
-    p.end();
-    if (ok) out = s.cfg;
-    return ok;
+    EEPROM.get(kCfgAddr, s);
+    if (s.magic != StoredConfig::kMagic || s.size != sizeof(aegis::DetectorConfig)) return false;
+    out = s.cfg;
+    return true;
 }
 
 inline bool saveConfig(const aegis::DetectorConfig& cfg) {
-    Preferences p;
-    if (!p.begin("aegis", false)) return false;
     StoredConfig s;
     s.cfg = cfg;
-    bool ok = p.putBytes("cfg", &s, sizeof(s)) == sizeof(s);
-    p.end();
-    return ok;
+    EEPROM.put(kCfgAddr, s);
+    return EEPROM.commit();
 }
 
 inline bool loadCalibration(aegis::Calibration& out) {
-    Preferences p;
-    if (!p.begin("aegis", true)) return false;
     aegis::Calibration c;
-    bool ok = p.getBytesLength("cal") == sizeof(c) && p.getBytes("cal", &c, sizeof(c)) == sizeof(c) &&
-              c.magic == aegis::Calibration::kMagic && c.version == aegis::Calibration::kVersion;
-    p.end();
-    if (ok) out = c;
-    return ok;
+    EEPROM.get(kCalAddr, c);
+    if (c.magic != aegis::Calibration::kMagic || c.version != aegis::Calibration::kVersion) return false;
+    out = c;
+    return true;
 }
 
 inline bool saveCalibration(const aegis::Calibration& c) {
-    Preferences p;
-    if (!p.begin("aegis", false)) return false;
-    bool ok = p.putBytes("cal", &c, sizeof(c)) == sizeof(c);
-    p.end();
-    return ok;
+    EEPROM.put(kCalAddr, c);
+    return EEPROM.commit();
 }
 
 inline void eraseAll() {
-    Preferences p;
-    if (p.begin("aegis", false)) {
-        p.clear();
-        p.end();
-    }
+    for (size_t i = 0; i < EEPROM.length(); i++) EEPROM.write(static_cast<int>(i), 0xFF);
+    EEPROM.commit();
 }
 
 }  // namespace settings

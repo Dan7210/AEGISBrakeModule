@@ -41,12 +41,57 @@ for v in list(vias):
         print('drop via', v.GetNetname(), round(T(v.GetPosition().x), 2), round(T(v.GetPosition().y), 2), 'tracks', ends_at(v))
         b.Delete(v); n_v += 1
 
+# vias the autorouter left too close to the board edge: nudge them inward, dragging their track ends along
+import os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from design import BOARD
+EDGE = 0.36
+n_e = 0
+for v in [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA']:
+    x, y, r = T(v.GetPosition().x), T(v.GetPosition().y), T(v.GetWidth(pcbnew.F_Cu)) / 2
+    nx = min(max(x, BOARD['x0'] + EDGE + r), BOARD['x1'] - EDGE - r)
+    ny = min(max(y, BOARD['y0'] + EDGE + r), BOARD['y1'] - EDGE - r)
+    if (nx, ny) == (x, y) or v.IsLocked(): continue
+    old = v.GetPosition(); new = pcbnew.VECTOR2I(mm(nx), mm(ny))
+    for t in b.GetTracks():
+        if t.GetClass() != 'PCB_TRACK': continue
+        if t.GetStart() == old: t.SetStart(new)
+        if t.GetEnd() == old: t.SetEnd(new)
+    v.SetPosition(new); n_e += 1
+    print('edge via %s moved %.2f,%.2f -> %.2f,%.2f' % (v.GetNetname(), x, y, nx, ny))
+
+# tracks the autorouter ran along a straight board edge (it keeps only its 0.2 mm clearance there, DRC wants 0.3):
+# move the track ends that sit in the edge zone inward, dragging joined tracks and vias along. Ends on pads stay.
+TEDGE = 0.31
+def on_pad(pt):
+    for f in b.GetFootprints():
+        for pd in f.Pads():
+            if pd.HitTest(pt): return True
+    return False
+n_t = 0
+for t in [t for t in b.GetTracks() if t.GetClass() == 'PCB_TRACK' and not t.IsLocked()]:
+    w = T(t.GetWidth()) / 2
+    lim = dict(x0=BOARD['x0'] + TEDGE + w, x1=BOARD['x1'] - TEDGE - w, y0=BOARD['y0'] + TEDGE + w, y1=BOARD['y1'] - TEDGE - w)
+    for pt in (t.GetStart(), t.GetEnd()):
+        x, y = T(pt.x), T(pt.y)
+        nx = min(max(x, lim['x0']), lim['x1']); ny = min(max(y, lim['y0']), lim['y1'])
+        if (nx, ny) == (x, y) or on_pad(pt): continue
+        old = pcbnew.VECTOR2I(pt.x, pt.y); new = pcbnew.VECTOR2I(mm(nx), mm(ny))
+        for u in b.GetTracks():
+            if u.GetClass() == 'PCB_VIA':
+                if u.GetPosition() == old and not u.IsLocked(): u.SetPosition(new)
+            else:
+                if u.GetStart() == old: u.SetStart(new)
+                if u.GetEnd() == old: u.SetEnd(new)
+        n_t += 1
+        print('edge track end %s moved %.2f,%.2f -> %.2f,%.2f' % (t.GetNetname(), x, y, nx, ny))
+
 # small GND pads that get <2 thermal spokes: connect solid
 n_p = 0
 for f in b.GetFootprints():
-    if f.GetReference() in ('J2', 'U8'):
+    if f.GetReference() in ('J2', 'U8', 'U2', 'C5'):
         for p in f.Pads():
             if p.GetNetname() == '/GND':
                 p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL); n_p += 1
 b.Save(sys.argv[1])
-print('widened', n_w, 'vias dropped', n_v, 'solid GND pads', n_p)
+print('widened', n_w, 'vias dropped', n_v, 'edge vias moved', n_e, 'edge track ends moved', n_t, 'solid GND pads', n_p)

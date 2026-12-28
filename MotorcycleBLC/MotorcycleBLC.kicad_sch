@@ -7,11 +7,749 @@
 	(title_block
 		(title "AEGIS Motorcycle Brake Light Controller")
 		(date "2026-12-28")
-		(rev "4")
-		(comment 1 "Rev 4: 52 x 38 mm, Economic PCBA, SS54 rail diode, MMA8451Q")
+		(rev "5")
+		(comment 1 "Rev 5: 40 x 30 mm, Economic PCBA, CH32X035 MCU, linear supply")
 		(comment 4 "Author: Daniel Marquez")
 	)
 	(lib_symbols
+		(symbol "AEGIS:CH32X035G8U6"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -10.16 21.59 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "CH32X035G8U6"
+				(at -10.16 -24.82 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "WCH CH32X035G8U6 RISC-V MCU, 62K flash, 20K RAM, USB FS device, QFN-28 4x4 (EP = GND)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "CH32X035G8U6_0_1"
+				(rectangle
+					(start -10.16 20.32)
+					(end 10.16 -20.32)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "CH32X035G8U6_1_1"
+				(pin bidirectional line
+					(at 12.7 -15.24 180)
+					(length 2.54)
+					(name "PC15/CC2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -12.7 17.78 0)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 -10.16 0)
+					(length 2.54)
+					(name "PC0/A10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 -12.7 0)
+					(length 2.54)
+					(name "PC3/A13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 15.24 0)
+					(length 2.54)
+					(name "PA0/A0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 12.7 0)
+					(length 2.54)
+					(name "PA1/A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 10.16 0)
+					(length 2.54)
+					(name "PA2/A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 7.62 0)
+					(length 2.54)
+					(name "PA3/A3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 5.08 0)
+					(length 2.54)
+					(name "PA4/A4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 2.54 0)
+					(length 2.54)
+					(name "PA5/A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 0 0)
+					(length 2.54)
+					(name "PA6/A6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "PA7/A7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 -5.08 0)
+					(length 2.54)
+					(name "PB0/A8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "PB3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "PB4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 -7.62 0)
+					(length 2.54)
+					(name "PB1/A9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "PB6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -5.08 180)
+					(length 2.54)
+					(name "PB7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -7.62 180)
+					(length 2.54)
+					(name "PB8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -10.16 180)
+					(length 2.54)
+					(name "PB9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 7.62 180)
+					(length 2.54)
+					(name "PB10/TX1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 5.08 180)
+					(length 2.54)
+					(name "PB11/RX1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -12.7 180)
+					(length 2.54)
+					(name "PB12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 10.16 180)
+					(length 2.54)
+					(name "PC19/SCL/SWCLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 12.7 180)
+					(length 2.54)
+					(name "PC18/SDA/SWDIO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 15.24 180)
+					(length 2.54)
+					(name "PC16/UDM"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 17.78 180)
+					(length 2.54)
+					(name "PC17/UDP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -17.78 180)
+					(length 2.54)
+					(name "PC14/CC1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -22.86 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "AEGIS:L78M05"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -5.08 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "L78M05"
+				(at -5.08 -9.58 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "ST L78M05 5V 500mA linear regulator, 35V input, DPAK"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "L78M05_0_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "L78M05_1_1"
+				(pin power_in line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "VI"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "VO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "AEGIS:MMA8451Q"
 			(pin_names
 				(offset 1.016)
@@ -383,195 +1121,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "AEGIS:TPS560430X"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -7.62 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Value" "TPS560430X"
-				(at -7.62 -9.58 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "TI TPS560430X 36V 600mA buck, 1.1MHz, adjustable (VREF 1.0V)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TPS560430X_0_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "TPS560430X_1_1"
-				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "CB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "FB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 0 0)
-					(length 2.54)
-					(name "EN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "VIN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "SW"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "AEGIS:VN7140AS"
 			(pin_names
 				(offset 1.016)
@@ -789,6 +1338,141 @@
 						)
 					)
 					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "AEGIS:XC6206P332"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -5.08 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "XC6206P332"
+				(at -5.08 -9.58 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Torex XC6206 3.3V 200mA LDO, 6V max input, SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "XC6206P332_0_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "XC6206P332_1_1"
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2461,184 +3145,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:L"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "L"
-				(at -1.27 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "L"
-				(at 1.905 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Inductor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "inductor choke coil reactor magnetic"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "L_0_1"
-				(arc
-					(start 0 2.54)
-					(mid 0.6323 1.905)
-					(end 0 1.27)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 1.27)
-					(mid 0.6323 0.635)
-					(end 0 0)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 0)
-					(mid 0.6323 -0.635)
-					(end 0 -1.27)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 -1.27)
-					(mid 0.6323 -1.905)
-					(end 0 -2.54)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "L_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:LED"
 			(pin_numbers
 				(hide yes)
@@ -3079,445 +3585,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "RF_Module:ESP32-C3-WROOM-02"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -12.192 21.336 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "ESP32-C3-WROOM-02"
-				(at 12.192 21.336 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "RF_Module:ESP32-C3-WROOM-02"
-				(at 0 0.635 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.espressif.com/sites/default/files/documentation/esp32-c3-wroom-02_datasheet_en.pdf"
-				(at 0 0.635 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "802.11 b/g/n Wi­Fi and Bluetooth 5 module, ESP32­C3 SoC, RISC­V microprocessor, On-board antenna"
-				(at 0 0.635 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "esp32 espressif WiFi Bluetooth LE"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "ESP32?C3*WROOM?02*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "ESP32-C3-WROOM-02_1_1"
-				(rectangle
-					(start -12.7 20.32)
-					(end 12.7 -20.32)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin power_in line
-					(at 0 22.86 270)
-					(length 2.54)
-					(name "3V3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -15.24 17.78 0)
-					(length 2.54)
-					(name "EN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 2.54 0)
-					(length 2.54)
-					(name "IO4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 0 0)
-					(length 2.54)
-					(name "IO5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 -2.54 0)
-					(length 2.54)
-					(name "IO6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 -5.08 0)
-					(length 2.54)
-					(name "IO7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 -7.62 0)
-					(length 2.54)
-					(name "IO8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 -10.16 0)
-					(length 2.54)
-					(name "IO9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -22.86 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 -12.7 0)
-					(length 2.54)
-					(name "IO10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 15.24 17.78 180)
-					(length 2.54)
-					(name "IO20/RXD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 15.24 15.24 180)
-					(length 2.54)
-					(name "IO21/TXD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 -15.24 0)
-					(length 2.54)
-					(name "IO18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 -17.78 0)
-					(length 2.54)
-					(name "IO19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 5.08 0)
-					(length 2.54)
-					(name "IO3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 7.62 0)
-					(length 2.54)
-					(name "IO2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 10.16 0)
-					(length 2.54)
-					(name "IO1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 12.7 0)
-					(length 2.54)
-					(name "IO0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -22.86 90)
-					(length 2.54)
-					(hide yes)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Switch:SW_Push"
 			(pin_numbers
 				(hide yes)
@@ -3798,29 +3865,28 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "LAMP DRIVER (VN7140AS) + SENSE"
+	(text "The bike brake switch also drives the BRAKE wire; AEGIS only ADDS light (engine braking). The bike brake light never depends on this board."
 		(exclude_from_sim no)
-		(at 330.2 33.02 0)
-		(effects
-			(font
-				(size 2 2)
-				(thickness 0.4)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "0553f6c1-7420-4269-96e3-c766f1177bb4")
-	)
-	(text "GPIO map: IO10 lamp enable | IO8 lamp-sense enable | IO3 lamp current ADC | IO1 brake-wire ADC | IO4 supply ADC | IO7 accel INT1 | IO5 SDA | IO6 SCL | IO18/19 USB | IO9 BOOT | IO2, IO0 spare"
-		(exclude_from_sim no)
-		(at 20.32 285 0)
+		(at 20.32 279.4 0)
 		(effects
 			(font
 				(size 1.6 1.6)
 			)
 			(justify left bottom)
 		)
-		(uuid "0cd91007-3a03-4b20-9f72-211173a5f02f")
+		(uuid "0bc07fa7-d7e2-4e9c-850d-4291e9147219")
+	)
+	(text "SW1: BOOT: hold while powering up (plugging in USB) to start the ROM USB bootloader"
+		(exclude_from_sim no)
+		(at 358.14 223.4 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "10bec3a3-ede8-4b34-8a12-f4ca424824f2")
 	)
 	(text "C22: MMA8451Q BYP capacitor (75-470nF)"
 		(exclude_from_sim no)
@@ -3832,23 +3898,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "11a1212a-97f9-4f18-9bee-415c5e059d44")
+		(uuid "1797d172-3231-4a0a-929c-c4a062a35822")
 	)
-	(text "R27: Holds the lamp off while the ESP32 boots"
+	(text "LAMP DRIVER (VN7140AS) + SENSE"
 		(exclude_from_sim no)
-		(at 320.04 55.76 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "1d6f010a-6bec-4367-a7b0-19afff3bf0ea")
-	)
-	(text "ACCELEROMETER (NXP MMA8451Q, 14-bit, I2C 0x1C)"
-		(exclude_from_sim no)
-		(at 20.32 205.74 0)
+		(at 330.2 33.02 0)
 		(effects
 			(font
 				(size 2 2)
@@ -3857,198 +3911,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1e7c64ab-3527-411b-91b7-5971251c17ba")
-	)
-	(text "U1: Protected high-side driver, MultiSense feedback"
-		(exclude_from_sim no)
-		(at 345.44 78.62 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "1f2356da-4e83-4bb1-b10c-d533d19b8a0d")
-	)
-	(text "U8: I2C address 0x1C (SA0=GND). INT1 to IO7, INT2 unused. Pin 3 is do-not-connect"
-		(exclude_from_sim no)
-		(at 55.88 251.34 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "2c4344b9-f30e-40d5-9fed-e550410aa624")
-	)
-	(text "D1: Lamp-on LED"
-		(exclude_from_sim no)
-		(at 394.97 73.54 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "4d4df823-92dc-4263-a63b-af331b59e8ce")
-	)
-	(text "R32: IO8 strapping pull-up (must be high for ROM download)"
-		(exclude_from_sim no)
-		(at 355.6 203.08 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "4e20c787-c97b-4ab8-ae87-3188f6507d58")
-	)
-	(text "R22: Brake-wire sense: 100k/10k, 32V -> 2.9V"
-		(exclude_from_sim no)
-		(at 347.98 111.64 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "5c5e48e3-901a-466d-b160-36c718a5e1e5")
-	)
-	(text "ESP32-C3-WROOM-02 (native USB on IO18/IO19)"
-		(exclude_from_sim no)
-		(at 299.72 132.08 0)
-		(effects
-			(font
-				(size 2 2)
-				(thickness 0.4)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "6569c617-5d2f-4057-9fb1-17132829aa69")
-	)
-	(text "SW1: BOOT on IO9 (hold during reset for ROM download)"
-		(exclude_from_sim no)
-		(at 358.14 223.4 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "686d5d3a-c08a-4c2f-bcae-a08a0898279a")
-	)
-	(text "On USB power alone the 12V rail sits at ~4.6V: firmware must not drive the lamp unless VIN_SNS shows bike voltage."
-		(exclude_from_sim no)
-		(at 20.32 273.8 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left bottom)
-		)
-		(uuid "729e8572-9cd5-4973-bdde-60d2a68bf095")
-	)
-	(text "The bike brake switch also drives the BRAKE wire; AEGIS only ADDS light (engine braking). The bike brake light never depends on this board."
-		(exclude_from_sim no)
-		(at 20.32 279.4 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left bottom)
-		)
-		(uuid "7a14705c-f6da-4325-baab-307723923755")
-	)
-	(text "D7: USB 5V into the 12V rail (buck input) for bench work; the SS54 keeps it out of the bike wiring"
-		(exclude_from_sim no)
-		(at 115.57 159.9 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "85283b3f-152b-469c-9d2d-7f1a73602e3e")
-	)
-	(text "D2: 3.3V power"
-		(exclude_from_sim no)
-		(at 293.37 104.02 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "8848f6ec-33ed-49e2-bff9-c113ce9c5f9b")
-	)
-	(text "R10: EN RC 10k/1uF per Espressif"
-		(exclude_from_sim no)
-		(at 386.08 203.08 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "893f9881-cb53-478b-a5ab-f4f13e2410e0")
-	)
-	(text "J1: Harness solder pads (0.75 mm2 / 18 AWG): 1 = +12V switched (ignition), 2 = GND, 3 = brake-lamp wire"
-		(exclude_from_sim no)
-		(at 25.4 73.54 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "95f00e4a-bb0d-4217-8151-508cfaa52025")
-	)
-	(text "R33: IO2 strapping pull-up; IO2 is otherwise unused"
-		(exclude_from_sim no)
-		(at 345.44 203.08 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "9c44616e-175e-4ef2-8aa9-be22dc5a0710")
-	)
-	(text "U4: Adjustable 1.1 MHz, PFM at light load. VOUT = 1.00V x (1 + R34/R35) = 3.35V"
-		(exclude_from_sim no)
-		(at 248.92 78.62 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "a9a34344-0725-4313-981d-b4a65a61fa6e")
-	)
-	(text "D4: Clamps transients on the shared brake-lamp wire"
-		(exclude_from_sim no)
-		(at 334.01 86.24 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "aa9f69f1-cbb3-4be9-b7ad-3e6700395c85")
+		(uuid "31b07224-4e38-4a2c-872d-b477a13c1680")
 	)
 	(text "D5: Series Schottky for the whole 12V rail: blocks reverse battery and brake-wire back-feed into the 12V input (5A, 40V)"
 		(exclude_from_sim no)
@@ -4060,37 +3923,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "aab2c1df-4266-4f87-a8af-b0d0bc339776")
+		(uuid "485a4419-c2db-4538-a243-c70efe3ac9bc")
 	)
-	(text "BUCK 12V -> 3.3V (TPS560430X, 1.1MHz, VOUT = 1.0V x (1 + 47k/20k))"
+	(text "D3: Bidirectional: clamps <=32.4V; blocks nothing at -14V"
 		(exclude_from_sim no)
-		(at 215.9 33.02 0)
-		(effects
-			(font
-				(size 2 2)
-				(thickness 0.4)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "c1ebf498-061a-4019-9b67-8b8c57bafa0a")
-	)
-	(text "TEST PADS / MOUNTING"
-		(exclude_from_sim no)
-		(at 157.48 205.74 0)
-		(effects
-			(font
-				(size 2 2)
-				(thickness 0.4)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "c262a00a-2fc5-4775-8871-bca28052bdaa")
-	)
-	(text "SW2: RESET"
-		(exclude_from_sim no)
-		(at 381 223.4 0)
+		(at 59.69 65.92 0)
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -4098,7 +3935,19 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ce2f0c20-41a1-4af3-b8a9-a469ca79c5b9")
+		(uuid "48be6392-2aa4-4af7-99aa-82ffa8b67362")
+	)
+	(text "D4: Clamps transients on the shared brake-lamp wire"
+		(exclude_from_sim no)
+		(at 334.01 86.24 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "48e7352d-05de-4a86-9f6f-81468905fce1")
 	)
 	(text "INPUT PROTECTION: fuse, bidirectional TVS, series Schottky (reverse battery + brake-wire back-feed)"
 		(exclude_from_sim no)
@@ -4111,11 +3960,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d60869c4-89fb-4645-b6e1-d8892a35bc42")
+		(uuid "5430e17a-cbb7-4551-ac4d-4bea4d8d606a")
 	)
-	(text "R28: MultiSense: V = I_lamp / 470 x 1k"
+	(text "D1: Lamp-on LED"
 		(exclude_from_sim no)
-		(at 381 96.4 0)
+		(at 394.97 73.54 0)
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -4123,7 +3972,83 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d94589a8-e772-42c9-970e-9c2ca88185a8")
+		(uuid "6d6b4bbe-3e37-4591-a538-1761cb0fbf47")
+	)
+	(text "USB-C service port (5.1k CC pull-downs); VBUS -> 5V node through B5819W"
+		(exclude_from_sim no)
+		(at 20.32 132.08 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "739ac247-13c2-4cd3-8076-5f406368dead")
+	)
+	(text "R20: Pulls PC17 (USB D+) up while BOOT is held"
+		(exclude_from_sim no)
+		(at 386.08 203.08 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "8142b338-bc78-4ba5-bdf9-e192c3dc1b4d")
+	)
+	(text "MCU: WCH CH32X035G8U6 (RISC-V, USB FS on PC16/PC17, ROM USB bootloader)"
+		(exclude_from_sim no)
+		(at 299.72 132.08 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "86178f58-695e-498e-b7ab-df0e9f4f3d51")
+	)
+	(text "TEST PADS / MOUNTING"
+		(exclude_from_sim no)
+		(at 157.48 205.74 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "8b8aad24-142a-4e33-8cc9-b7d91c433b5b")
+	)
+	(text "U2: USB FS device on PC16/PC17 (no crystal). I2C1 on PC18/PC19 (remap 3), which are the SWD pins"
+		(exclude_from_sim no)
+		(at 327.66 195.46 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "97943639-7362-48e8-9c1c-eeafffa32b8b")
+	)
+	(text "SUPPLY 12V -> 5V (L78M05) -> 3.3V (XC6206); USB VBUS ORed onto 5V"
+		(exclude_from_sim no)
+		(at 215.9 33.02 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "a3305e26-b591-4923-9a24-c4f8fc2e3d52")
 	)
 	(text "R31: Logic-pin protection resistor (ST recommendation)"
 		(exclude_from_sim no)
@@ -4135,11 +4060,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e3c72bc5-30d4-4673-8d94-4ad191d7322e")
+		(uuid "a7e10f22-0b25-4ba3-ab47-07382ea2ec71")
 	)
-	(text "D3: Bidirectional: clamps <=32.4V; blocks nothing at -14V"
+	(text "U8: I2C address 0x1C (SA0=GND). INT1 to PB12, INT2 unused. Pin 3 is do-not-connect"
 		(exclude_from_sim no)
-		(at 59.69 65.92 0)
+		(at 55.88 251.34 0)
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -4147,7 +4072,148 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e594756b-ac47-450a-902e-0f997d6d5315")
+		(uuid "a9ee234c-ae23-42e2-96fe-411946cb2e8b")
+	)
+	(text "R22: Brake-wire sense: 100k/10k, 32V -> 2.9V"
+		(exclude_from_sim no)
+		(at 347.98 111.64 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ad2293a4-7e65-473b-90fb-c53fc778af7f")
+	)
+	(text "C1: XC6206 input capacitor"
+		(exclude_from_sim no)
+		(at 276.86 93.86 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ae65f6fc-fe3c-439f-9b38-645bee89bb81")
+	)
+	(text "J1: Harness solder pads (0.75 mm2 / 18 AWG): 1 = +12V switched (ignition), 2 = GND, 3 = brake-lamp wire"
+		(exclude_from_sim no)
+		(at 25.4 73.54 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b1876e9f-2ddc-4fa9-a5b2-41ccbea78b36")
+	)
+	(text "Pin map: PC0 lamp enable | PA1 lamp-sense enable | PA5 lamp current ADC | PA4 brake-wire ADC | PA3 supply ADC | PB12 accel INT1 | PC18 SDA | PC19 SCL | PC16/PC17 USB | PB10/PB11 USART1 TX/RX"
+		(exclude_from_sim no)
+		(at 20.32 285 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "b66071dc-0c94-4be1-afe6-af5cc11ffdc0")
+	)
+	(text "D7: 5V OR-ing: regulator side"
+		(exclude_from_sim no)
+		(at 252.73 68.46 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c248c3f0-91fe-4d83-8c91-0d3d24ab67b0")
+	)
+	(text "R28: MultiSense: V = I_lamp / 470 x 1k"
+		(exclude_from_sim no)
+		(at 381 96.4 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c2e016a1-c014-48eb-b549-cbbc6be5b91d")
+	)
+	(text "D8: 5V OR-ing: USB side. VBUS powers the 5V node only, never the 12V rail or the lamp"
+		(exclude_from_sim no)
+		(at 115.57 159.9 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c8892990-b15f-4e33-841d-a85a9975ce00")
+	)
+	(text "D2: 3.3V power"
+		(exclude_from_sim no)
+		(at 311.15 104.02 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "cab818af-051d-4bf8-a779-b3255a65419f")
+	)
+	(text "Programming: hold BOOT (PC17 pulled up) while plugging in USB, or send the console command bootloader. Flash with wchisp."
+		(exclude_from_sim no)
+		(at 20.32 268.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "cc93a0c3-81f4-4c9b-84a8-9d86275b9451")
+	)
+	(text "C2: XC6206 output capacitor"
+		(exclude_from_sim no)
+		(at 304.8 93.86 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "cded3714-7679-4782-adf8-b90ac0b409e8")
+	)
+	(text "On USB power alone the 12V rail is unpowered (VIN_SNS = 0V): firmware must not drive the lamp unless VIN_SNS shows bike voltage."
+		(exclude_from_sim no)
+		(at 20.32 273.8 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "d5617de2-adb8-4195-9f31-d96a3312a20d")
+	)
+	(text "U4: L78M05ABDT, 35V input (TVS clamp 32.4V), ~6mA quiescent. ~0.25W at 14.4V and 25mA"
+		(exclude_from_sim no)
+		(at 218.44 78.62 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d938f76f-b599-408c-8b20-103d72d0a309")
 	)
 	(text "R5: GND network, <=120R"
 		(exclude_from_sim no)
@@ -4159,24 +4225,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e85df75b-333b-4e1a-9ad6-f8ce3e8c057e")
+		(uuid "dbec5117-35f5-44e4-84f1-e3b179243b5b")
 	)
-	(text "USB-C service port (5.1k CC pull-downs); VBUS -> 12V rail through B5819W"
+	(text "U5: XC6206P332, 6V max input, 0.25V dropout"
 		(exclude_from_sim no)
-		(at 20.32 132.08 0)
-		(effects
-			(font
-				(size 2 2)
-				(thickness 0.4)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "ee278f7e-762e-4c81-8cae-b3e66cf6b8a6")
-	)
-	(text "J2: Service port: firmware and configuration, lid off only"
-		(exclude_from_sim no)
-		(at 27.94 185.3 0)
+		(at 281.94 78.62 0)
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -4184,11 +4237,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f5ccfbfb-4349-49de-80bb-4d05d1e91543")
+		(uuid "dfe6fc54-fa21-451d-a46f-e43f1b530986")
 	)
-	(text "U2: Antenna at board edge, keep-out on both layers. Strapping: IO2 and IO8 pulled high, IO9 = BOOT"
+	(text "R27: Holds the lamp off while the MCU starts"
 		(exclude_from_sim no)
-		(at 325.12 195.46 0)
+		(at 320.04 55.76 0)
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -4196,9 +4249,21 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fac8cc43-574e-4087-b4f3-ef9440814812")
+		(uuid "e651e779-0976-4b79-bd76-d857407f22cf")
 	)
-	(text "R24: Supply sense 100k/10k. Reads ~0.4V when only USB powers the board"
+	(text "C12: L78M05 output capacitor (0.1uF min)"
+		(exclude_from_sim no)
+		(at 243.84 78.62 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "efdf4cc3-dbd5-4e2d-90b7-01d1405190be")
+	)
+	(text "R24: Supply sense 100k/10k. Reads 0V when only USB powers the board"
 		(exclude_from_sim no)
 		(at 160.02 65.92 0)
 		(effects
@@ -4208,1523 +4273,136 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fb97cfa4-e9fb-4a54-bf97-f30f8b64ef79")
+		(uuid "f4ddc1a1-afe2-4caf-bb80-deafc71578ad")
 	)
-	(no_connect
-		(at 50.8 167.64)
-		(uuid "308ffc23-14a0-40d6-8a30-bdad8d8b3d68")
+	(text "U1: Protected high-side driver, MultiSense feedback"
+		(exclude_from_sim no)
+		(at 345.44 78.62 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "fa5d0aee-22af-4a04-a91e-32a2ea492e21")
+	)
+	(text "J2: Service port: firmware and console, lid off only"
+		(exclude_from_sim no)
+		(at 27.94 185.3 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "fbe3e601-317d-44db-b9f8-c5e2721117ef")
+	)
+	(text "ACCELEROMETER (NXP MMA8451Q, 14-bit, I2C 0x1C)"
+		(exclude_from_sim no)
+		(at 20.32 205.74 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ff1fb778-9eae-469a-b13e-157785a9c47a")
 	)
 	(no_connect
 		(at 76.2 233.68)
-		(uuid "3886dc85-5b9d-4bb8-b19d-16c396fadf93")
+		(uuid "00cb5d8c-8403-4740-bfc0-248cc508d6a0")
 	)
 	(no_connect
-		(at 76.2 228.6)
-		(uuid "3eb60ef7-1b36-409e-ab9e-f10104043779")
+		(at 327.66 165.1)
+		(uuid "0de2a6e8-f2cb-48da-91a8-beb101a938ba")
 	)
 	(no_connect
-		(at 76.2 223.52)
-		(uuid "6a33d53b-f61a-41d2-b9e9-c2aa955d3c97")
+		(at 327.66 170.18)
+		(uuid "16854658-43eb-46c3-9c3c-6b86761797fd")
 	)
 	(no_connect
-		(at 50.8 170.18)
-		(uuid "78dda496-3fac-4fcf-80b8-5b9aa5a284ab")
-	)
-	(no_connect
-		(at 76.2 231.14)
-		(uuid "c3604001-bb1f-4619-8917-a8da5df54416")
-	)
-	(no_connect
-		(at 325.12 152.4)
-		(uuid "d046b757-3a31-4c4d-892a-4f9d8e81ec60")
+		(at 327.66 177.8)
+		(uuid "21fe95b1-afca-4322-a3d5-d96850c0408c")
 	)
 	(no_connect
 		(at 76.2 226.06)
-		(uuid "f63ec064-64be-4055-9355-98c68144397a")
+		(uuid "240b40cd-b35a-48a9-bde9-f8e1cfe1e775")
+	)
+	(no_connect
+		(at 50.8 170.18)
+		(uuid "29016698-063d-49a4-8118-a281cca2f9f5")
+	)
+	(no_connect
+		(at 353.06 180.34)
+		(uuid "3257396c-e4da-44d9-868e-b0e4cef01553")
 	)
 	(no_connect
 		(at 76.2 220.98)
-		(uuid "f7e7401a-efd7-4a52-af04-a0152c7c3f79")
-	)
-	(label "GND"
-		(at 185.42 220.98 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "00cd0bcb-6a80-4773-9b41-85d78d024356")
-	)
-	(label "VIN_F"
-		(at 105.41 40.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "06525e90-4f3f-4339-9368-d79ceaf31516")
-	)
-	(label "HSS_MS"
-		(at 365.76 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "08f2f25a-123c-462f-9cf5-2480c15a54d0")
-	)
-	(label "USB_DP"
-		(at 50.8 157.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "094be044-1e46-4a44-ab61-1ea019ae7f28")
-	)
-	(label "GND"
-		(at 320.04 52.07 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "09bc95ba-2a02-44ef-84f9-6d59beaac748")
-	)
-	(label "GND"
-		(at 66.04 243.84 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0a87ec16-7860-4c1c-9269-537e22f4c2bd")
-	)
-	(label "SW"
-		(at 292.1 57.15 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0c18f50c-d635-4e13-bcec-3771ef2aa3ec")
-	)
-	(label "CB"
-		(at 281.94 44.45 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0cc96276-b264-4a81-9fea-84af9019a935")
-	)
-	(label "HSS_GND"
-		(at 355.6 71.12 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0d459492-c525-4991-bffa-b2c32b2ec25d")
-	)
-	(label "+3.3V"
-		(at 345.44 191.77 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0e9c7606-2db5-49ff-a8ca-4754a2262538")
-	)
-	(label "GND"
-		(at 368.3 107.95 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1116fde4-5ff3-4814-a74c-a411c9535abd")
-	)
-	(label "GND"
-		(at 132.08 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "12c46b9a-661b-488c-a534-2fc355d587ff")
-	)
-	(label "RXD0"
-		(at 355.6 147.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "12dca6ac-0c48-4cfe-874c-568795365fea")
-	)
-	(label "LAMP_ISNS"
-		(at 391.16 85.09 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "139a4d1c-8f61-4b09-bd88-45b437985773")
-	)
-	(label "LAMP_ISNS"
-		(at 401.32 85.09 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1638dedb-880e-4bf2-9f78-3978c1dba959")
-	)
-	(label "+12V"
-		(at 115.57 152.4 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "193953e8-5d61-43aa-9148-f5899ef2cc2e")
-	)
-	(label "+3.3V"
-		(at 91.44 227.33 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "19700f6b-6216-4043-99c4-11cd839bcf5f")
-	)
-	(label "BRAKE"
-		(at 365.76 60.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1b788e63-4b8f-4013-9649-cfb52fe92f87")
-	)
-	(label "EN"
-		(at 325.12 147.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1f05652e-945a-4116-9503-4bed7249ffce")
-	)
-	(label "HSS_SEN"
-		(at 330.2 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "20771848-db9c-4d8a-9592-01c8ceb004ad")
-	)
-	(label "HSS_GND"
-		(at 381 69.85 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "20c658c8-ca14-4515-bf15-c7a427b4f828")
-	)
-	(label "+12V"
-		(at 248.92 60.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "22186d6f-87f8-475d-a658-ef97476756df")
-	)
-	(label "HSS_IN"
-		(at 330.2 52.07 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "224217f4-8b15-4d04-b088-085d97eb7546")
-	)
-	(label "GND"
-		(at 55.88 220.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "25756ea3-b39c-40a5-bde6-6061da7592c1")
-	)
-	(label "GND"
-		(at 340.36 187.96 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "261f4609-ff9e-42fb-b08d-afe00cae5d0c")
-	)
-	(label "GND"
-		(at 304.8 207.01 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "26a8edbe-4849-4947-b240-4c78b0fe2f90")
-	)
-	(label "USB_DP"
-		(at 325.12 182.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "276d6aec-b461-4dfc-91a8-1d969980d131")
-	)
-	(label "+3.3V"
-		(at 55.88 215.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "27bb9ba0-83f8-4764-ab6a-45af91d2af9b")
-	)
-	(label "I2C_SCL"
-		(at 325.12 167.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2a2391ef-add5-40fa-8187-675bef26d3fc")
-	)
-	(label "GND"
-		(at 271.78 100.33 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2c429fc1-4c62-4bc3-ab11-7537e4e56598")
-	)
-	(label "+3.3V"
-		(at 55.88 213.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2d0fd455-3b9f-4306-85ee-628c236d71e6")
-	)
-	(label "GND"
-		(at 401.32 92.71 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2d50f7d6-6914-41fe-934a-f2766f791e76")
-	)
-	(label "+3.3V"
-		(at 121.92 219.71 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2f1e856f-4f58-49d4-b79b-06d8507f011d")
-	)
-	(label "GND"
-		(at 317.5 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2f1f4ce0-fd7b-4581-be7b-af2efbb1474f")
-	)
-	(label "+12V"
-		(at 274.32 231.14 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "33c9200e-bdf0-460b-b108-6e05e189257d")
-	)
-	(label "FB"
-		(at 271.78 85.09 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3455e1cd-2e1d-4b5c-aa05-e540c685be7c")
-	)
-	(label "BRAKE"
-		(at 347.98 100.33 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "36007d25-f1a3-4e7a-aa0f-00c8cb67e479")
-	)
-	(label "GND"
-		(at 381 92.71 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "36599b2c-a7b0-4399-ac8e-5110a2cba231")
-	)
-	(label "VIN_SNS"
-		(at 160.02 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "365d3a44-5093-488a-8902-de5e2ff33382")
-	)
-	(label "GND"
-		(at 391.16 215.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "36992ba3-2649-40ce-b040-976a3e31ddb0")
-	)
-	(label "+3.3V"
-		(at 297.18 77.47 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "36fcc0c1-2b03-4917-91e7-bab48b36ddbf")
-	)
-	(label "+3.3V"
-		(at 307.34 54.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3a827d1d-fcbf-4152-83d2-98199eb1aaff")
-	)
-	(label "ACC_BYP"
-		(at 132.08 227.33 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3b0e3361-a4f5-4b31-90f4-b2359cd9e874")
-	)
-	(label "HSS_MS"
-		(at 381 85.09 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3c66f574-4d93-4eba-9468-7379c28cb813")
-	)
-	(label "CB"
-		(at 269.24 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3c71e025-af30-4eae-a9a0-97ee1b44b1cd")
-	)
-	(label "CC1"
-		(at 50.8 144.78 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3cb8038f-d57d-4752-ac2d-e3968913d391")
-	)
-	(label "+3.3V"
-		(at 198.12 220.98 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3d82e6d2-9b75-47ae-9fe8-3c7c4d8936b8")
-	)
-	(label "+3.3V"
-		(at 355.6 191.77 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3e72c12e-b558-4107-ae26-85f076b551ab")
-	)
-	(label "GND"
-		(at 25.4 63.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3e88bc0f-a490-4bb1-8dc7-c433c7d4a6f0")
-	)
-	(label "IO9"
-		(at 358.14 215.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "40dca84e-1d4b-4d8d-b36c-754a94e972e4")
-	)
-	(label "CC2"
-		(at 50.8 147.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "44d89dfe-99e9-4485-9a90-223b0422e3f7")
-	)
-	(label "ACC_INT1"
-		(at 325.12 170.18 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "45029db4-1ebd-4b74-b613-44f50d7c7802")
-	)
-	(label "LED1_A"
-		(at 402.59 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "46f68966-f806-450b-beab-132438d5f914")
-	)
-	(label "GND"
-		(at 170.18 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "46fc8998-2b3d-47a8-ad07-9468fd773e26")
-	)
-	(label "VIN_SNS"
-		(at 180.34 54.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4c490916-e769-4d75-aaae-203f33508dcc")
-	)
-	(label "+12V"
-		(at 132.08 54.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4d10d3df-ab3c-42da-adb0-c2f4eef6660d")
-	)
-	(label "VIN_SNS"
-		(at 325.12 162.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4da11fc9-fc06-4ad4-8127-62298322187b")
-	)
-	(label "EN"
-		(at 381 215.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4f51432f-14ca-4513-9bf9-fdf3a88bd679")
-	)
-	(label "+3.3V"
-		(at 340.36 142.24 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4fd1c2fc-e91a-4505-8d57-9732cae9f602")
-	)
-	(label "I2C_SCL"
-		(at 76.2 213.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "528074ce-ada7-404b-a1f8-4dc1bcfd643b")
-	)
-	(label "+3.3V"
-		(at 317.5 54.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "532657b5-6360-41a7-bf82-afe5433e5d74")
-	)
-	(label "BRK_SNS"
-		(at 358.14 100.33 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "535a347a-7ffe-4251-a4cd-3075a55193b5")
-	)
-	(label "GND"
-		(at 396.24 207.01 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "53d712bf-7e40-4518-861d-b5c2e66a3e1f")
-	)
-	(label "BRK_SNS"
-		(at 325.12 154.94 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5429031b-dcc5-470f-b465-097381304bba")
-	)
-	(label "HSS_MS"
-		(at 391.16 77.47 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "546270b6-8f7f-4f8e-9621-270346e44cff")
-	)
-	(label "LAMP_ISNS"
-		(at 325.12 160.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "558097f8-3d22-453a-90c1-af405e0b802c")
-	)
-	(label "VIN_F"
-		(at 50.8 54.61 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "58371963-0c31-4af7-af17-f5ee6144a818")
-	)
-	(label "GND"
-		(at 254 231.14 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5aa632ef-78f9-40c6-8b41-3a07e27cc7a0")
-	)
-	(label "GND"
-		(at 99.06 161.29 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5e875a7a-ca3b-4dd3-a3b0-93a343248acf")
-	)
-	(label "+12V"
-		(at 160.02 54.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5e8c0d49-f826-42e2-96f8-1efb523960a7")
-	)
-	(label "+3.3V"
-		(at 271.78 77.47 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5ffd9641-8deb-47c0-8b26-79ae5ceb09d5")
-	)
-	(label "+3.3V"
-		(at 314.96 199.39 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6202d4d3-d286-4e1f-9f0e-9db7ea69640d")
-	)
-	(label "HSS_SEN_IO"
-		(at 325.12 172.72 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6335f181-5d42-40b3-92f9-e4783c79c089")
-	)
-	(label "ACC_INT1"
-		(at 76.2 218.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "63790208-62eb-4f12-9ba8-6049b6baa41d")
-	)
-	(label "TXD0"
-		(at 355.6 149.86 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "653ace1d-43aa-4f9e-96de-ca96aa856d7c")
-	)
-	(label "FB"
-		(at 269.24 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "68e45f35-43e3-4e9e-b4ca-10882d13ca5e")
-	)
-	(label "GND"
-		(at 27.94 177.8 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6957865e-2c7f-46ac-a377-026db028e5f2")
-	)
-	(label "+12V"
-		(at 345.44 60.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6a0fc827-0f1a-4820-9839-3e811ae59ea9")
-	)
-	(label "VIN_RAW"
-		(at 25.4 60.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6b4542c6-9fd4-4f48-959b-fb17d65c3875")
-	)
-	(label "LED1_A"
-		(at 398.78 54.61 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6cfdc3e0-b4a2-4869-9965-bcf590e2caa0")
-	)
-	(label "IO9"
-		(at 325.12 175.26 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "716d1a1d-3701-4129-b08d-a5227ea176de")
-	)
-	(label "GND"
-		(at 180.34 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "72973a6a-e4fa-4622-ba3f-224913620abb")
-	)
-	(label "GND"
-		(at 78.74 161.29 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7315963c-a8af-4281-8fc1-8f6d57383c15")
-	)
-	(label "GND"
-		(at 236.22 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "73552c5d-1b2b-4e6a-9456-ea10a279d2d0")
-	)
-	(label "+12V"
-		(at 248.92 63.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7ed342ba-f757-46e1-adf5-c519675fdc1b")
-	)
-	(label "VIN_F"
-		(at 73.66 54.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7f1600de-0216-4116-91b6-1418af53c803")
-	)
-	(label "+12V"
-		(at 97.79 40.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7f690fec-206a-4ce8-b880-439e1cf3b76e")
-	)
-	(label "USB_DN"
-		(at 50.8 154.94 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "802d8035-62b0-4fd9-9512-1830e453a671")
-	)
-	(label "IO2"
-		(at 345.44 199.39 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "82826fde-9e04-4594-91ac-d0d38fb97536")
-	)
-	(label "I2C_SDA"
-		(at 325.12 165.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "82fbff6d-defa-4208-91b0-2b525a7adc4a")
-	)
-	(label "SW"
-		(at 269.24 60.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "830d3980-cd49-4f5b-8a73-32be22e24b62")
-	)
-	(label "GND"
-		(at 132.08 234.95 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8381d6a5-957d-4aed-b960-0d6442a2296d")
-	)
-	(label "FB"
-		(at 271.78 92.71 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8545691a-0f86-4fdf-a576-49ef367b995d")
-	)
-	(label "HSS_SEN_IO"
-		(at 330.2 54.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "85a0efcf-573e-43d0-9573-68f8573f2117")
-	)
-	(label "RXD0"
-		(at 160.02 220.98 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "88c75b05-50fe-4e45-9adf-482ab246565e")
-	)
-	(label "USB_DN"
-		(at 50.8 152.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8d0db3f8-1005-43c2-a2ab-c206d17ec006")
-	)
-	(label "USB_DP"
-		(at 50.8 160.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "90a106f1-34d2-4c1c-878f-29318653ecd1")
-	)
-	(label "IO2"
-		(at 325.12 157.48 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "91673bc0-b7fb-4ab4-96c9-adf16cc86515")
-	)
-	(label "GND"
-		(at 293.37 96.52 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "949d9105-6a52-46cd-afc3-7d8a0d080440")
-	)
-	(label "LAMP_EN"
-		(at 325.12 177.8 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "99a8d0c4-426c-4268-a821-3858e3ad8309")
-	)
-	(label "VIN_SNS"
-		(at 170.18 54.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9a779cc2-08e1-4d3c-a3a5-8e856068ab0f")
-	)
-	(label "GND"
-		(at 381 77.47 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a0be1f10-d48f-4430-a5ed-271fae218211")
-	)
-	(label "HSS_SEN_IO"
-		(at 355.6 199.39 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a2faf1fa-2feb-4e5e-baf3-1ccc381833e6")
-	)
-	(label "LED2_A"
-		(at 300.99 96.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a3511d89-932a-4544-b54e-bd0f330b294d")
-	)
-	(label "GND"
-		(at 341.63 78.74 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a52465c9-90e9-4d6f-bb51-d8185eadc2b4")
-	)
-	(label "GND"
-		(at 73.66 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a94df032-adde-4cc0-b727-2945af42ffe5")
-	)
-	(label "VIN_F"
-		(at 67.31 58.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a9beafa3-585c-4873-ac73-4a3439ba4ddf")
-	)
-	(label "+3.3V"
-		(at 111.76 219.71 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "acc08bfd-bc6e-4c86-bec7-9fe6a822e55c")
-	)
-	(label "BRK_SNS"
-		(at 347.98 107.95 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ad344010-5743-4fea-a7a1-3a5d4f0b5efb")
-	)
-	(label "BRAKE"
-		(at 334.01 78.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b0694566-9590-48e9-b3c6-e3485d592626")
-	)
-	(label "GND"
-		(at 259.08 71.12 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b105ba53-ce58-4cb8-b801-17cfacb404b6")
-	)
-	(label "USB_DN"
-		(at 325.12 180.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b16ff178-d86b-4aff-a867-da37c9764a69")
-	)
-	(label "LAMP_EN"
-		(at 320.04 44.45 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b2d7bc2f-0366-440c-9d01-39c7a0f18642")
-	)
-	(label "EN"
-		(at 386.08 199.39 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b6b2dc81-85b0-43a5-b93a-e849f37eaeeb")
-	)
-	(label "GND"
-		(at 91.44 234.95 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ba242a19-c67d-465a-91a2-1786d730b4fd")
-	)
-	(label "GND"
-		(at 68.58 161.29 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ba74e191-1ac1-451d-8ccc-0729cc74da49")
-	)
-	(label "BRAKE"
-		(at 25.4 66.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bac3b7a1-9af8-4c6d-99e8-6b7cb18d846a")
-	)
-	(label "VBUS"
-		(at 50.8 139.7 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "baeeb087-6df7-4cef-b68f-6b28e674bbed")
-	)
-	(label "HSS_SEN"
-		(at 345.44 66.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bd2d92d9-37a6-482c-9e30-2829507ed447")
-	)
-	(label "GND"
-		(at 394.97 66.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bd55decd-be17-47d7-a185-2741d7c18e0a")
-	)
-	(label "VIN_F"
-		(at 264.16 231.14 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bfdf7ab5-31ee-47ca-8298-0da67a5396ac")
-	)
-	(label "GND"
-		(at 226.06 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c43181e2-821a-43c1-bdee-3e835e5e4318")
-	)
-	(label "CC2"
-		(at 78.74 153.67 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c5a6216c-7e8c-444b-a926-f2b15d07f32a")
-	)
-	(label "VIN_RAW"
-		(at 50.8 46.99 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ca30a4fe-76a3-495d-ad4e-839d0f3087a5")
-	)
-	(label "VBUS"
-		(at 284.48 231.14 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ce569229-ef31-4e88-9692-6d2cc6ce81d8")
-	)
-	(label "GND"
-		(at 358.14 107.95 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cec6f599-c454-4837-94cc-df9323dfde71")
-	)
-	(label "I2C_SCL"
-		(at 121.92 227.33 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cf69aa95-ae20-4f37-bbf1-d51f0ff64569")
-	)
-	(label "LED2_A"
-		(at 297.18 85.09 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cfb58e8f-ea3a-435e-8192-f335498a9481")
-	)
-	(label "BRK_SNS"
-		(at 368.3 100.33 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d1e01c85-8227-41d9-bc8b-e4a1357ccb9a")
-	)
-	(label "+3.3V"
-		(at 304.8 199.39 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d2c2ec01-4ec6-4a0e-8e92-a887a3c5b4c6")
-	)
-	(label "VBUS"
-		(at 99.06 153.67 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d39973fd-69ec-4a4d-a206-e50316693194")
-	)
-	(label "CC1"
-		(at 68.58 153.67 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d3c716fd-aab5-44ee-a580-2eb87ef51476")
-	)
-	(label "HSS_IN"
-		(at 345.44 63.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d4213b66-d10a-4cf7-b36a-e59dcd086fd1")
-	)
-	(label "GND"
-		(at 307.34 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d71c4856-da7b-4949-9b03-7702aaf68a32")
-	)
-	(label "+3.3V"
-		(at 386.08 191.77 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d94bab7b-9ccb-4bf4-9449-438430127f02")
-	)
-	(label "I2C_SDA"
-		(at 111.76 227.33 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "df1beab8-1968-412c-8382-8d6a26944a85")
-	)
-	(label "GND"
-		(at 142.24 62.23 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e4637c7e-2e9d-4a49-b90c-418ec7b0b2ac")
-	)
-	(label "SW"
-		(at 281.94 52.07 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e4b7c49e-5f62-4a4e-8e56-ae3b8fbf047f")
-	)
-	(label "+3.3V"
-		(at 292.1 64.77 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e68d6457-6392-4ef9-8262-f9a6af210f59")
-	)
-	(label "VBUS"
-		(at 123.19 152.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e719d6e1-b11b-46bc-a511-7a48887b8033")
-	)
-	(label "GND"
-		(at 35.56 177.8 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ea203d91-bda2-45ca-ae11-7d640bc2f772")
-	)
-	(label "GND"
-		(at 59.69 58.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ed188247-a3f0-45cb-8bd5-06e33e3e2ef7")
-	)
-	(label "ACC_BYP"
-		(at 55.88 218.44 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f120c16e-d4f1-47e8-8e29-78523898ece2")
-	)
-	(label "EN"
-		(at 396.24 199.39 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f25c960d-102f-45d0-9932-eac2be350f1c")
-	)
-	(label "I2C_SDA"
-		(at 76.2 215.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f3cfbda3-0224-4aff-b9dc-d0aa9c6c3fda")
-	)
-	(label "+12V"
-		(at 226.06 54.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f3ec8a93-6334-4d76-8019-004798be6575")
-	)
-	(label "+3.3V"
-		(at 294.64 231.14 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f3f23483-8c82-4223-ba8c-b347451c3a8c")
-	)
-	(label "TXD0"
-		(at 172.72 220.98 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f5c9e163-ca87-45c8-9fdc-c9feb24fbc69")
+		(uuid "42a5bf7d-bc80-4e32-b4ef-8e031ef7bc7c")
+	)
+	(no_connect
+		(at 353.06 170.18)
+		(uuid "519db91d-7950-4898-af28-44d376e0875e")
+	)
+	(no_connect
+		(at 50.8 167.64)
+		(uuid "52ffe805-b36b-46fb-baf9-e56232503355")
+	)
+	(no_connect
+		(at 76.2 231.14)
+		(uuid "57b15ce0-fa1d-4e2e-816c-bc718c1dc141")
+	)
+	(no_connect
+		(at 327.66 149.86)
+		(uuid "6d7b82fd-05f9-4dbf-98d6-5a62075eb558")
+	)
+	(no_connect
+		(at 327.66 154.94)
+		(uuid "8398f25e-c559-4fb4-9eb0-e6a7b319414a")
+	)
+	(no_connect
+		(at 76.2 228.6)
+		(uuid "87af2a34-9acd-4867-bb3b-112f4afa7a6e")
+	)
+	(no_connect
+		(at 353.06 172.72)
+		(uuid "8fe712e2-e04c-4df7-8c2b-15f5853e9d97")
+	)
+	(no_connect
+		(at 327.66 167.64)
+		(uuid "9329c611-2520-4ad4-a75c-8d3823ac03f1")
+	)
+	(no_connect
+		(at 353.06 162.56)
+		(uuid "93d3bb3e-557f-4163-9f27-dc58239348c3")
+	)
+	(no_connect
+		(at 353.06 175.26)
+		(uuid "959a0b66-320d-4527-8965-016b31729320")
+	)
+	(no_connect
+		(at 353.06 182.88)
+		(uuid "b84c66cf-fba2-4ba9-980e-7a190d3043cf")
+	)
+	(no_connect
+		(at 327.66 172.72)
+		(uuid "be4691d1-d8f1-4e85-9563-30e10d71439c")
+	)
+	(no_connect
+		(at 353.06 165.1)
+		(uuid "c05904d6-7659-4605-a492-7d77e263077d")
+	)
+	(no_connect
+		(at 76.2 223.52)
+		(uuid "d2d54eec-7b88-4b00-8f76-494eb12bb2f8")
+	)
+	(no_connect
+		(at 353.06 167.64)
+		(uuid "f8901a45-d303-4bbe-a54c-80579480f554")
 	)
 	(label "+12V"
 		(at 142.24 54.61 90)
@@ -5734,7 +4412,77 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f7774cf2-f626-431f-bb42-ba51cbb8528e")
+		(uuid "005f68cd-b95d-4e5a-81d4-21b974a77ff9")
+	)
+	(label "CC1"
+		(at 68.58 153.67 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "02079511-90ab-4b09-965c-5bbddbd7cd28")
+	)
+	(label "USB_DP"
+		(at 50.8 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "085c048b-7980-48d1-97a0-452f27a6a874")
+	)
+	(label "GND"
+		(at 289.56 71.12 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0860a8b8-f835-4c6e-afd4-5eb9156696e2")
+	)
+	(label "+12V"
+		(at 132.08 54.61 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "09ec5b80-0944-47b2-9b75-2bfcc2a4ae76")
+	)
+	(label "GND"
+		(at 27.94 177.8 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "116b9a37-1a7b-48a2-a570-98ee48be65ca")
+	)
+	(label "UART_TX"
+		(at 160.02 220.98 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "13bfbbf1-0354-462e-867d-05c188834424")
+	)
+	(label "HSS_IN"
+		(at 345.44 63.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1824b6f7-4240-4e40-a0ef-7fa5c3c183ab")
 	)
 	(label "LAMP_EN"
 		(at 330.2 44.45 90)
@@ -5744,17 +4492,477 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f8cbe77f-f1a6-4e97-9716-dfbf601d8474")
+		(uuid "185dc478-960b-444c-bed8-7a49e67a7da7")
 	)
-	(label "+12V"
-		(at 236.22 54.61 90)
+	(label "+3.3V"
+		(at 55.88 213.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "19c8538f-47ae-4469-bb3f-b55936591658")
+	)
+	(label "HSS_SEN_IO"
+		(at 330.2 54.61 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "fa407935-4fb2-4f01-93ea-fcf8cdcdd91d")
+		(uuid "20110606-ab25-4e2b-9f21-0e4464499755")
+	)
+	(label "GND"
+		(at 132.08 62.23 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "20e3c6de-ba22-46b1-bacd-a9aab0b6d28b")
+	)
+	(label "GND"
+		(at 340.36 187.96 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "210bd984-ff71-4aff-bbb3-7e07af801616")
+	)
+	(label "USB_DN"
+		(at 353.06 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "22baea04-5c69-48e1-a492-b7f4e182ab49")
+	)
+	(label "GND"
+		(at 99.06 161.29 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "27980c8b-80bc-4ab4-83e1-022a57cedfc6")
+	)
+	(label "GND"
+		(at 226.06 71.12 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "28823e8c-b537-488e-ad7e-d4d3e560c114")
+	)
+	(label "+3.3V"
+		(at 314.96 77.47 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2a2c46f4-e478-4792-84cb-3c73ab0eaec2")
+	)
+	(label "+12V"
+		(at 97.79 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2c2b2d2f-3f9c-463e-ae97-f9a22458197b")
+	)
+	(label "GND"
+		(at 304.8 207.01 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2cefc722-321b-4766-93b5-53dc172b4823")
+	)
+	(label "GND"
+		(at 55.88 220.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2d596df3-aa36-4470-82a0-18daad12974c")
+	)
+	(label "VIN_RAW"
+		(at 50.8 46.99 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2e1abab0-6460-4fc6-acc4-879b81a05c60")
+	)
+	(label "+3.3V"
+		(at 314.96 199.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "310d9138-3b2f-40f6-b345-5b6a1a6e148f")
+	)
+	(label "+12V"
+		(at 160.02 54.61 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "31cbcee1-5a40-46e1-8653-20814115f9c9")
+	)
+	(label "+12V"
+		(at 274.32 231.14 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "339c0350-b82f-4f52-b79e-f6b70a7ea2f4")
+	)
+	(label "BRK_SNS"
+		(at 327.66 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "349449de-7bac-4c86-88fa-619b149cbe53")
+	)
+	(label "GND"
+		(at 180.34 62.23 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "37f5fad9-537d-4305-9c2c-bbaad851c9b7")
+	)
+	(label "+5V"
+		(at 294.64 231.14 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3814fbe8-f575-4fd6-aa8c-15e7c5cb563c")
+	)
+	(label "BRAKE"
+		(at 365.76 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "409e6980-a94c-4bdd-a4a6-c50b302a49af")
+	)
+	(label "+3.3V"
+		(at 111.76 219.71 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4170d762-7a41-4a47-b96d-63eee3c2318e")
+	)
+	(label "+3.3V"
+		(at 55.88 215.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "421531a8-1e2e-4707-8c63-533e271332e3")
+	)
+	(label "USB_DN"
+		(at 50.8 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4b288998-ced3-4c30-811c-a8028273c857")
+	)
+	(label "VIN_F"
+		(at 50.8 54.61 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4b7175af-9b27-4840-927d-3833022a54f2")
+	)
+	(label "UART_TX"
+		(at 353.06 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4bc11e94-2fce-486e-9c34-e235d536a9ee")
+	)
+	(label "GND"
+		(at 401.32 92.71 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4e7b2b08-fab8-43e3-89ba-3a1976061dd2")
+	)
+	(label "GND"
+		(at 25.4 63.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4e925203-ddd1-484d-ac07-cbbb1351063a")
+	)
+	(label "+3.3V"
+		(at 327.66 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4ec3d23d-2b4a-46c8-82d2-f8789aa45ff8")
+	)
+	(label "BRAKE"
+		(at 347.98 100.33 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4fdaeae8-4e65-4cf1-a502-b7305ae7eb79")
+	)
+	(label "VIN_SNS"
+		(at 180.34 54.61 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "51c0ecd1-d905-4fcb-bd38-458639f08021")
+	)
+	(label "HSS_SEN"
+		(at 345.44 66.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "58012be8-6184-43b2-a1bf-b9aafd0a4246")
+	)
+	(label "USB_DP"
+		(at 353.06 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5a65b1b3-56ee-4ca0-9c43-5c4c82fd4c4f")
+	)
+	(label "GND"
+		(at 368.3 107.95 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5b1123f7-7272-4742-b5a0-d3edfcf09555")
+	)
+	(label "CC2"
+		(at 78.74 153.67 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b505494-02c9-4d77-9557-e319194badd9")
+	)
+	(label "I2C_SCL"
+		(at 353.06 154.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5ef0e553-d0c1-49e7-92d8-683c84772e33")
+	)
+	(label "GND"
+		(at 73.66 62.23 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "608a4755-16ae-4a8b-90a4-906e21230eb7")
+	)
+	(label "VBUS"
+		(at 99.06 153.67 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "61a15dd7-0b6c-4093-ba4c-5c63c336d2bb")
+	)
+	(label "5V_REG"
+		(at 243.84 67.31 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6815eb14-c6c0-4470-9aa8-e759a7abe59e")
+	)
+	(label "+5V"
+		(at 252.73 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6a72fea5-62b4-4979-9040-303ca0c802dc")
+	)
+	(label "BOOT"
+		(at 386.08 191.77 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6bf07d2d-2ec8-4468-b103-6a71f32a4a0d")
+	)
+	(label "BRK_SNS"
+		(at 368.3 100.33 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6c1adcea-2ab6-4494-b882-00cea058835e")
+	)
+	(label "BRK_SNS"
+		(at 347.98 107.95 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6c735bf9-70a8-4754-a854-04736793721e")
+	)
+	(label "+3.3V"
+		(at 297.18 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6da4cd74-07ca-4df6-b0be-88eb88bc72c9")
+	)
+	(label "ACC_INT1"
+		(at 353.06 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6dc51d7a-7724-4f61-99ae-a900cac1306d")
+	)
+	(label "+3.3V"
+		(at 198.12 220.98 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6f82f4bd-bd69-44d7-af2d-25ea4f7ca955")
+	)
+	(label "VIN_F"
+		(at 264.16 231.14 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7053f7b6-049a-4545-a283-5ad43053adcc")
+	)
+	(label "LAMP_EN"
+		(at 327.66 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "71ab86ca-6daa-4aa2-968f-61c5baa5a894")
+	)
+	(label "CC2"
+		(at 50.8 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "726484d9-0db0-4963-be1a-8c6deb664408")
 	)
 	(label "LAMP_EN"
 		(at 398.78 46.99 90)
@@ -5764,7 +4972,767 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fcd5faa4-0023-4eaf-ae32-ee7e17239900")
+		(uuid "72deb3d0-727a-4790-b283-ececf81568ea")
+	)
+	(label "BOOT"
+		(at 368.3 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7348a8da-f651-45bf-abca-d3e6bfe1cc02")
+	)
+	(label "VIN_SNS"
+		(at 160.02 62.23 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "754eb5e3-5c96-452f-a47a-e703dfea4e2f")
+	)
+	(label "LAMP_ISNS"
+		(at 327.66 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "77fd3a41-b140-4cb2-b567-b0b18a29f117")
+	)
+	(label "GND"
+		(at 304.8 90.17 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7ca91893-4326-49fb-946b-c7fd43ed45d5")
+	)
+	(label "GND"
+		(at 78.74 161.29 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7ff23d51-9e77-47d7-a4b3-598858a312ca")
+	)
+	(label "LED1_A"
+		(at 398.78 54.61 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "806873bc-53eb-4d8e-aa71-0ca21a2b5e3a")
+	)
+	(label "HSS_GND"
+		(at 381 69.85 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "811c15fe-9d81-43fe-ba59-f9da5390c95c")
+	)
+	(label "HSS_MS"
+		(at 365.76 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "82113d42-6625-4e78-9050-19f98a28b12b")
+	)
+	(label "GND"
+		(at 185.42 220.98 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "84e7d9f0-c57c-48db-9071-841ac02983a5")
+	)
+	(label "GND"
+		(at 132.08 234.95 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "879dc07a-e6bf-4f85-afab-04d048089e77")
+	)
+	(label "USB_DP"
+		(at 50.8 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "886c26c6-4882-4316-8af1-bbceba65443d")
+	)
+	(label "LED1_A"
+		(at 402.59 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "899653ab-dd5c-413a-86c0-4895f65f30f5")
+	)
+	(label "+5V"
+		(at 115.57 152.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "89c7253d-50f5-49b8-b840-d7cccdf0e076")
+	)
+	(label "GND"
+		(at 311.15 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8a1a3116-3f73-4955-854c-f7c31e09f43e")
+	)
+	(label "GND"
+		(at 381 77.47 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8bfc4928-07fa-4bc8-93a9-1ca37eb1a457")
+	)
+	(label "GND"
+		(at 341.63 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8f81162c-2422-47c1-a95e-0e755f41dba5")
+	)
+	(label "I2C_SDA"
+		(at 76.2 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9088fca4-746f-448c-a337-80120ba37e13")
+	)
+	(label "GND"
+		(at 142.24 62.23 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9175a627-9a14-4c3b-a8bc-c94702deb2af")
+	)
+	(label "HSS_SEN_IO"
+		(at 327.66 152.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "92636a81-1f4b-437b-8e6d-e24278d854f8")
+	)
+	(label "HSS_MS"
+		(at 391.16 77.47 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "932ba9bc-fbcf-463f-bb33-d39c946ef002")
+	)
+	(label "+5V"
+		(at 276.86 82.55 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "944298a0-1d7b-4a66-9228-6570dac5a6fc")
+	)
+	(label "VIN_SNS"
+		(at 170.18 54.61 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "98b07106-4ed2-4efe-9295-e26a82917d40")
+	)
+	(label "USB_DN"
+		(at 50.8 154.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "98cef3b3-a290-435d-8b42-75c8c2b19acc")
+	)
+	(label "USB_DP"
+		(at 386.08 199.39 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9997b7a9-15ea-42e3-9631-30ea079cc813")
+	)
+	(label "5V_REG"
+		(at 260.35 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9ab4c46c-36a4-4674-bc51-066a17e75d94")
+	)
+	(label "GND"
+		(at 243.84 74.93 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9be28985-0d7f-4eff-8999-bf4adf734327")
+	)
+	(label "+3.3V"
+		(at 121.92 219.71 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a101de6f-cf6e-435d-b65c-e40b385f43a8")
+	)
+	(label "HSS_IN"
+		(at 330.2 52.07 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a1ea13bd-a74b-4132-9695-5cefc9fcc6e0")
+	)
+	(label "HSS_GND"
+		(at 355.6 71.12 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a2593556-7de2-445e-94fc-d2b91b41c6ea")
+	)
+	(label "ACC_BYP"
+		(at 132.08 227.33 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a423a2f6-1255-4600-88d8-bc4160a77682")
+	)
+	(label "LED2_A"
+		(at 314.96 85.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a4a48218-0491-440c-920d-47f90b1929d5")
+	)
+	(label "HSS_SEN"
+		(at 330.2 62.23 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a555a283-52ee-43c6-90f0-76b28afcdb04")
+	)
+	(label "GND"
+		(at 170.18 62.23 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a555add7-a13f-40db-b352-cd746b3bd49b")
+	)
+	(label "BRK_SNS"
+		(at 358.14 100.33 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a60320e7-e886-42fa-a21b-5b934c0ef47b")
+	)
+	(label "GND"
+		(at 271.78 74.93 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a626e48a-e15e-4d14-af0c-dd4aad3d05a1")
+	)
+	(label "GND"
+		(at 68.58 161.29 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a899f61a-4d87-4065-a258-18d8d4774475")
+	)
+	(label "BRAKE"
+		(at 334.01 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "aae4c478-6674-4d18-8a66-16b93474d6a8")
+	)
+	(label "LED2_A"
+		(at 318.77 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ab56d108-9e3c-4b45-b5f7-b0707a4ee5e1")
+	)
+	(label "VIN_RAW"
+		(at 25.4 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ad6b3c75-40b2-4226-b303-2fab2181afcd")
+	)
+	(label "GND"
+		(at 66.04 243.84 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ae0a1e84-407c-4371-9640-6a3683aa5d81")
+	)
+	(label "UART_RX"
+		(at 172.72 220.98 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ae2fe826-a044-493c-ba0f-58f5a8a8ffe1")
+	)
+	(label "BRAKE"
+		(at 25.4 66.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "af080503-d070-42e1-be17-5741f085c9b7")
+	)
+	(label "GND"
+		(at 91.44 234.95 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b0bc2ebd-3e44-4e43-9574-d22c34985939")
+	)
+	(label "VBUS"
+		(at 123.19 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b3267284-90b5-4711-a81f-6302eb555a96")
+	)
+	(label "LAMP_ISNS"
+		(at 391.16 85.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b723a465-6738-47c8-8605-ab096fbfde62")
+	)
+	(label "VBUS"
+		(at 50.8 139.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bad039f6-9d8f-4fdb-bfdc-ce971ef19bf9")
+	)
+	(label "+3.3V"
+		(at 304.8 82.55 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc89750d-c1b2-402c-8ea5-6d1fa5f51162")
+	)
+	(label "GND"
+		(at 59.69 58.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bd094557-9a42-40e8-9921-485dab95b161")
+	)
+	(label "VIN_SNS"
+		(at 327.66 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c24ef288-cd93-4b93-86af-cc3a5268bb01")
+	)
+	(label "VIN_F"
+		(at 67.31 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c3ea1200-0c47-468f-bc47-51e4e5a57b6f")
+	)
+	(label "CC1"
+		(at 50.8 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4cd4277-00e5-4432-b1db-1c72c2dc5f02")
+	)
+	(label "+3.3V"
+		(at 358.14 215.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c56609a1-7b43-4036-b1d2-0c015575ccf4")
+	)
+	(label "GND"
+		(at 394.97 66.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c6cca144-2b09-4e2f-a8a2-367367f1c045")
+	)
+	(label "GND"
+		(at 254 231.14 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c80b38d6-cde7-42a8-b56c-97e8434f79e3")
+	)
+	(label "VBUS"
+		(at 284.48 231.14 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c93a5e5b-cc40-4b21-8825-f66536aa9790")
+	)
+	(label "ACC_BYP"
+		(at 55.88 218.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cc50f9d4-2aab-4e06-b63a-e58ccf4e57ee")
+	)
+	(label "+5V"
+		(at 271.78 67.31 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cd87c44c-2d19-4c9b-b020-ac555295b97e")
+	)
+	(label "ACC_INT1"
+		(at 76.2 218.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cdbed731-ac56-498d-856b-faebab3e6a3b")
+	)
+	(label "+3.3V"
+		(at 91.44 227.33 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cde462fc-8bc5-4c38-8155-728c4fbc97cf")
+	)
+	(label "+3.3V"
+		(at 304.8 199.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d05a1e85-d394-45e1-92d2-5d100fb21eb0")
+	)
+	(label "I2C_SDA"
+		(at 353.06 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d34cd06f-ebb9-474a-a250-4dcef9be22fc")
+	)
+	(label "I2C_SDA"
+		(at 111.76 227.33 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d5719869-0803-49db-ae1f-2709b3792f72")
+	)
+	(label "LAMP_EN"
+		(at 320.04 44.45 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8a2312c-dc0b-4da4-bbd6-8b603114b85f")
+	)
+	(label "I2C_SCL"
+		(at 121.92 227.33 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d8b0823a-4c6c-4982-8812-ce6afd440a89")
+	)
+	(label "GND"
+		(at 320.04 52.07 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "daa5edf8-6dde-4ddc-956c-8ecaae096319")
+	)
+	(label "VIN_F"
+		(at 73.66 54.61 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "db305219-9200-4737-8b76-bad18bb64f32")
+	)
+	(label "VIN_F"
+		(at 105.41 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc97751d-bebe-4886-82f0-1f9774fbe136")
+	)
+	(label "GND"
+		(at 276.86 90.17 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "dce0a9a2-09df-4853-b5e7-9319c3a139ba")
+	)
+	(label "+12V"
+		(at 345.44 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "dde1278f-7078-4b0f-84be-458ef853408d")
+	)
+	(label "5V_REG"
+		(at 233.68 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "de5c93ea-675d-4913-8fba-25fd3271c644")
+	)
+	(label "GND"
+		(at 381 92.71 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "df00d8e2-2bb8-44f8-9b84-410f42694807")
+	)
+	(label "I2C_SCL"
+		(at 76.2 213.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e11008c2-3b8c-4732-a67e-39bf08399d73")
+	)
+	(label "UART_RX"
+		(at 353.06 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e1927f87-b00e-442a-ab71-35cee55ab8ae")
+	)
+	(label "+12V"
+		(at 218.44 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e85045ab-97c1-459d-9527-10c329c8d70b")
+	)
+	(label "+5V"
+		(at 281.94 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ed86a95e-2671-45b2-bc3e-a7f1da187875")
+	)
+	(label "GND"
+		(at 358.14 107.95 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "edca0267-65ed-4ca8-880d-03b48ae5a9c3")
 	)
 	(label "GND"
 		(at 314.96 207.01 270)
@@ -5774,17 +5742,37 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "fcf32262-ea76-4212-82ac-1d94759a1ad2")
+		(uuid "eed71b4c-9d78-4824-8f53-3c4c590cd3ab")
 	)
-	(label "GND"
-		(at 368.3 215.9 0)
+	(label "LAMP_ISNS"
+		(at 401.32 85.09 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "fed6f5c8-83a7-4221-a4c6-e7e2c1750e42")
+		(uuid "f3e54f8e-5d1d-49fd-8542-80dfff2eea33")
+	)
+	(label "HSS_MS"
+		(at 381 85.09 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f56ffed5-7f07-4fad-bb08-172ac3243a44")
+	)
+	(label "GND"
+		(at 35.56 177.8 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ffa86c2b-0248-4d0f-8bd5-09e62477a511")
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
@@ -5820,7 +5808,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2"
+		(property "Footprint" "AEGIS:MountingHole_2.2mm_M2_Head4mm"
 			(at 172.72 254 0)
 			(hide yes)
 			(show_name no)
@@ -5961,10 +5949,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "139c3730-d8ed-4544-b99c-a26d9af1d02d")
+			(uuid "2a036037-7992-45f5-bdac-036ba10b7aa4")
 		)
 		(pin "2"
-			(uuid "36d72793-6d20-44a3-b93f-1fc41b452a48")
+			(uuid "b7ac82fc-40d4-4763-9cde-602c2d6cdc58")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -6086,10 +6074,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "813c3317-ded0-4154-a268-89964bd2c15d")
+			(uuid "a2b90834-f276-46a8-8395-649371becc64")
 		)
 		(pin "2"
-			(uuid "d4ecd179-f06b-4df9-b966-28599c08df56")
+			(uuid "6f6d6978-2809-45e2-bcf8-64fc126e1fdd")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -6200,10 +6188,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0abd0d99-312d-4a5d-a892-8d7787563d6b")
+			(uuid "ac75219b-a678-4c59-a5cf-318deafbfa6c")
 		)
 		(pin "2"
-			(uuid "bae33bf4-9766-4bef-bc2f-eaded3917d7a")
+			(uuid "8e99b38e-5581-4cdd-8a0c-78d9c4a01db9")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -6314,15 +6302,93 @@
 			)
 		)
 		(pin "1"
-			(uuid "9998c289-8bc0-4c3f-a1c6-c5929a5d1e95")
+			(uuid "dcd7e0b9-6424-4c9a-8325-42fb6d23bb5e")
 		)
 		(pin "2"
-			(uuid "255df224-a1f4-4073-a1cb-81d5a13991b9")
+			(uuid "34d6cffd-f443-4c20-830d-61bdfdb3d2f5")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "C21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 264.16 231.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "130420a0-f98c-4719-8a93-58b2ced2efc1")
+		(property "Reference" "#FLG02"
+			(at 266.7 229.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 266.7 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 264.16 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 264.16 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "70320a09-4ddb-472f-ba04-ebb307b52a32")
+		)
+		(instances
+			(project "MotorcycleBLC"
+				(path "/448285e7-4557-4437-9513-b07247908c2d"
+					(reference "#FLG02")
 					(unit 1)
 				)
 			)
@@ -6427,7 +6493,7 @@
 				)
 			)
 		)
-		(property "Note" "BOOT on IO9 (hold during reset for ROM download)"
+		(property "Note" "BOOT: hold while powering up (plugging in USB) to start the ROM USB bootloader"
 			(at 363.22 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -6439,10 +6505,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "73972c52-96e3-44aa-9a7b-2037504e38a3")
+			(uuid "905f12f1-6beb-46e0-86f2-d1af7357b913")
 		)
 		(pin "2"
-			(uuid "2d0ace21-7e25-48ee-b8ab-301570b4a2ad")
+			(uuid "6ba981c6-574a-4e0d-8973-6603e879a5c0")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -6455,7 +6521,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 297.18 81.28 0)
+		(at 314.96 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6466,7 +6532,7 @@
 		(fields_autoplaced yes)
 		(uuid "1a4b28d7-da81-4766-aa96-3b0ce0a59a7f")
 		(property "Reference" "R13"
-			(at 299.72 80.01 0)
+			(at 317.5 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6477,7 +6543,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 299.72 82.55 0)
+			(at 317.5 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6488,7 +6554,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 297.18 81.28 0)
+			(at 314.96 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6499,7 +6565,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 297.18 81.28 0)
+			(at 314.96 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6510,7 +6576,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 297.18 81.28 0)
+			(at 314.96 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6520,7 +6586,7 @@
 			)
 		)
 		(property "LCSC" "C21190"
-			(at 297.18 81.28 0)
+			(at 314.96 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6531,7 +6597,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1001T5E"
-			(at 297.18 81.28 0)
+			(at 314.96 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6542,7 +6608,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 297.18 81.28 0)
+			(at 314.96 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6553,10 +6619,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "2099baea-f682-4177-8383-eb271e9684ea")
+			(uuid "a7faa499-ab29-4e17-bf2f-28df17bf5d8f")
 		)
 		(pin "2"
-			(uuid "47806919-02c0-4779-a037-9bd90def5aff")
+			(uuid "7d34face-f67f-46c5-8d47-fb47bf3a5605")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -6667,10 +6733,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "59362567-b156-46ef-98f2-87b3706a21ff")
+			(uuid "2dd09330-6e39-43b3-9b53-3226cdffd5eb")
 		)
 		(pin "2"
-			(uuid "6c1b7b8f-9906-40af-a550-f45e435f9e6f")
+			(uuid "188aacf0-e8d4-48a2-ba9c-6c45a4ac0871")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -6682,7 +6748,7 @@
 		)
 	)
 	(symbol
-		(lib_id "RF_Module:ESP32-C3-WROOM-02")
+		(lib_id "AEGIS:CH32X035G8U6")
 		(at 340.36 165.1 0)
 		(unit 1)
 		(body_style 1)
@@ -6694,7 +6760,7 @@
 		(fields_autoplaced yes)
 		(uuid "1d916e06-1196-4c8e-a343-68410f9280b4")
 		(property "Reference" "U2"
-			(at 327.66 139.24 0)
+			(at 330.2 144.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6704,8 +6770,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESP32-C3-WROOM-02-N4"
-			(at 327.66 191.46 0)
+		(property "Value" "CH32X035G8U6"
+			(at 330.2 191.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6715,7 +6781,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RF_Module:ESP32-C3-WROOM-02"
+		(property "Footprint" "AEGIS:QFN-28-1EP_4x4mm_P0.4mm_EP2.7x2.7mm_CH32X035"
 			(at 340.36 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -6747,7 +6813,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2934560"
+		(property "LCSC" "C7437027"
 			(at 340.36 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -6758,7 +6824,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESP32-C3-WROOM-02-N4"
+		(property "MPN" "CH32X035G8U6"
 			(at 340.36 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -6769,7 +6835,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Espressif"
+		(property "Manufacturer" "WCH(Jiangsu Qin Heng)"
 			(at 340.36 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -6780,7 +6846,7 @@
 				)
 			)
 		)
-		(property "Note" "Antenna at board edge, keep-out on both layers. Strapping: IO2 and IO8 pulled high, IO9 = BOOT"
+		(property "Note" "USB FS device on PC16/PC17 (no crystal). I2C1 on PC18/PC19 (remap 3), which are the SWD pins"
 			(at 340.36 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -6790,63 +6856,93 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "1"
-			(uuid "ff6a0b4e-5f15-4981-9616-065d6b3a6677")
 		)
 		(pin "2"
-			(uuid "be164c31-2602-4d09-bf8d-d7deda12a585")
-		)
-		(pin "3"
-			(uuid "ba0e2856-7169-43ad-b990-5761cd855231")
-		)
-		(pin "4"
-			(uuid "b6514fc1-16e8-4345-9eec-dd2f10b18da2")
+			(uuid "6c93b6a4-d1c6-4f20-bca3-4061ac9cbed4")
 		)
 		(pin "5"
-			(uuid "96a3c7a6-49ac-407e-befc-e04049e4f08f")
+			(uuid "49c59350-c816-4fc0-8a92-9728c08b538c")
 		)
 		(pin "6"
-			(uuid "a89bbd2b-9da5-42b3-8371-458da8c66d7c")
+			(uuid "a1d9c67e-c5e9-43d5-8262-6641b7039f27")
 		)
 		(pin "7"
-			(uuid "4ab8c478-3fac-4721-9306-5cac959e215f")
+			(uuid "d4ad83cf-fe0b-46ac-8f37-3d79fa73b915")
 		)
 		(pin "8"
-			(uuid "fd8cd597-ea8f-4e0d-b3ff-df455f6e0024")
+			(uuid "c1bd30a9-359a-42b3-973f-a0036cee2e56")
 		)
 		(pin "9"
-			(uuid "a7de04b1-3cf8-4d96-a4f4-c942ebeae7f1")
+			(uuid "fcdcd52a-d561-4aae-98e6-4bb6b5962dd1")
 		)
 		(pin "10"
-			(uuid "7ded522d-06ab-43fd-a05d-a5dc42392eac")
+			(uuid "66ad34ae-51d5-409b-8eac-a1a5762ac20f")
 		)
 		(pin "11"
-			(uuid "657eed2f-1b2a-47a1-913f-245f016598d0")
+			(uuid "8aea15ef-11b1-465d-904c-9fb60e5603a8")
 		)
 		(pin "12"
-			(uuid "3908feea-164b-48f5-8468-6033fad44b43")
+			(uuid "d8cba009-c149-40dc-bee9-597c764a7ae3")
 		)
 		(pin "13"
-			(uuid "10c700f4-e7e0-4dca-ae21-7ab84f7a671f")
-		)
-		(pin "14"
-			(uuid "c2a27f56-c004-4b74-ae1d-52a867395f8d")
-		)
-		(pin "15"
-			(uuid "9e3ff285-9794-477a-94d0-68edd49df470")
+			(uuid "5fc12f53-b5ab-49c4-a1bc-efe5ae4a1a1c")
 		)
 		(pin "16"
-			(uuid "ce6d5360-f9a8-4a19-82ac-73adc3e54bb9")
+			(uuid "4554b922-5b24-4fa2-9b35-9bb4d0b932b9")
+		)
+		(pin "3"
+			(uuid "e77acbc5-9b09-42b5-a037-1b59c775b09b")
+		)
+		(pin "4"
+			(uuid "f9b4a0ae-e2de-402e-963f-2286fa72b3af")
+		)
+		(pin "27"
+			(uuid "ab9706d6-2189-4aa4-9783-3ad46630ec9e")
+		)
+		(pin "26"
+			(uuid "79dad269-3be0-4071-87cb-9c721ec15793")
+		)
+		(pin "25"
+			(uuid "a354d3b0-45f7-4a58-b1ba-6288eec9b8a4")
+		)
+		(pin "24"
+			(uuid "ee6680e1-7be0-45eb-8b40-0b3b34d8b914")
+		)
+		(pin "21"
+			(uuid "a0f80d94-8092-471a-9a80-9fd422ba7efa")
+		)
+		(pin "22"
+			(uuid "2408e4e7-c035-4011-95d5-661ea3574abc")
+		)
+		(pin "14"
+			(uuid "2de6874a-5cf6-4742-a675-597444c5735a")
+		)
+		(pin "15"
+			(uuid "0c58874f-a69f-4284-908a-f0754eafcb93")
 		)
 		(pin "17"
-			(uuid "d21f9adb-ce8b-408c-8b2a-767e74a6bbcc")
+			(uuid "b07dd959-9905-4ed2-b7d8-6847569b0289")
 		)
 		(pin "18"
-			(uuid "73a8c66f-e148-4f12-b22a-120c5976190f")
+			(uuid "bd43e33b-1ead-4fd6-8a14-9ea2bf8acdb9")
 		)
 		(pin "19"
-			(uuid "132ce334-4e79-4abc-b29b-6b4bea63b269")
+			(uuid "3c17e5ed-e9b1-4a3b-9ebe-d4ac58ed5e65")
+		)
+		(pin "20"
+			(uuid "908a0042-aa8e-46a6-bd41-3cb189ef57de")
+		)
+		(pin "23"
+			(uuid "e5414ce9-5164-4b9e-89e7-87f9633bd4e8")
+		)
+		(pin "1"
+			(uuid "d9af096c-a09d-4567-9de0-dfdc8a6fdf82")
+		)
+		(pin "28"
+			(uuid "db9fba91-0bd7-4549-a85a-224610d52a38")
+		)
+		(pin "29"
+			(uuid "d4a142e5-911c-4e82-b8b3-292250190ddc")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -6968,10 +7064,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "e4f665c3-05d6-4df1-a2db-bd7a7be8c32c")
+			(uuid "def2ab60-3639-46d7-a939-39097035646d")
 		)
 		(pin "2"
-			(uuid "cf8b56a4-f87e-49d6-988a-052793dcecdb")
+			(uuid "111762b8-67f7-405e-ae93-8db7b31aea90")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -7082,140 +7178,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "40c682e2-b5a9-4d0f-abd7-8f2750b226ec")
+			(uuid "1030393d-0849-4d16-87f4-7aa22c423c19")
 		)
 		(pin "2"
-			(uuid "6b874e5a-86b8-4986-ae94-55abd25362c4")
+			(uuid "f56d1569-1770-471c-827e-b621fcd0679a")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "R29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 386.08 195.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "315cc678-5bca-49b5-b0be-3798f7aabe0e")
-		(property "Reference" "R10"
-			(at 388.62 194.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 388.62 196.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 386.08 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 386.08 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 386.08 195.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 386.08 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 386.08 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 386.08 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "EN RC 10k/1uF per Espressif"
-			(at 386.08 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fce8c719-1e2e-42a6-bff1-8769b87886bd")
-		)
-		(pin "2"
-			(uuid "69e30f05-bd5e-4f08-aa5c-f7c93dd462ee")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -7320,7 +7291,7 @@
 				)
 			)
 		)
-		(property "Note" "I2C address 0x1C (SA0=GND). INT1 to IO7, INT2 unused. Pin 3 is do-not-connect"
+		(property "Note" "I2C address 0x1C (SA0=GND). INT1 to PB12, INT2 unused. Pin 3 is do-not-connect"
 			(at 66.04 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -7332,52 +7303,52 @@
 			)
 		)
 		(pin "14"
-			(uuid "43652b12-f631-4f71-8a60-95cf4770ef9f")
+			(uuid "94fb9e29-b058-4fbb-8833-0e6c98b72de7")
 		)
 		(pin "1"
-			(uuid "96ef32fa-d061-40b5-9146-a26c44d0ae6e")
+			(uuid "af124281-cafb-44cf-80dd-a7d8704f44ed")
 		)
 		(pin "2"
-			(uuid "a92433a2-c344-4d79-a381-cf91eb68072e")
+			(uuid "502c4adc-b8f0-4e57-8b9a-ccc835c2ded8")
 		)
 		(pin "7"
-			(uuid "29584ae8-8d4a-4108-87e7-9a5671ddd9dc")
+			(uuid "ab606be7-b292-4ab6-a305-79a6a34e8022")
 		)
 		(pin "4"
-			(uuid "68fbeaa6-744e-48f1-a595-3eddb1fb6cd2")
+			(uuid "3efbbbc9-34ed-4ea4-9490-54f3e1a6e8f4")
 		)
 		(pin "6"
-			(uuid "61cbe8fe-4b00-4457-8386-8c65a8a7737c")
+			(uuid "97369b8b-4ea4-4ba3-8bbb-55a046f902a6")
 		)
 		(pin "11"
-			(uuid "077f44ad-af12-40af-be0a-f11db72724af")
+			(uuid "1e774640-cf6f-41bc-b957-e0c4908b7f2a")
 		)
 		(pin "9"
-			(uuid "2b588f52-4e80-4566-8d93-91a2b8b49d65")
+			(uuid "72c19016-06cf-471b-b9d2-6803c953a9b3")
 		)
 		(pin "3"
-			(uuid "56563544-590c-41dd-8b8f-cd103b73bb40")
+			(uuid "4234b73f-2073-40a2-9e0e-e89fb7d8d7e4")
 		)
 		(pin "8"
-			(uuid "0419a9c8-b037-4919-b082-4ed121c3f31a")
+			(uuid "40318ce0-1d90-47c0-addb-c29f873dbcf6")
 		)
 		(pin "13"
-			(uuid "33d8bd4b-5d07-41a7-a309-a6c24456172a")
+			(uuid "e5383081-e4ed-4c00-9342-cb0edd4b6a67")
 		)
 		(pin "15"
-			(uuid "8ffe4ae7-0c7c-463d-a9d3-3d1c9a52998d")
+			(uuid "8887ba25-84a7-4997-adc3-2a855555b978")
 		)
 		(pin "16"
-			(uuid "09d132c1-c1f2-4bdf-81c0-3aeb9c10b865")
+			(uuid "c476c50d-79c5-4c02-9476-59e90f6d4c3d")
 		)
 		(pin "5"
-			(uuid "f019986a-eca9-47cb-9691-4fddd052f4db")
+			(uuid "2deb73c1-ba14-482a-b90f-3c9df143bddb")
 		)
 		(pin "10"
-			(uuid "4a1a32be-2047-4e84-a2c6-0b0205fb96c1")
+			(uuid "a1133acf-509a-447d-a35c-41bf52617feb")
 		)
 		(pin "12"
-			(uuid "ed2e3609-2c2f-44a9-8722-5b5fba8e5ef7")
+			(uuid "2d2a3af2-d49d-43c5-8078-7168caee07b7")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -7499,10 +7470,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "75ffd26a-262d-403b-a2a0-3110f8cd7373")
+			(uuid "a79c7de2-5791-416c-8f78-aaa8f7fda558")
 		)
 		(pin "2"
-			(uuid "f93f0a8a-b8fa-4ec1-96f6-2019fc3b1fe1")
+			(uuid "6ba7da29-86ca-41dc-89b4-2bf0a626b048")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -7613,10 +7584,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "e30babb8-6315-40e0-a518-b73b90775943")
+			(uuid "4206f5e7-7746-4af7-9d27-128f7c6cc831")
 		)
 		(pin "2"
-			(uuid "fac3bec2-c6e5-46a9-b680-474f61151812")
+			(uuid "6ac33e46-d7f1-4136-8c3f-d04374d60e71")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -7705,7 +7676,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f0add3a1-f686-4375-b550-ea0e6ff5b179")
+			(uuid "5a7d1318-2e5a-4dde-aaa6-d50cdb4a7d70")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -7718,7 +7689,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 281.94 48.26 0)
+		(at 304.8 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7729,7 +7700,7 @@
 		(fields_autoplaced yes)
 		(uuid "3f4d67a1-f9a8-4330-b5ea-ec9bf83a957e")
 		(property "Reference" "C2"
-			(at 284.48 46.99 0)
+			(at 307.34 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7739,8 +7710,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF 50V"
-			(at 284.48 49.53 0)
+		(property "Value" "1uF 50V"
+			(at 307.34 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7751,7 +7722,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 281.94 48.26 0)
+			(at 304.8 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7762,7 +7733,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 281.94 48.26 0)
+			(at 304.8 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7773,7 +7744,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 281.94 48.26 0)
+			(at 304.8 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7782,8 +7753,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C14663"
-			(at 281.94 48.26 0)
+		(property "LCSC" "C15849"
+			(at 304.8 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7793,8 +7764,8 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
-			(at 281.94 48.26 0)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 304.8 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7804,8 +7775,19 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
-			(at 281.94 48.26 0)
+		(property "Manufacturer" "Samsung"
+			(at 304.8 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "XC6206 output capacitor"
+			(at 304.8 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7816,10 +7798,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "1621e613-4bf0-46bf-ab84-1dded8f534e0")
+			(uuid "62d9c8c7-7b28-4473-9329-ad0f6a85bdb1")
 		)
 		(pin "2"
-			(uuid "f06d8f0c-7977-4d2b-b273-67424645d784")
+			(uuid "dcc5cefe-1fb6-48f1-953c-c646f5e9170e")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -7831,8 +7813,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 271.78 81.28 0)
+		(lib_id "AEGIS:XC6206P332")
+		(at 289.56 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7841,9 +7823,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "3fe42fce-9925-4f99-bf38-bd1318352329")
-		(property "Reference" "R34"
-			(at 274.32 80.01 0)
+		(uuid "42be06eb-ec31-4e73-8b4c-0f8fe1de2280")
+		(property "Reference" "U5"
+			(at 284.48 57.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7853,8 +7835,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47k"
-			(at 274.32 82.55 0)
+		(property "Value" "XC6206P332MR-G"
+			(at 284.48 74.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7864,8 +7846,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 271.78 81.28 0)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-3"
+			(at 289.56 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7876,7 +7858,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 271.78 81.28 0)
+			(at 289.56 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7887,7 +7869,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 271.78 81.28 0)
+			(at 289.56 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7896,8 +7878,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C25819"
-			(at 271.78 81.28 0)
+		(property "LCSC" "C5446"
+			(at 289.56 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7907,8 +7889,8 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4702T5E"
-			(at 271.78 81.28 0)
+		(property "MPN" "XC6206P332MR-G"
+			(at 289.56 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7918,8 +7900,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 271.78 81.28 0)
+		(property "Manufacturer" "Torex Semicon"
+			(at 289.56 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7929,130 +7911,30 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "2db9290c-21d9-4c0d-8daf-9c63c158c5e0")
+		(property "Note" "XC6206P332, 6V max input, 0.25V dropout"
+			(at 289.56 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "e027b8d5-c7fb-438f-9ba2-040c9e9a112d")
 		)
 		(pin "2"
-			(uuid "c100d540-d8e6-4fd6-bba6-e28e7c115433")
+			(uuid "5fccd872-97c6-405c-8921-6dc866ff8cf3")
+		)
+		(pin "1"
+			(uuid "ce966b4b-0094-44c2-bda0-4c297b8e5d7d")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "R34")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 236.22 58.42 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "41f1bf7d-4e56-4271-b29b-423331818f8b")
-		(property "Reference" "C17"
-			(at 238.76 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF 50V"
-			(at 238.76 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 236.22 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 236.22 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 236.22 58.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C14663"
-			(at 236.22 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CC0603KRX7R9BB104"
-			(at 236.22 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "YAGEO"
-			(at 236.22 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3f22cec8-1bfb-40cc-a970-4419cdde3bcf")
-		)
-		(pin "2"
-			(uuid "c5f3cb55-8a34-4495-ac38-3ccfaba45c2d")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "C17")
+					(reference "U5")
 					(unit 1)
 				)
 			)
@@ -8158,129 +8040,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "62a44f51-ca82-42a1-8c12-59a8dde4f159")
+			(uuid "203afa79-6521-4538-bfd3-9b592c9575c0")
 		)
 		(pin "2"
-			(uuid "7ba1aeb6-fc55-474d-a7f6-f1ed7c0c30c8")
+			(uuid "975c9f66-c560-4e44-ae5e-9207ec8cab64")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "R7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:L")
-		(at 292.1 60.96 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4a2d6774-a864-4e98-9df6-d924402e9e84")
-		(property "Reference" "L1"
-			(at 294.64 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "12uH 1.5A"
-			(at 294.64 62.23 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "AEGIS:L_Sunlord_SWPA4020S"
-			(at 292.1 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 292.1 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 292.1 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C96886"
-			(at 292.1 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SWPA4020S120MT"
-			(at 292.1 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Sunlord"
-			(at 292.1 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "440f5a9a-0185-4131-8295-4cb8eadce377")
-		)
-		(pin "2"
-			(uuid "5f35a049-c80e-4193-9fca-774957a78c6a")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "L1")
 					(unit 1)
 				)
 			)
@@ -8386,15 +8154,93 @@
 			)
 		)
 		(pin "1"
-			(uuid "9674b4bc-63ad-4e6f-ba1f-0086961693bd")
+			(uuid "dcd9f4b0-1587-4eda-bda2-0f8b65a73ada")
 		)
 		(pin "2"
-			(uuid "c457944c-9678-4906-9655-5aa08e7c7c75")
+			(uuid "defe114e-c32a-4157-8f30-53ded99693e6")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 254 231.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "51cca362-fa84-4215-8abc-ea9b199e1b70")
+		(property "Reference" "#FLG01"
+			(at 256.54 229.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 256.54 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 254 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 254 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d511df3d-35b7-4ec2-9675-a8abffcb3692")
+		)
+		(instances
+			(project "MotorcycleBLC"
+				(path "/448285e7-4557-4437-9513-b07247908c2d"
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)
@@ -8511,10 +8357,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "84e8e491-16d4-4b61-96ed-60efce228324")
+			(uuid "9360f54d-3c92-47bf-a2b1-9a15523d2edc")
 		)
 		(pin "2"
-			(uuid "d440a7f6-2228-405d-8d38-bd8b87fa6014")
+			(uuid "0421f1d5-2e72-4256-ba22-3316e2a8d9d7")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -8527,7 +8373,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 297.18 96.52 0)
+		(at 314.96 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8538,7 +8384,7 @@
 		(fields_autoplaced yes)
 		(uuid "54713eff-53b9-4f97-b0f3-3ac606ee8aca")
 		(property "Reference" "D2"
-			(at 299.72 95.25 0)
+			(at 317.5 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8549,7 +8395,7 @@
 			)
 		)
 		(property "Value" "Green"
-			(at 299.72 97.79 0)
+			(at 317.5 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8560,7 +8406,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 297.18 96.52 0)
+			(at 314.96 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8571,7 +8417,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 297.18 96.52 0)
+			(at 314.96 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8582,7 +8428,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 297.18 96.52 0)
+			(at 314.96 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8592,7 +8438,7 @@
 			)
 		)
 		(property "LCSC" "C2297"
-			(at 297.18 96.52 0)
+			(at 314.96 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8603,7 +8449,7 @@
 			)
 		)
 		(property "MPN" "KT-0805G"
-			(at 297.18 96.52 0)
+			(at 314.96 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8614,7 +8460,7 @@
 			)
 		)
 		(property "Manufacturer" "Hubei KENTO"
-			(at 297.18 96.52 0)
+			(at 314.96 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8625,7 +8471,7 @@
 			)
 		)
 		(property "Note" "3.3V power"
-			(at 297.18 96.52 0)
+			(at 314.96 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8636,10 +8482,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "39fbf094-8368-4883-b942-1a9b430680e0")
+			(uuid "0b405937-8be2-4c7e-861b-5f1af3b7f5a0")
 		)
 		(pin "2"
-			(uuid "700dd9f9-3fc4-4c13-8a9a-2d7632fd2a5a")
+			(uuid "3b5fce17-043c-46ec-9309-348262515d10")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -8673,7 +8519,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TXD0"
+		(property "Value" "UART_RX"
 			(at 175.26 222.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8716,7 +8562,7 @@
 				)
 			)
 		)
-		(property "Note" "TXD0"
+		(property "Note" "UART_RX"
 			(at 172.72 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -8728,7 +8574,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "40d27344-9e05-4a41-ab09-d3c65f0c841d")
+			(uuid "0cb6f975-7163-4b9a-b42a-c71cb5d08022")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -8838,7 +8684,7 @@
 				)
 			)
 		)
-		(property "Note" "Service port: firmware and configuration, lid off only"
+		(property "Note" "Service port: firmware and console, lid off only"
 			(at 35.56 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -8850,55 +8696,55 @@
 			)
 		)
 		(pin "A1"
-			(uuid "123c2c2b-94ec-4bfd-a87e-07cab38c1ea0")
+			(uuid "4bbcc7f9-2283-4602-a6c6-5d753c2b0ea5")
 		)
 		(pin "A4"
-			(uuid "2acd665e-9b3b-4171-9a36-7db67059b58b")
+			(uuid "96234b23-4be8-456e-8d08-60d585cbe4a2")
 		)
 		(pin "A5"
-			(uuid "e64d00ae-c665-4037-8690-ef58b49c8ee3")
+			(uuid "f4d62e21-288e-4995-8118-115fc4826999")
 		)
 		(pin "A6"
-			(uuid "c99d0e4b-af45-403b-addb-8910c5fd4073")
+			(uuid "b6710e42-02e4-4f21-9781-dda8442c6b44")
 		)
 		(pin "A7"
-			(uuid "5a85eb8a-8746-4ada-84b9-06bc71dd8de4")
+			(uuid "96a44707-052d-4002-9ac7-5d01587bdde6")
 		)
 		(pin "A8"
-			(uuid "eb2e6200-0bd6-4cbf-94c6-0e5e244794ec")
+			(uuid "b0d36938-55ac-4618-a711-6e163f68cf67")
 		)
 		(pin "A9"
-			(uuid "df10bd88-32f4-4a2c-8959-6dfa2018903e")
+			(uuid "aef8b002-82a9-42e9-8cb7-5943a00c180a")
 		)
 		(pin "A12"
-			(uuid "8e642c47-022b-4f0a-8b8f-748fadba3d46")
+			(uuid "9669b14b-43e3-43ec-a322-e66a552966db")
 		)
 		(pin "B1"
-			(uuid "a81b1966-3fc3-4a9d-9ec3-5b132dd7c4ab")
+			(uuid "e6881fc1-28d5-4ad5-ac57-6dd5dbe3069a")
 		)
 		(pin "B4"
-			(uuid "8eb25a52-376e-436c-82a3-e32eae174b39")
+			(uuid "eb7258ba-ddbb-4db6-aed4-6b30ab492b75")
 		)
 		(pin "B5"
-			(uuid "f445f307-50b7-462d-b962-6e9aa133db61")
+			(uuid "69282b58-b8f5-48cc-85db-a0aa2ac3d8fc")
 		)
 		(pin "B6"
-			(uuid "d4cff594-14e6-4fa2-ba02-e27c0898eadb")
+			(uuid "e429f77a-8c21-42d0-acf6-05b0eae6ea16")
 		)
 		(pin "B7"
-			(uuid "db38c160-c971-48c2-af2e-781d3cc95044")
+			(uuid "d5c86e25-e1f3-410a-961b-86a2cfb724ad")
 		)
 		(pin "B8"
-			(uuid "e1aad890-8e8a-4db8-9f16-dc2b07a7b172")
+			(uuid "4130a050-70f3-45f1-8d25-ee318fc94658")
 		)
 		(pin "B9"
-			(uuid "626ac6a9-8fd3-49f7-8e61-81475344868f")
+			(uuid "a1168fd6-fce2-4cc7-83ba-6d7b86ef8cb2")
 		)
 		(pin "B12"
-			(uuid "7502f075-2c9f-4afa-8c6b-fdc38d991974")
+			(uuid "b7476ba9-940e-4f1e-bccf-a247b6200e5f")
 		)
 		(pin "SH"
-			(uuid "018c3f32-759d-4180-86f3-32b20d409af2")
+			(uuid "cd7fb32d-478a-4fe0-887b-10f05317d9d4")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -9009,10 +8855,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "49776f73-b0ec-40ae-8a22-682e11976ba2")
+			(uuid "2214c8ad-1806-422b-9409-c0932e197f56")
 		)
 		(pin "2"
-			(uuid "e9b98cf3-d63f-49cb-8f79-72c531e6e2a2")
+			(uuid "ff305be3-e691-4f02-a0c8-004605c6bad2")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -9123,368 +8969,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "a44ffb33-86c3-4c69-bbc3-5e9079426eb7")
+			(uuid "26a9e20b-21aa-4c28-8866-62d653bd9cc0")
 		)
 		(pin "2"
-			(uuid "ba851e56-6a06-45cc-ba31-0556689960c9")
+			(uuid "33e76744-cc5a-4aac-9cb9-419573eaa97f")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "C16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 271.78 96.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7152d7bb-9f3d-4703-a776-b0faecc1b14c")
-		(property "Reference" "R35"
-			(at 274.32 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "20k"
-			(at 274.32 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 271.78 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 271.78 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 271.78 96.52 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C4184"
-			(at 271.78 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF2002T5E"
-			(at 271.78 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 271.78 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fe08ef79-6d6d-418a-8262-880ab4417ee8")
-		)
-		(pin "2"
-			(uuid "e70d8a4f-a098-4e11-a22a-4e05624be324")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "R35")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 396.24 203.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "721ef26a-c199-4b61-95bb-d7a3a58d37b4")
-		(property "Reference" "C7"
-			(at 398.78 201.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1uF 50V"
-			(at 398.78 204.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 396.24 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 396.24 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 396.24 203.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C15849"
-			(at 396.24 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CL10A105KB8NNNC"
-			(at 396.24 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Samsung"
-			(at 396.24 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ae010515-d91c-4678-baf0-93193a1cdae7")
-		)
-		(pin "2"
-			(uuid "ff018048-105e-4637-bd08-7f2997dd9d4e")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "C7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 355.6 195.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "735e6569-8991-4c29-be50-71d646269b93")
-		(property "Reference" "R32"
-			(at 358.14 194.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 358.14 196.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 355.6 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 355.6 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 355.6 195.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 355.6 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 355.6 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 355.6 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "IO8 strapping pull-up (must be high for ROM download)"
-			(at 355.6 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "93bb2361-d0d3-43ab-9e01-4b3cc5ab9708")
-		)
-		(pin "2"
-			(uuid "f9bb3801-5a5f-40fc-a64b-ee8b4a45fe3e")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "R32")
 					(unit 1)
 				)
 			)
@@ -9568,13 +9061,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "2b9845fd-14c0-4c12-a547-df49cc47d21e")
+			(uuid "84082564-b5c6-44df-92da-2ae26a44efce")
 		)
 		(pin "2"
-			(uuid "47936c88-5f2d-4588-a306-60cc5d700707")
+			(uuid "ed635dfb-f76b-464b-bf3d-3c19f259f08c")
 		)
 		(pin "3"
-			(uuid "39b4678f-5efa-4210-bede-196e2906c71d")
+			(uuid "0a8148dc-6650-4ffa-ae56-f8bae145febe")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -9684,7 +9177,7 @@
 				)
 			)
 		)
-		(property "Note" "Supply sense 100k/10k. Reads ~0.4V when only USB powers the board"
+		(property "Note" "Supply sense 100k/10k. Reads 0V when only USB powers the board"
 			(at 160.02 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -9696,15 +9189,140 @@
 			)
 		)
 		(pin "1"
-			(uuid "a367b1cf-f1fc-482e-b9ae-de3469023925")
+			(uuid "3f0a9b53-d532-4b65-8661-9fd51d93c4e6")
 		)
 		(pin "2"
-			(uuid "99a3aa7a-f11a-4f31-b2e5-536237da28ba")
+			(uuid "b02c176c-53ff-43c3-9f60-b447c4d0273d")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "R24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 386.08 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7d259094-7e84-4da9-baf6-104baec3d985")
+		(property "Reference" "R20"
+			(at 388.62 194.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 388.62 196.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 386.08 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 386.08 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 386.08 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 386.08 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF4701T5E"
+			(at 386.08 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 386.08 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Pulls PC17 (USB D+) up while BOOT is held"
+			(at 386.08 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2e91cc82-8761-44c7-8392-cb6a8583879f")
+		)
+		(pin "2"
+			(uuid "f5b5a46e-74d8-40ed-a20c-4ba32357ae17")
+		)
+		(instances
+			(project "MotorcycleBLC"
+				(path "/448285e7-4557-4437-9513-b07247908c2d"
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -9810,10 +9428,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "98aead76-8a48-4261-bb6b-4968fbcf5b16")
+			(uuid "82d7cb62-949b-45ff-85af-11b66bba3fd3")
 		)
 		(pin "2"
-			(uuid "4c4d02be-891d-41d2-b47f-f45e2b7b3bc8")
+			(uuid "5d344e05-590b-4668-9245-017654b8869b")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -9825,86 +9443,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 284.48 231.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "81f6acb8-c48a-423c-bb3f-4dd0bf940131")
-		(property "Reference" "#FLG04"
-			(at 287.02 229.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 287.02 232.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 284.48 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 284.48 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 284.48 231.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "627a4cd2-8ad1-43ae-914c-a732ebd2b9af")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "#FLG04")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
-		(at 317.5 58.42 0)
+		(at 271.78 71.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9915,7 +9455,7 @@
 		(fields_autoplaced yes)
 		(uuid "87db5cd2-65d5-4381-ac78-2a8aa2e18579")
 		(property "Reference" "C13"
-			(at 320.04 57.15 0)
+			(at 274.32 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9925,8 +9465,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 25V"
-			(at 320.04 59.69 0)
+		(property "Value" "10uF 25V"
+			(at 274.32 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9937,7 +9477,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 317.5 58.42 0)
+			(at 271.78 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9948,7 +9488,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.5 58.42 0)
+			(at 271.78 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9959,7 +9499,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 317.5 58.42 0)
+			(at 271.78 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9968,8 +9508,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C45783"
-			(at 317.5 58.42 0)
+		(property "LCSC" "C15850"
+			(at 271.78 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9979,8 +9519,8 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A226MAQNNNE"
-			(at 317.5 58.42 0)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 271.78 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9991,7 +9531,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung"
-			(at 317.5 58.42 0)
+			(at 271.78 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10002,10 +9542,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d3e54b03-cc1e-41a6-a2c1-4993e49900bf")
+			(uuid "0c4dab71-0cd2-4407-8584-6092986a2e7a")
 		)
 		(pin "2"
-			(uuid "b1f76b2c-4656-4978-b0c8-db2ff4ddea46")
+			(uuid "ad76fb7e-5e8a-40ce-b559-263bcb4dddc2")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -10116,10 +9656,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "9cedb3a7-f670-4216-93b1-0cacd3cf5374")
+			(uuid "103efb47-b89d-4129-b89e-2dbd57dacbef")
 		)
 		(pin "2"
-			(uuid "83fdeb7e-cdae-45c8-b421-aa520f29154f")
+			(uuid "eeeaeff8-6085-433e-9dac-327fa888532b")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -10230,10 +9770,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "83e813c8-b5f0-4975-bba7-22f79c76b5b4")
+			(uuid "d3dceb4a-b941-439f-8647-4b8ade951dee")
 		)
 		(pin "2"
-			(uuid "971beef0-1e94-45b5-8605-370d9905d8e8")
+			(uuid "517ba0cd-6a11-43a3-999c-2c7006e95fa9")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -10343,7 +9883,7 @@
 				)
 			)
 		)
-		(property "Note" "Holds the lamp off while the ESP32 boots"
+		(property "Note" "Holds the lamp off while the MCU starts"
 			(at 320.04 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -10355,10 +9895,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "da7b9c00-e1dc-4f61-b436-9cb187857d19")
+			(uuid "e6e9048a-4b77-4efc-ad1c-33c5dd4e9940")
 		)
 		(pin "2"
-			(uuid "970653b0-3f44-4a72-9595-59cd2e266c80")
+			(uuid "ba8971db-4e08-4d41-a433-94fde53e0f5a")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -10469,93 +10009,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "3ded3869-2305-42c0-9ea4-3d71dffd580c")
+			(uuid "45cf20e6-3715-4d16-8c1e-12e70958f017")
 		)
 		(pin "2"
-			(uuid "90e25a6a-cd5f-4bbb-9617-0a97ae8f6689")
+			(uuid "8805eaeb-215f-4003-b6d1-0cb1d795f325")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "F1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 274.32 231.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9aec44f9-de6b-46bc-8891-20f1449e532c")
-		(property "Reference" "#FLG03"
-			(at 276.86 229.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 276.86 232.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 274.32 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 274.32 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 274.32 231.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d6ae4500-0dc2-40ff-b13f-66d9a4223ac1")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "#FLG03")
 					(unit 1)
 				)
 			)
@@ -10672,111 +10134,33 @@
 			)
 		)
 		(pin "8"
-			(uuid "cc6c34eb-8413-4335-b037-2e1dbe4a7b45")
+			(uuid "065e0ede-5ae5-4805-bc4b-19c89cd27d0d")
 		)
 		(pin "5"
-			(uuid "e3878f86-cb7f-43a0-8d84-8d8682401fe2")
+			(uuid "7c777e2f-e104-4e5c-8c93-de1b9573479d")
 		)
 		(pin "1"
-			(uuid "c9661475-28b5-4421-a98c-29ab1b11a2bb")
+			(uuid "ec44d1a6-c12c-4ebb-88ef-ca4684b51484")
 		)
 		(pin "2"
-			(uuid "b40a69ae-0395-410b-a8b3-3857ef7d7f48")
+			(uuid "d6f10111-e3c8-4d27-9fbe-7b3540da0f3e")
 		)
 		(pin "6"
-			(uuid "2de73f67-4bed-46a2-8ce3-3c21fcd0da76")
+			(uuid "0f65f003-8446-44cb-82d7-25103e6e8dce")
 		)
 		(pin "7"
-			(uuid "ac2874b7-a47a-416d-8354-36919091f769")
+			(uuid "43adfece-8403-44e0-a3dd-1496f4c7d7a2")
 		)
 		(pin "4"
-			(uuid "34cb6b50-7be9-488f-80c6-486430f3f164")
+			(uuid "a8ab261c-0496-466c-b9fb-71dcbb603858")
 		)
 		(pin "3"
-			(uuid "6349b494-f90d-4a54-9ce8-029f4a4115a3")
+			(uuid "6028184c-546d-48df-b1a9-868a4d83b0df")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "U1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 264.16 231.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a966d0d3-e36e-4f1f-bdd1-976a56bc9790")
-		(property "Reference" "#FLG02"
-			(at 266.7 229.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 266.7 232.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 264.16 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 264.16 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 264.16 231.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "efe95f5f-d77c-4b17-8954-8b321a02bc0c")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "#FLG02")
 					(unit 1)
 				)
 			)
@@ -10882,10 +10266,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "98b7b367-f333-4c16-8543-6687d9cc4da0")
+			(uuid "b9490135-9be5-4b40-9c83-2a53760bf2c9")
 		)
 		(pin "2"
-			(uuid "20aee356-9c64-4a39-9009-5706a6051179")
+			(uuid "8e0a81e2-6db9-4f50-934d-d2e699056192")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -10996,93 +10380,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "e1eed905-4773-4070-9107-db18782c2e84")
+			(uuid "bacef9c3-5d3c-466f-9367-68952db1c346")
 		)
 		(pin "2"
-			(uuid "07269091-289f-4814-8e07-0232bfbedd16")
+			(uuid "80422770-584d-4743-a460-339b7fa9c728")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "R23")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 254 231.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b7e23245-4a53-4be3-9a30-33bd8c52db73")
-		(property "Reference" "#FLG01"
-			(at 256.54 229.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 256.54 232.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 254 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 254 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 254 231.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5e196c6d-da9a-4eb1-803f-f68ce7c3034f")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "#FLG01")
 					(unit 1)
 				)
 			)
@@ -11199,15 +10505,93 @@
 			)
 		)
 		(pin "1"
-			(uuid "9f89b450-2150-4963-a48f-aea60f07bb15")
+			(uuid "da34cf13-7496-4d7a-ac6b-f2bfd815eb7d")
 		)
 		(pin "2"
-			(uuid "3cc3a18c-5e7e-4a06-9966-886ea23c9b41")
+			(uuid "a9382b9f-073b-4e0d-b784-68f186292781")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 274.32 231.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c061fc12-2f59-48f3-8747-8fb808f9c7d0")
+		(property "Reference" "#FLG03"
+			(at 276.86 229.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 276.86 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 274.32 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 274.32 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 274.32 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "054504ec-3562-441e-9317-59d7f519028c")
+		)
+		(instances
+			(project "MotorcycleBLC"
+				(path "/448285e7-4557-4437-9513-b07247908c2d"
+					(reference "#FLG03")
 					(unit 1)
 				)
 			)
@@ -11247,7 +10631,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2"
+		(property "Footprint" "AEGIS:MountingHole_2.2mm_M2_Head4mm"
 			(at 160.02 254 0)
 			(hide yes)
 			(show_name no)
@@ -11289,133 +10673,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Switch:SW_Push")
-		(at 386.08 215.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c98b8488-7ab7-4906-936f-77cc2825c229")
-		(property "Reference" "SW2"
-			(at 388.62 214.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TS-1187A"
-			(at 388.62 217.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
-			(at 386.08 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 386.08 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 386.08 215.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C318884"
-			(at 386.08 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TS-1187A-B-A-B"
-			(at 386.08 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "XKB"
-			(at 386.08 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "RESET"
-			(at 386.08 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "95c716ce-3aba-4518-80c1-5da22ff7bcb0")
-		)
-		(pin "2"
-			(uuid "2f1098bf-79ca-47f3-8ab7-4631adef1cde")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "SW2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
-		(at 226.06 58.42 0)
+		(at 243.84 71.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11426,7 +10685,7 @@
 		(fields_autoplaced yes)
 		(uuid "caf193ad-e358-4e91-a353-d8e3fae427f0")
 		(property "Reference" "C12"
-			(at 228.6 57.15 0)
+			(at 246.38 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11436,8 +10695,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 50V"
-			(at 228.6 59.69 0)
+		(property "Value" "100nF 50V"
+			(at 246.38 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11447,8 +10706,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 226.06 58.42 0)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 243.84 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11459,7 +10718,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 58.42 0)
+			(at 243.84 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11470,7 +10729,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 226.06 58.42 0)
+			(at 243.84 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11479,8 +10738,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C13585"
-			(at 226.06 58.42 0)
+		(property "LCSC" "C14663"
+			(at 243.84 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11490,8 +10749,8 @@
 				)
 			)
 		)
-		(property "MPN" "CL31A106KBHNNNE"
-			(at 226.06 58.42 0)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 243.84 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11501,8 +10760,19 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
-			(at 226.06 58.42 0)
+		(property "Manufacturer" "YAGEO"
+			(at 243.84 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "L78M05 output capacitor (0.1uF min)"
+			(at 243.84 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11513,15 +10783,93 @@
 			)
 		)
 		(pin "1"
-			(uuid "b09da059-ee39-433f-8803-4ccb07cf738b")
+			(uuid "2df45ecb-5be3-42ab-a915-a28d5fde2edf")
 		)
 		(pin "2"
-			(uuid "73b6c2e1-68e3-4447-9d84-1526ce5a5bff")
+			(uuid "f3bc4b22-b82d-4519-a03b-02b20efbaa52")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 284.48 231.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ce69c9d6-cfb3-479a-8500-c91c0d9ae3ed")
+		(property "Reference" "#FLG04"
+			(at 287.02 229.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 287.02 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 284.48 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 284.48 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5d8fe287-49d7-4788-a3c3-dda31a0f2caf")
+		)
+		(instances
+			(project "MotorcycleBLC"
+				(path "/448285e7-4557-4437-9513-b07247908c2d"
+					(reference "#FLG04")
 					(unit 1)
 				)
 			)
@@ -11638,140 +10986,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "55ade182-5c23-4f91-bff7-3c4e00be9dbe")
+			(uuid "75d4497b-2859-4da1-954e-2533b084f7e8")
 		)
 		(pin "2"
-			(uuid "cdedcfde-0a84-4608-8baf-80166ab0a80a")
+			(uuid "787c6b03-5fc5-4f48-9d47-455f5e1b8f01")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 345.44 195.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d9d8a99d-8570-4705-acc4-b13e358a1e73")
-		(property "Reference" "R33"
-			(at 347.98 194.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 347.98 196.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 345.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 345.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 345.44 195.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 345.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 345.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 345.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "IO2 strapping pull-up; IO2 is otherwise unused"
-			(at 345.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6bf0d0a3-4b99-4489-b515-826ce08813d8")
-		)
-		(pin "2"
-			(uuid "1d12b0e6-b4fd-4696-b60c-4a4a2619d20a")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "R33")
 					(unit 1)
 				)
 			)
@@ -11843,7 +11066,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C8832"
+		(property "LCSC" "C19077576"
 			(at 63.5 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -11865,7 +11088,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "RUILON"
+		(property "Manufacturer" "hongjiacheng"
 			(at 63.5 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -11888,10 +11111,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "154de69e-74e5-4985-b635-fc09e479b0d2")
+			(uuid "c185a605-6120-47e5-ab5e-2d060dfececc")
 		)
 		(pin "2"
-			(uuid "53065064-c0b6-48d2-8722-4ad84dbad570")
+			(uuid "95e667b6-88e3-4fab-8273-78e6d11fffa8")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -12002,15 +11225,93 @@
 			)
 		)
 		(pin "1"
-			(uuid "388ae9dc-4790-4595-ba78-3b8d4e5f5785")
+			(uuid "a7622ee4-a2e1-4432-8179-73c3ee5b9b6a")
 		)
 		(pin "2"
-			(uuid "f2ab4db3-0f77-4e38-9fe0-738047244d27")
+			(uuid "291ad1c5-ea1c-42e5-995c-616d04845534")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 294.64 231.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e02a784c-9dca-407b-b6c7-3728fd22ea43")
+		(property "Reference" "#FLG05"
+			(at 297.18 229.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 297.18 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 294.64 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 294.64 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "760ef27d-c62b-4e97-a726-8c87db878781")
+		)
+		(instances
+			(project "MotorcycleBLC"
+				(path "/448285e7-4557-4437-9513-b07247908c2d"
+					(reference "#FLG05")
 					(unit 1)
 				)
 			)
@@ -12116,10 +11417,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5377a8b2-5f59-450a-b303-5c8a50ab0839")
+			(uuid "61c9ad49-ca14-4d40-9a3e-9cc76624657d")
 		)
 		(pin "2"
-			(uuid "5dbe5f58-ae7c-4feb-ac2a-9eb290834e3a")
+			(uuid "37adae98-9f5b-4f76-8132-5346de09c986")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -12132,7 +11433,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 307.34 58.42 0)
+		(at 276.86 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12143,7 +11444,7 @@
 		(fields_autoplaced yes)
 		(uuid "e3d52110-e4ec-469a-890c-c4b5b5b0e03e")
 		(property "Reference" "C1"
-			(at 309.88 57.15 0)
+			(at 279.4 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12153,8 +11454,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 25V"
-			(at 309.88 59.69 0)
+		(property "Value" "1uF 50V"
+			(at 279.4 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12164,8 +11465,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 307.34 58.42 0)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 276.86 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12176,7 +11477,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 307.34 58.42 0)
+			(at 276.86 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12187,7 +11488,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 307.34 58.42 0)
+			(at 276.86 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12196,8 +11497,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C45783"
-			(at 307.34 58.42 0)
+		(property "LCSC" "C15849"
+			(at 276.86 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12207,8 +11508,8 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A226MAQNNNE"
-			(at 307.34 58.42 0)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 276.86 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12219,7 +11520,18 @@
 			)
 		)
 		(property "Manufacturer" "Samsung"
-			(at 307.34 58.42 0)
+			(at 276.86 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "XC6206 input capacitor"
+			(at 276.86 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12230,10 +11542,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "e183451e-77a0-4aa2-8406-580e7df54bd5")
+			(uuid "690be650-4d1e-4df8-8dd5-5987c2e37c47")
 		)
 		(pin "2"
-			(uuid "72cf1d54-73f4-4bb8-9db5-cb7773dc0972")
+			(uuid "99f80b22-ce25-4bb5-83a8-052851c4b6bb")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -12310,7 +11622,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C8832"
+		(property "LCSC" "C19077576"
 			(at 337.82 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -12332,7 +11644,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "RUILON"
+		(property "Manufacturer" "hongjiacheng"
 			(at 337.82 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -12355,10 +11667,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "94a00b7d-fe79-4b3c-84d6-23a1d748dd63")
+			(uuid "b4356a36-64be-4dd9-8e3a-81a07d2003fd")
 		)
 		(pin "2"
-			(uuid "51e65eb0-f446-48f3-b227-882d3e3b3505")
+			(uuid "a473868d-e41f-4b16-9e30-b666e1b8e6de")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -12371,7 +11683,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
-		(at 119.38 152.4 0)
+		(at 256.54 60.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12382,7 +11694,7 @@
 		(fields_autoplaced yes)
 		(uuid "e4295e8d-a673-41a1-a38d-082f0548475c")
 		(property "Reference" "D7"
-			(at 121.92 151.13 0)
+			(at 259.08 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12393,7 +11705,7 @@
 			)
 		)
 		(property "Value" "B5819W"
-			(at 121.92 153.67 0)
+			(at 259.08 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12404,7 +11716,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 119.38 152.4 0)
+			(at 256.54 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12415,7 +11727,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 119.38 152.4 0)
+			(at 256.54 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12426,7 +11738,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 119.38 152.4 0)
+			(at 256.54 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12436,7 +11748,7 @@
 			)
 		)
 		(property "LCSC" "C8598"
-			(at 119.38 152.4 0)
+			(at 256.54 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12447,7 +11759,7 @@
 			)
 		)
 		(property "MPN" "B5819W SL"
-			(at 119.38 152.4 0)
+			(at 256.54 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12458,7 +11770,7 @@
 			)
 		)
 		(property "Manufacturer" "Jiangsu Changjing"
-			(at 119.38 152.4 0)
+			(at 256.54 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12468,8 +11780,8 @@
 				)
 			)
 		)
-		(property "Note" "USB 5V into the 12V rail (buck input) for bench work; the SS54 keeps it out of the bike wiring"
-			(at 119.38 152.4 0)
+		(property "Note" "5V OR-ing: regulator side"
+			(at 256.54 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12480,10 +11792,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f45935df-274c-452e-ab7c-be0671daaeac")
+			(uuid "b39561a8-82f2-4757-ac63-1b9957179b3d")
 		)
 		(pin "2"
-			(uuid "e36d8760-cca1-46a9-9e20-fa08874080a1")
+			(uuid "08e26ddf-6fde-4aa3-95b7-ad16914a10a5")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -12605,15 +11917,140 @@
 			)
 		)
 		(pin "1"
-			(uuid "a7295ac6-d31a-4fa2-a969-ca610c256dc2")
+			(uuid "e60be991-00fa-4e37-92d0-247c656583e5")
 		)
 		(pin "2"
-			(uuid "39518236-bdf7-4e63-ab85-ff5b255b18c6")
+			(uuid "259b50be-ddca-42b4-8c48-da269958330e")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "C22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 119.38 152.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ed3009cc-d4ea-41d4-968f-5386e8ecba65")
+		(property "Reference" "D8"
+			(at 121.92 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "B5819W"
+			(at 121.92 153.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 119.38 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C8598"
+			(at 119.38 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B5819W SL"
+			(at 119.38 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Jiangsu Changjing"
+			(at 119.38 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "5V OR-ing: USB side. VBUS powers the 5V node only, never the 12V rail or the lamp"
+			(at 119.38 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ea6d899f-083b-441f-8509-2d90e0494f32")
+		)
+		(pin "2"
+			(uuid "80716ac6-1cbc-4e52-9082-401af375bce1")
+		)
+		(instances
+			(project "MotorcycleBLC"
+				(path "/448285e7-4557-4437-9513-b07247908c2d"
+					(reference "D8")
 					(unit 1)
 				)
 			)
@@ -12642,7 +12079,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "RXD0"
+		(property "Value" "UART_TX"
 			(at 162.56 222.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12685,7 +12122,7 @@
 				)
 			)
 		)
-		(property "Note" "RXD0"
+		(property "Note" "UART_TX"
 			(at 160.02 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -12697,7 +12134,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "aae6c8e5-bd88-49b2-9dbf-9fdf82f6252e")
+			(uuid "b4d89b49-2b7a-4610-8aae-fbb056e2963e")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -12808,10 +12245,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "dd2b58ad-5fce-40ca-b57e-a5e12f901c32")
+			(uuid "5967541e-90bf-47d1-b3f9-18ba4e961c93")
 		)
 		(pin "2"
-			(uuid "f02c91ce-df8c-44f9-a90d-04aa36f2c90f")
+			(uuid "073ee3b5-d803-4d96-a1da-d8378abccd49")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -12900,7 +12337,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d10c0136-0d2b-4d78-8d16-5742eee6510a")
+			(uuid "524d2aab-e85a-4f71-a91d-0502eca1b235")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -12912,8 +12349,8 @@
 		)
 	)
 	(symbol
-		(lib_id "AEGIS:TPS560430X")
-		(at 259.08 63.5 0)
+		(lib_id "AEGIS:L78M05")
+		(at 226.06 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12924,7 +12361,7 @@
 		(fields_autoplaced yes)
 		(uuid "f5fe4747-959d-4d44-ae91-c3eaff822344")
 		(property "Reference" "U4"
-			(at 251.46 57.96 0)
+			(at 220.98 57.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12934,8 +12371,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TPS560430XDBVR"
-			(at 251.46 74.62 0)
+		(property "Value" "L78M05ABDT-TR"
+			(at 220.98 74.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12945,8 +12382,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-			(at 259.08 63.5 0)
+		(property "Footprint" "Package_TO_SOT_SMD:TO-252-2"
+			(at 226.06 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12957,7 +12394,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 259.08 63.5 0)
+			(at 226.06 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12968,7 +12405,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 259.08 63.5 0)
+			(at 226.06 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12977,8 +12414,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C524782"
-			(at 259.08 63.5 0)
+		(property "LCSC" "C58069"
+			(at 226.06 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12988,8 +12425,8 @@
 				)
 			)
 		)
-		(property "MPN" "TPS560430XDBVR"
-			(at 259.08 63.5 0)
+		(property "MPN" "L78M05ABDT-TR"
+			(at 226.06 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12999,8 +12436,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TI"
-			(at 259.08 63.5 0)
+		(property "Manufacturer" "STMicroelectronics"
+			(at 226.06 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13010,8 +12447,8 @@
 				)
 			)
 		)
-		(property "Note" "Adjustable 1.1 MHz, PFM at light load. VOUT = 1.00V x (1 + R34/R35) = 3.35V"
-			(at 259.08 63.5 0)
+		(property "Note" "L78M05ABDT, 35V input (TVS clamp 32.4V), ~6mA quiescent. ~0.25W at 14.4V and 25mA"
+			(at 226.06 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13020,24 +12457,15 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "5"
-			(uuid "2aba2569-68db-4c07-87d0-f61b6996bfd4")
-		)
-		(pin "4"
-			(uuid "c291bd91-98af-4308-9e4c-b3f78d0e9cad")
-		)
-		(pin "6"
-			(uuid "78468365-a1d2-4b06-9955-b20965f7a873")
 		)
 		(pin "1"
-			(uuid "3cb0537e-cc31-4825-ac06-56339d5d806c")
+			(uuid "aaf96c7a-787c-42a1-a4a7-f3be0eaf147c")
 		)
 		(pin "3"
-			(uuid "46b45575-385f-4088-b5cc-78f0a38fba96")
+			(uuid "138c5276-856d-445b-a816-fca69566b053")
 		)
 		(pin "2"
-			(uuid "5a5e678d-f2f8-4d07-b3e9-cada171750ba")
+			(uuid "967e4764-ddeb-4d58-8415-0fba2cde412f")
 		)
 		(instances
 			(project "MotorcycleBLC"
@@ -13148,93 +12576,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "87255a8e-077f-4208-bd8a-1dff210ca45f")
+			(uuid "5951fa33-ede9-4877-b50c-414a9d40dd9f")
 		)
 		(pin "2"
-			(uuid "63c81699-dad8-47ab-a6eb-73f642e1aec7")
+			(uuid "9331c177-8c60-4d6c-8701-01464a3e45cf")
 		)
 		(instances
 			(project "MotorcycleBLC"
 				(path "/448285e7-4557-4437-9513-b07247908c2d"
 					(reference "R30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 294.64 231.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ff98cdd2-9e25-4010-858b-92c1606dd491")
-		(property "Reference" "#FLG05"
-			(at 297.18 229.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 297.18 232.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 294.64 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 294.64 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 294.64 231.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cb6d33c5-36e5-4394-98d8-8781bf14618b")
-		)
-		(instances
-			(project "MotorcycleBLC"
-				(path "/448285e7-4557-4437-9513-b07247908c2d"
-					(reference "#FLG05")
 					(unit 1)
 				)
 			)

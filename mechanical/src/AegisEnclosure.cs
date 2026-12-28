@@ -3,8 +3,8 @@
 // Builds the base, lid, gasket and light pipe as parametric SolidWorks parts, converts the KiCad board STEP to a part,
 // assembles everything, runs interference detection, and exports STL/STEP for printing.
 //
-// Coordinates (mm) are the board's: origin at the PCB centre, X right (USB/terminal-block edge is -X, antenna edge
-// is +X), Y up as in the KiCad top view (KiCad (86, 79) mm is the origin), Z up with Z=0 the PCB's bottom face. Every part is modelled in place, so the
+// Coordinates (mm) are the board's: origin at the PCB centre, X right (harness-pad/USB-C edge is -X), Y up as in the
+// KiCad top view (KiCad (80, 75) mm is the origin), Z up with Z=0 the PCB's bottom face. Every part is modelled in place, so the
 // assembly needs no mates: each component is inserted at the origin and fixed.
 //
 // Every cut is checked: the volume it removes must match the volume computed from its sketch, otherwise the cut is
@@ -21,13 +21,13 @@ using SolidWorks.Interop.swconst;
 static class G
 {
     // ------------------------------------------------------------------ design parameters (mm)
-    // board (from MotorcycleBLC.kicad_pcb, rev 4): 52 x 38, R2 corners, 1.6 thick, M2 holes H1, H2
-    static readonly double[,] HOLES = { { -23.0, -4.0 }, { 3.8, -16.5 } };
-    static readonly double[,] LEDS = { { 2.8, -3.6 }, { 2.8, 2.4 } };        // D1 (lamp driven), D2 (3.3 V power)
-    const double LED_TOP = 2.7;                                               // top of the 0805 LEDs
+    // board (from MotorcycleBLC.kicad_pcb, rev 5): 40 x 30, R2 corners, 1.6 thick, M2 holes H1 (97, 64.2), H2 (63, 76.4)
+    static readonly double[,] HOLES = { { 17.0, 10.8 }, { -17.0, -1.4 } };
+    static readonly double[,] LEDS = { { 17.6, -8.0 }, { 17.6, -12.0 } };    // D1 (lamp driven) at (97.6, 83), D2 (3.3 V power) at (97.6, 87)
+    const double LED_TOP = 2.7;                                               // top of the 0805 LEDs (2.4), with margin
 
-    // cavity: 1.5-2 mm around the board, plus a 12.5 mm wiring bay in front of the harness pads and USB-C (-X edge)
-    const double CX0 = -38.5, CX1 = 28.0, CY0 = -20.5, CY1 = 20.5, CR = 3.0;
+    // cavity: 1.5-2.5 mm around the board, plus a 12.5 mm wiring bay in front of the harness pads and USB-C (-X edge)
+    const double CX0 = -32.5, CX1 = 22.0, CY0 = -16.5, CY1 = 17.5, CR = 3.0;
     const double WALL = 4.5;                     // holds the gasket groove with 1.25 mm of wall each side
     const double Z_BOT = -7.5, Z_FLOOR = -5.0;   // 2.5 mm floor; 5 mm under the PCB clears the soldered harness wire ends
     const double Z_RIM = 13.1;                   // set by the M12 gland locknut (17.3 mm across corners, centred at Z = 4)
@@ -38,20 +38,22 @@ static class G
     const double GROOVE_IN = 1.25, GROOVE_OUT = 3.25, GROOVE_D = 1.15;
     const double CORD = 1.5;
 
-    // M3 heat-set inserts (4.0 mm hole) in the corner bosses (lid screws); M2 inserts (3.2 mm hole) in the PCB standoffs
-    const double INSERT_D = 4.0, LID_INSERT_DEPTH = 7.0, PCB_INSERT_D = 3.2, PCB_INSERT_DEPTH = 4.0;
+    // M3 heat-set inserts (4.0 mm hole) in the corner bosses (lid screws); the PCB standoffs take M2 self-tapping screws
+    // (1.7 mm pilot): H2 sits 3.3 mm from a USB-C shell leg, too close for an insert's thicker standoff
+    const double INSERT_D = 4.0, LID_INSERT_DEPTH = 7.0, PCB_INSERT_D = 1.7, PCB_INSERT_DEPTH = 4.5;
     const double BOSS_R = 4.5, BOSS_OFFSET = 9.5;   // corner boss hole: 9.5 mm from the cavity corner-arc centre
-    const double STANDOFF_R = 2.9;               // inside the board's 2.95 mm keep-out ring around each M2 hole
+    const double STANDOFF_R = 2.3;               // clears the J2 shell leg (3.3 mm) and the J1.3 pad (4.2 mm) beside H2
     const double SCREW_CLR = 3.4;
 
     // cable gland M12x1.5 (3.5-6 mm cable) through the -X wall, level with the J1 harness pads
     // no mounting features: the flat floor is stuck down with 3M VHB / Dual Lock
-    const double GLAND_HOLE = 12.5, GLAND_Y = 10.0, GLAND_Z = 4.0;
+    const double GLAND_HOLE = 12.5, GLAND_Y = 7.4, GLAND_Z = 4.0;     // level with the J1 pads (Y 2.8..12.4); the locknut clears the wall
 
 
-    // light pipes: 3 mm clear rod with a 4.5 x 1 mm head, seated in a counterbore, held by a 6 mm tube under the lid
-    const double PIPE_D = 3.0, PIPE_HOLE = 3.1, PIPE_HEAD_D = 4.5, PIPE_HEAD_T = 1.0, PIPE_CB_D = 4.6;
-    const double PIPE_GAP = 0.5, PIPE_TUBE_D = 5.6, PIPE_TUBE_L = 4.0;   // LEDs are 6 mm apart
+    // light pipes: plain 3 mm clear rods, flush with the lid top and glued in, guided by a tube under the lid. The LEDs
+    // are only 4 mm apart, too close for headed pipes, so the two tubes are one obround boss
+    const double PIPE_D = 3.0, PIPE_HOLE = 3.1;
+    const double PIPE_GAP = 0.5, PIPE_TUBE_W = 5.6, PIPE_TUBE_L = 4.0;
 
     // ------------------------------------------------------------------ derived
     static double OX0 { get { return CX0 - WALL; } } static double OX1 { get { return CX1 + WALL; } }
@@ -241,16 +243,15 @@ static class G
         Boss("Plate", Z_RIM, LID_T);
         Sketch("Front Plane"); for (int i = 0; i < 4; i++) Circle(XY(CH[i, 0], CH[i, 1]), 2 * BOSS_R);
         Boss("Corner bosses", Z_RIM, LID_T);
-        Sketch("Front Plane"); for (int i = 0; i < 2; i++) Circle(XY(LEDS[i, 0], LEDS[i, 1]), PIPE_TUBE_D);
-        Boss("Light pipe tubes", Z_RIM, PIPE_TUBE_L, down: true);
+        double tr = PIPE_TUBE_W / 2, tx = LEDS[0, 0], ty0 = Math.Min(LEDS[0, 1], LEDS[1, 1]), ty1 = Math.Max(LEDS[0, 1], LEDS[1, 1]);
+        Sketch("Front Plane"); RRect(tx - tr, ty0 - tr, tx + tr, ty1 + tr, tr - 0.01);
+        Boss("Light pipe tube", Z_RIM, PIPE_TUBE_L, down: true);
         var b = Box(); Check("tubes hang below the lid", b[2], Z_RIM - PIPE_TUBE_L); Check("lid top", b[5], Z_TOP);
 
         Cut("Screw holes", "Front Plane", () => { for (int i = 0; i < 4; i++) Circle(XY(CH[i, 0], CH[i, 1]), SCREW_CLR); },
             THRU, 0, 0, 4 * CircA(SCREW_CLR) * LID_T, both: true);
         Cut("Light pipe holes", "Front Plane", () => { for (int i = 0; i < 2; i++) Circle(XY(LEDS[i, 0], LEDS[i, 1]), PIPE_HOLE); },
             THRU, 0, 0, 2 * CircA(PIPE_HOLE) * (LID_T + PIPE_TUBE_L), both: true);
-        Cut("Light pipe counterbores", "Front Plane", () => { for (int i = 0; i < 2; i++) Circle(XY(LEDS[i, 0], LEDS[i, 1]), PIPE_CB_D); },
-            BLIND, PIPE_HEAD_T, Z_TOP, 2 * (CircA(PIPE_CB_D) - CircA(PIPE_HOLE)) * PIPE_HEAD_T);
         SetMaterial("ABS");
         SavePart("AEGIS_Lid", true);
     }
@@ -272,12 +273,11 @@ static class G
     {
         Console.WriteLine("light pipe (modelled at X=Y=0, placed over D1 and D2 in the assembly)");
         NewPart();
-        double z0 = LED_TOP + PIPE_GAP, zh = Z_TOP - PIPE_HEAD_T;
-        Sketch("Front Plane"); Circle(XY(0, 0), PIPE_D); Boss("Rod", z0, zh - z0);
-        Sketch("Front Plane"); Circle(XY(0, 0), PIPE_HEAD_D); Boss("Head", zh, PIPE_HEAD_T);
+        double z0 = LED_TOP + PIPE_GAP;
+        Sketch("Front Plane"); Circle(XY(0, 0), PIPE_D); Boss("Rod", z0, Z_TOP - z0);
         SetMaterial("PC High Viscosity");
         SavePart("AEGIS_LightPipe", true);
-        Console.WriteLine(string.Format("  rod {0:F1} mm + head {1:F1} mm = {2:F1} mm long", zh - z0, PIPE_HEAD_T, Z_TOP - z0));
+        Console.WriteLine(string.Format("  rod {0:F1} mm long, flush with the lid top", Z_TOP - z0));
     }
 
     // the KiCad STEP opens as an assembly of ~70 parts: save it as one multibody part instead

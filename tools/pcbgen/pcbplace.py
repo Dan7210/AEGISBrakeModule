@@ -12,6 +12,7 @@ sym_uuids = json.load(open(os.path.join(HERE, 'sym_uuids.json')))
 mm = pcbnew.FromMM
 
 b = pcbnew.LoadBoard(PCB)
+b.GetDesignSettings().m_CopperEdgeClearance = mm(0.35)   # also exported to the autorouter (JLC rule: 0.3 mm)
 # ---- clear old content (keep the logo footprint)
 for t in list(b.GetTracks()): b.Delete(t)
 for z in list(b.Zones()): b.Delete(z)

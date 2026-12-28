@@ -1,5 +1,7 @@
 #include "mma8451q.h"
 
+volatile bool MMA8451Q::int_flag_ = false;
+
 bool MMA8451Q::write(uint8_t reg, uint8_t val) {
     wire_.beginTransmission(addr_);
     wire_.write(reg);
@@ -55,7 +57,6 @@ bool MMA8451Q::init() {
 }
 
 void MMA8451Q::push(const Sample& s) {
-    portENTER_CRITICAL(&mux_);
     int next = (head_ + 1) % kRing;
     if (next == tail_) {                                // full: drop the oldest
         tail_ = (tail_ + 1) % kRing;
@@ -63,19 +64,16 @@ void MMA8451Q::push(const Sample& s) {
     }
     ring_[head_] = s;
     head_ = next;
-    portEXIT_CRITICAL(&mux_);
 }
 
 int MMA8451Q::readSamples(Sample* out, int maxSamples, uint32_t* dropped) {
     int n = 0;
-    portENTER_CRITICAL(&mux_);
     while (n < maxSamples && tail_ != head_) {
         out[n++] = ring_[tail_];
         tail_ = (tail_ + 1) % kRing;
     }
     if (dropped) *dropped = dropped_;
     dropped_ = 0;
-    portEXIT_CRITICAL(&mux_);
     return n;
 }
 
@@ -85,11 +83,7 @@ bool MMA8451Q::drain() {
     if (!read(F_STATUS, &st, 1)) return false;          // with the FIFO on, STATUS is F_STATUS
     int count = st & 0x3F;                              // F_CNT
     if (count > kFifoDepth) count = kFifoDepth;
-    if (st & 0x80) {                                    // F_OVF: circular mode overwrote the oldest samples
-        portENTER_CRITICAL(&mux_);
-        dropped_++;
-        portEXIT_CRITICAL(&mux_);
-    }
+    if (st & 0x80) dropped_++;                          // F_OVF: circular mode overwrote the oldest samples
     for (int i = 0; i < count; i++) {
         uint8_t b[6];
         // with the FIFO on, a complete 0x01..0x06 read pops exactly one sample
@@ -103,45 +97,41 @@ bool MMA8451Q::drain() {
     return true;                                        // the watermark interrupt clears once F_CNT drops below it
 }
 
-void IRAM_ATTR MMA8451Q::onInt(void* self) {
-    BaseType_t woken = pdFALSE;
-    vTaskNotifyGiveFromISR(static_cast<MMA8451Q*>(self)->task_, &woken);
-    if (woken) portYIELD_FROM_ISR();
-}
+void MMA8451Q::onInt() { int_flag_ = true; }
 
-void MMA8451Q::taskEntry(void* self) { static_cast<MMA8451Q*>(self)->run(); }
-
-void MMA8451Q::run() {
-    // Wake on the watermark interrupt, or after ~1.5 watermark periods anyway: a missed edge
-    // (INT1 stays high until the FIFO is drained) then costs a few ms, never samples.
-    const TickType_t wait = pdMS_TO_TICKS(static_cast<uint32_t>(1.5f * kFifoWatermark * 1000.0f / odr_hz_) + 2);
-    int failures = 0;
-    for (;;) {
-        if (!ok_ || reinit_) {
-            reinit_ = false;
-            ok_ = init();
-            failures = 0;
-            if (!ok_) {
-                vTaskDelay(pdMS_TO_TICKS(1000));
-                continue;
-            }
-        }
-        ulTaskNotifyTake(pdTRUE, wait);
-        if (!drain()) {
-            if (++failures >= 5) ok_ = false;
-            continue;
-        }
-        failures = 0;
+void MMA8451Q::poll() {
+    const uint32_t now = millis();
+    if (!ok_ || reinit_) {
+        if (!reinit_ && static_cast<int32_t>(now - retry_at_ms_) < 0) return;
+        reinit_ = false;
+        ok_ = init();
+        failures_ = 0;
+        last_drain_ms_ = now;
+        if (!ok_) retry_at_ms_ = now + 1000;
+        return;
     }
+    // Drain on the watermark interrupt, or after ~1.5 watermark periods anyway: a missed edge
+    // (INT1 stays high until the FIFO is drained) then costs a few ms, never samples.
+    if (!int_flag_ && now - last_drain_ms_ < wait_ms_) return;
+    int_flag_ = false;
+    last_drain_ms_ = now;
+    if (!drain()) {
+        if (++failures_ >= 5) {
+            ok_ = false;
+            retry_at_ms_ = now;
+        }
+        return;
+    }
+    failures_ = 0;
 }
 
-bool MMA8451Q::start(int intPin, Odr odr, Range range, UBaseType_t priority) {
-    int_pin_ = intPin;
+void MMA8451Q::start(uint32_t intPin, Odr odr, Range range) {
     odr_ = odr;
     range_ = range;
     odr_hz_ = odr == ODR_400 ? 400.0f : odr == ODR_200 ? 200.0f : 100.0f;
-    if (xTaskCreate(taskEntry, "mma8451q", 3072, this, priority, &task_) != pdPASS) return false;
-    pinMode(int_pin_, INPUT_PULLDOWN);                  // defined level until init() makes INT1 push-pull
-    attachInterruptArg(digitalPinToInterrupt(int_pin_), onInt, this, RISING);
-    return true;
+    wait_ms_ = static_cast<uint32_t>(1.5f * kFifoWatermark * 1000.0f / odr_hz_) + 2;
+    pinMode(intPin, INPUT_PULLDOWN);                    // defined level until init() makes INT1 push-pull
+    attachInterrupt(intPin, onInt, RISING);
+    retry_at_ms_ = millis();
+    poll();
 }

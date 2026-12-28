@@ -15,9 +15,22 @@ G = 2.54
 # name: (ref prefix, half-width, left pins, right pins, bottom pins, top pins, description)
 # pin = (number, name, type)  -- pins sharing a name on the same side are stacked at one point
 CUSTOM = {
- 'TPS560430X': ('U', 7.62, [('5','VIN','power_in'),('4','EN','input')],
-             [('6','SW','output'),('1','CB','passive'),('3','FB','input')], [('2','GND','power_in')], [],
-             'TI TPS560430X 36V 600mA buck, 1.1MHz, adjustable (VREF 1.0V)'),
+ 'L78M05': ('U', 5.08, [('1','VI','power_in')], [('3','VO','power_out')], [('2','GND','power_in')], [],
+             'ST L78M05 5V 500mA linear regulator, 35V input, DPAK'),
+ 'XC6206P332': ('U', 5.08, [('3','VIN','power_in')], [('2','VOUT','power_out')], [('1','VSS','power_in')], [],
+             'Torex XC6206 3.3V 200mA LDO, 6V max input, SOT-23'),
+ 'CH32X035G8U6': ('U', 10.16,
+             [('2','VDD','power_in'),('5','PA0/A0','bidirectional'),('6','PA1/A1','bidirectional'),('7','PA2/A2','bidirectional'),
+              ('8','PA3/A3','bidirectional'),('9','PA4/A4','bidirectional'),('10','PA5/A5','bidirectional'),('11','PA6/A6','bidirectional'),
+              ('12','PA7/A7','bidirectional'),('13','PB0/A8','bidirectional'),('16','PB1/A9','bidirectional'),('3','PC0/A10','bidirectional'),
+              ('4','PC3/A13','bidirectional')],
+             [('27','PC17/UDP','bidirectional'),('26','PC16/UDM','bidirectional'),('25','PC18/SDA/SWDIO','bidirectional'),
+              ('24','PC19/SCL/SWCLK','bidirectional'),('21','PB10/TX1','bidirectional'),('22','PB11/RX1','bidirectional'),
+              ('14','PB3','bidirectional'),('15','PB4','bidirectional'),('17','PB6','bidirectional'),('18','PB7','bidirectional'),
+              ('19','PB8','bidirectional'),('20','PB9','bidirectional'),('23','PB12','bidirectional'),('1','PC15/CC2','bidirectional'),
+              ('28','PC14/CC1','bidirectional')],
+             [('29','GND','power_in')], [],
+             'WCH CH32X035G8U6 RISC-V MCU, 62K flash, 20K RAM, USB FS device, QFN-28 4x4 (EP = GND)'),
  'VN7140AS': ('U', 7.62, [('8','VCC','power_in'),('5','VCC','power_in'),('1','INPUT','input'),('2','SEn','input')],
              [('6','OUTPUT','output'),('7','OUTPUT','output'),('4','MultiSense','output')], [('3','GND','passive')], [],
              'ST VN7140AS single-channel automotive high-side driver, 140 mOhm, MultiSense, SO-8'),
@@ -209,7 +222,7 @@ for p in P:
 
 head = ['(kicad_sch', '(version 20250114)', '(generator "eeschema")', '(generator_version "9.0")', '(uuid "%s")' % ROOT_UUID,
         '(paper "A3")',
-        '(title_block (title "AEGIS Motorcycle Brake Light Controller") (date "2026-12-28") (rev "4") (company "") (comment 1 "Rev 4: 52 x 38 mm, Economic PCBA, SS54 rail diode, MMA8451Q") (comment 4 "Author: Daniel Marquez"))',
+        '(title_block (title "AEGIS Motorcycle Brake Light Controller") (date "2026-12-28") (rev "5") (company "") (comment 1 "Rev 5: 40 x 30 mm, Economic PCBA, CH32X035 MCU, linear supply") (comment 4 "Author: Daniel Marquez"))',
         '(lib_symbols']
 for lib_id in sorted(used):
     head.append(renamed(lib_id))

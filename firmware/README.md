@@ -1,16 +1,18 @@
 # AEGIS firmware: engine-braking brake light
 
-This is firmware for the ESP32-C3 on the AEGIS rev 4 board. It lights the brake lamp when the motorcycle slows hard enough to be engine braking. The board can be mounted at any angle.
+This is firmware for the WCH CH32X035G8U6 on the AEGIS rev 5 board (branch `rev5-ch32x035`; the rev 4 ESP32-C3 firmware is on `rev4-cost-size`). It lights the brake lamp when the motorcycle slows hard enough to be engine braking. The board can be mounted at any angle.
 
 ```
 firmware/
-  platformio.ini            PlatformIO project (Arduino on ESP32-C3-WROOM-02-N4)
+  platformio.ini            PlatformIO project (WCH Arduino core on the CH32X035G8U6)
   src/main.cpp              I/O, safety interlocks, serial console, persistence
-  src/board.h               pin map and analog scaling for rev 4
-  src/settings.h            NVS storage of thresholds and mounting calibration
+  src/pins.h                pin map and analog scaling for the rev 5 board
+  src/settings.h            thresholds and mounting calibration, in the 1 KB EEPROM page in flash
   lib/mma8451q/             accelerometer driver: NXP MMA8451Q (200 Hz, 14-bit, ±8 g, 32-sample FIFO)
   lib/brake_detector/       the detection algorithm: pure C++, no Arduino
+  lib/tinyfmt/              small printf with float support for the console (newlib-nano's float printf costs 17 KB)
   test_host/sim_test.cpp    simulated rides used to test the algorithm on a PC
+  test_host/fmt_test.cpp    checks lib/tinyfmt against the C library's snprintf
 ```
 
 ## Wiring behaviour
@@ -68,33 +70,47 @@ firmware/
   - The detector requests it.
   - The accelerometer is healthy: its WHO_AM_I (0x1A) is correct, data is fresher than 100 ms, the output is not stuck, and the 1 s mean magnitude is plausible.
   - VIN is between 8 V and 16.5 V. VIN is measured on the 12 V rail, after the SS54, so it reads about 0.4 V below the battery.
-  - On USB power alone the rail sits near 4.6 V (VBUS through a B5819W), so the supply check keeps the lamp off. `status` shows "power from USB only".
+  - On USB power alone the 12 V rail is unpowered (VBUS only feeds the 5 V node), so the supply check keeps the lamp off. `status` shows "power from USB only".
 - **Output faults:**
   - A fault is one of:
-    - MultiSense at its fault clamp, or above about 1.1 A. The ESP32-C3 ADC tops out near 2.5 V, so the threshold is 2.4 V.
+    - MultiSense at its fault clamp, or above about 1.1 A (2.4 V on the 3.3 V ADC).
     - The brake wire not rising while AEGIS drives it.
   - Either one switches the output off for 10 s.
   - Three faults latch the output off until the next power cycle, or until `clearfault`.
 - **Watchdog:**
-  - A 2 s task watchdog resets the chip if the loop stalls. The lamp then goes off through the pull-down.
+  - The 2 s independent watchdog resets the chip if the loop stalls. The lamp then goes off through the pull-down.
 - **Accelerometer recovery:**
-  - A reader task owns the I2C bus. The sensor's FIFO raises INT1 every 4 samples; the task drains it and queues the samples (64 samples, 320 ms), so console output cannot make the loop miss samples. The FIFO itself holds another 160 ms. `status` shows dropped samples.
+  - The driver is polled from the main loop. The sensor's FIFO raises INT1 every 4 samples; the driver drains it and queues the samples (64 samples, 320 ms). The FIFO holds 160 ms, so a slow loop pass (console output, a flash write) costs no samples. The FIFO itself holds another 160 ms. `status` shows dropped samples.
   - On I2C errors, or when no data arrives for 100 ms, the sensor is re-initialised, at most once per second. The lamp stays off meanwhile.
 
 ## Building and flashing
 
 ```
 pio run                 # build
-pio run -t upload       # flash over the USB-C port (USB-Serial/JTAG; hold BOOT = IO9, tap RESET if it does not enter download mode)
-pio device monitor      # console at 115200
+pio run -t upload       # flash over USB with wchisp; the chip must be in its ROM bootloader first (see BOOT below)
+pio device monitor      # console (USB CDC serial)
 ```
 
+- **Toolchain:** the Community-PIO-CH32V platform with WCH's Arduino core, both pinned in `platformio.ini`. Core 1.0.8 (2026-12-23) is the first with USB CDC serial on the CH32X035.
+- **Three build flags the PlatformIO build of that core misses** are set in `platformio.ini`: the 48 MHz clock (USB needs it), and the flash and RAM sizes the EEPROM library links against.
+- **Windows:** the toolchain checkout has very long paths. If PlatformIO fails to install it with "Filename too long", enable git long paths (`git config --global core.longpaths true`) and retry.
+- **BOOT:** there is no reset pin or button. Two ways into the ROM USB bootloader:
+  - **Blank or broken firmware:** with 12 V off, hold BOOT (SW1) while plugging in USB, then release it. SW1 pulls PC17, the USB D+ line, high through 4.7 k (R20).
+  - **Running firmware:** type `bootloader` on the console. The board restarts into the bootloader; run `pio run -t upload`.
+- **Pin map (U2, CH32X035G8U6, QFN-28):** LAMP_EN PC0, HSS_SEN PA1, VIN_SNS PA3, BRK_SNS PA4, LAMP_ISNS PA5, ACC_INT1 PB12, I2C SCL PC19 / SDA PC18, USB D- PC16 / D+ PC17. USART1 (PB10 TX, PB11 RX) goes to test pads TP1/TP2, with GND and 3V3 on TP3/TP4; the firmware doesn't use it.
+- **Pins:** I2C is on PC18/PC19, the SWD pins, because the G8U6 has I2C1 nowhere else that isn't USB. There is no SWD debugging; programming is over USB only.
+- **Not yet run on hardware.** The port builds and the host tests pass, but nothing has run on a CH32X035 yet. On the first board check that:
+  - USB enumerates as a serial port;
+  - `status` shows WHO_AM_I 0x1A, no dropped samples and no I2C errors;
+  - settings survive a reboot;
+  - the `cpu:` line shows the detector well under 5000 us per sample (one sample period). It uses soft float.
+
 - PlatformIO on Windows can fail with `CreateProcess: No such file or directory`. This happens when the project or `PLATFORMIO_CORE_DIR` sits in a deep path: the compiler command line exceeds the Windows limit. Build from a short path to fix it.
-- Current build size: RAM 6 %, flash 24 % (4 MB module, default partitions).
+- **Current build size:** flash 46.1 KB of 62 KB (73 %), RAM 6.2 KB of 20 KB (31 %). The last 1 KB of flash holds the settings.
 
 ## Console commands
 
-Use the USB-C port with any serial terminal.
+Use the USB-C port with any serial terminal (USB CDC; the baud rate is ignored).
 
 | Command | Action |
 |---|---|
@@ -105,6 +121,7 @@ Use the USB-C port with any serial terminal.
 | `set on 1.3`, `set off 0.7`, `set maxon 15` | thresholds (persist) |
 | `enable` / `disable` | engine-brake detection on or off (persists) |
 | `test 2` | drive the lamp for 2 s (needs 12 V) |
+| `bootloader` | restart into the ROM USB bootloader, for `pio run -t upload` |
 | `clearfault`, `defaults`, `factory`, `reboot` | |
 
 ## First ride
@@ -127,7 +144,11 @@ cd test_host
 c++ -std=c++17 -O2 -I../lib/brake_detector sim_test.cpp ../lib/brake_detector/brake_detector.cpp -o sim_test && ./sim_test
 ```
 
-`zig c++` or `g++` both work.
+`zig c++` or `g++` both work. The console formatter has its own test:
+
+```
+c++ -std=c++17 -O2 -I../lib/tinyfmt fmt_test.cpp ../lib/tinyfmt/tinyfmt.cpp -o fmt_test && ./fmt_test
+```
 
 Current results:
 
@@ -149,9 +170,7 @@ Current results:
   - Lower `set on` if you want more sensitivity.
 - **Not yet tested on a real motorcycle.**
   - Log a few rides with `stream on` and check the decel trace before trusting it.
-- **Hardware to verify on the bench: strapping pins.**
-  - Rev 3 moves `LAMP_EN` to IO10, which has no strapping role, so the rev 2 GPIO40 glitch question is gone.
-  - IO8 doubles as the MultiSense enable and must be high for ROM download: R32 (10 k) pulls it up. Check that `pio run -t upload` enters download mode with BOOT held.
+- **Hardware to verify on the bench:** see the checklist under Building and flashing.
 
 ## Sources
 
@@ -171,4 +190,5 @@ Current results:
   - [arXiv 2007.10543](https://arxiv.org/pdf/2007.10543)
   - [SAE 2024-26-0014](https://saemobilus.sae.org/papers/calibration-inertial-measurement-unit-impact-antilock-braking-system-performance-2024-26-0014)
 - **Accelerometer register map:** NXP MMA8451Q datasheet, Rev. 10.3 (WHO_AM_I 0x1A, I2C 0x1C with SA0 low, FIFO in F_SETUP 0x09).
-- **ESP32-C3 strapping pins and ADC range:** Espressif ESP32-C3 datasheet and ESP32-C3-WROOM-02 datasheet
+- **CH32X035:** WCH CH32X035 datasheet; the [openwch Arduino core](https://github.com/openwch/arduino_core_ch32) (USB CDC, EEPROM, IWatchdog, Wire pin maps).
+- **CH32X035 USB bootloader entry** (PC17 pulled high at power-on): [ch32x035 experiments](https://github.com/Nable80/ch32x035_experiments) and community reports. The rev 5 board follows it (SW1 + R20 on PC17). Software entry: `SystemReset_StartMode(Start_Mode_BOOT)` in WCH's CH32X035 core.
