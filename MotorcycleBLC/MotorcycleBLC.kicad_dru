@@ -136,3 +136,10 @@
 	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U3') && B.memberOfFootprint('U3')")
 	(constraint clearance (min 0.15mm))
 )
+
+# GCT USB4105 manufacturer land pattern: the shell's NPTH locating pegs sit 0.19 mm
+# from the A1/B12 and B1/A12 GND pads inside the same footprint (KiCad 10 now checks this).
+(rule "USB4105 NPTH to own pads"
+	(condition "A.memberOfFootprint('J2') && B.memberOfFootprint('J2')")
+	(constraint hole_clearance (min 0.19mm))
+)
