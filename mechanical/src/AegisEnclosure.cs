@@ -47,13 +47,25 @@ static class G
 
     // cable gland M12x1.5 (3.5-6 mm cable) through the -X wall, level with the J1 harness pads
     // no mounting features: the flat floor is stuck down with 3M VHB / Dual Lock
-    const double GLAND_HOLE = 12.5, GLAND_Y = 7.4, GLAND_Z = 4.0;     // level with the J1 pads (Y 2.8..12.4); the locknut clears the wall
+    const double GLAND_HOLE = 12.5, GLAND_Y = 7.0, GLAND_Z = 4.0;     // level with the J1 pads (Y 2.8..12.4); the locknut clears the cavity's corner radius
 
 
     // light pipes: plain 3 mm clear rods, flush with the lid top and glued in, guided by a tube under the lid. The LEDs
     // are only 4 mm apart, too close for headed pipes, so the two tubes are one obround boss
     const double PIPE_D = 3.0, PIPE_HOLE = 3.1;
     const double PIPE_GAP = 0.5, PIPE_TUBE_W = 5.6, PIPE_TUBE_L = 4.0;
+
+    // gland body, outside the -X wall (generic M12x1.5 nylon gland): hex flange, dome cap, nose; locknut inside
+    const double GLAND_THREAD_D = 11.9, NUT_BORE = 12.0, GLAND_AF = 15.0, GLAND_HEX_T = 4.0, GLAND_CAP_D = 14.5, GLAND_CAP_L = 8.0;
+    const double GLAND_NOSE_D = 9.5, GLAND_NOSE_L = 3.0, NUT_T = 3.0;
+    // three 18 AWG automotive wires (2.2 mm over the insulation, 1.0 mm core) through a 3-hole seal insert, to the J1 pads
+    const double WIRE_D = 2.2, CORE_D = 1.0, SEAL_HOLE = 2.4, WIRE_OUT = 25.0, WIRE_TURN_X = -25.0;
+    const double PAD_X = -17.6, PAD_TOP = 1.6, STRIP = 1.0;            // insulation stops 1 mm above the pad
+    // name, J1 pad Y, offset in the seal (dy, dz)
+    static readonly object[,] WIRES = { { "12V", 12.4, 1.4, -0.8 }, { "GND", 7.6, 0.6, 1.5 }, { "BRAKE", 2.8, -1.4, -0.8 } };
+    // screws: M3 x 8 pan head (lid, into the inserts) and M2 x 6 self-tapping pan head (PCB, into the standoff pilots)
+    const double M3_HEAD_D = 5.5, M3_HEAD_H = 2.4, M3_SHANK = 2.9, M3_LEN = 8.0, INSERT_OD = 3.98, INSERT_ID = 3.0, INSERT_L = 5.7;
+    const double M2_HEAD_D = 3.8, M2_HEAD_H = 1.6, M2_SHANK = 1.6, M2_LEN = 6.0;
 
     // ------------------------------------------------------------------ derived
     static double OX0 { get { return CX0 - WALL; } } static double OX1 { get { return CX1 + WALL; } }
@@ -94,6 +106,34 @@ static class G
     // front-plane (XY) and right-plane (YZ) points in model mm
     static double[] XY(double x, double y) { return new[] { x, y, 0.0 }; }
     static double[] YZ(double y, double z) { return new[] { 0.0, y, z }; }
+    static double[] XZ(double x, double z) { return new[] { x, 0.0, z }; }
+    // regular hexagon on the Right plane (YZ), corners at +/-Z
+    static void HexYZ(double y, double z, double af)
+    {
+        double r = af / Math.Sqrt(3);
+        for (int i = 0; i < 6; i++)
+        {
+            double a0 = Math.PI / 2 + i * Math.PI / 3, a1 = a0 + Math.PI / 3;
+            Line(YZ(y + r * Math.Cos(a0), z + r * Math.Sin(a0)), YZ(y + r * Math.Cos(a1), z + r * Math.Sin(a1)));
+        }
+    }
+    static void Rect(double x0, double y0, double x1, double y1)
+    {
+        Line(XY(x0, y0), XY(x1, y0)); Line(XY(x1, y0), XY(x1, y1)); Line(XY(x1, y1), XY(x0, y1)); Line(XY(x0, y1), XY(x0, y0));
+    }
+    // a straight rod between two points on one axis (the plane normal: Front = Z, Top = Y, Right = X)
+    static void Rod(string name, string plane, double[] centre, double a0, double a1, double d)
+    {
+        Sketch(plane); Circle(centre, d);
+        Boss(name, Math.Min(a0, a1), Math.Abs(a1 - a0));
+    }
+    static void CheckBox(string what, double[] want, double tol = 0.05)
+    {
+        var b = Box();
+        for (int i = 0; i < 6; i++)
+            if (Math.Abs(b[i] - want[i]) > tol)
+                throw new Exception(string.Format("{0}: box [{1}] != [{2}]", what, string.Join(", ", b), string.Join(", ", want)));
+    }
 
     static void Line(double[] a, double[] b) { a = T(a); b = T(b); m.SketchManager.CreateLine(a[0], a[1], 0, b[0], b[1], 0); }
     static void Arc(double[] s, double[] e, double[] mid)
@@ -264,7 +304,7 @@ static class G
         Sketch("Front Plane"); CavityRR(mid - half); CavityRR(mid + half);
         Boss("Cord", Z_RIM - GROOVE_D, GROOVE_D);
         SetMaterial("Silicone");
-        SavePart("AEGIS_Gasket", false);
+        SavePart("AEGIS_Gasket", true);   // STL too: not printed, but the renders use it
         double len = 2 * (CX1 - CX0 + CY1 - CY0) - 8 * (CR + mid) + 2 * Math.PI * (CR + mid);
         Console.WriteLine(string.Format("  cord length {0:F0} mm", len));
     }
@@ -278,6 +318,104 @@ static class G
         SetMaterial("PC High Viscosity");
         SavePart("AEGIS_LightPipe", true);
         Console.WriteLine(string.Format("  rod {0:F1} mm long, flush with the lid top", Z_TOP - z0));
+    }
+
+    static double GlandOuter() { return CX0 - WALL; }                         // outer face of the -X wall
+    static double GlandTip() { return GlandOuter() - GLAND_HEX_T - GLAND_CAP_L - GLAND_NOSE_L; }
+
+    static void BuildGland()
+    {
+        Console.WriteLine("cable gland (M12 x 1.5, 3-hole seal) and locknut");
+        NewPart();
+        double xo = GlandOuter(), xi = CX0 + NUT_T;                            // thread runs through the wall and the nut
+        Rod("Thread", "Right Plane", YZ(GLAND_Y, GLAND_Z), xo, xi, GLAND_THREAD_D);
+        Sketch("Right Plane"); HexYZ(GLAND_Y, GLAND_Z, GLAND_AF);
+        Boss("Hex flange", xo - GLAND_HEX_T, GLAND_HEX_T);
+        Rod("Dome cap", "Right Plane", YZ(GLAND_Y, GLAND_Z), xo - GLAND_HEX_T, xo - GLAND_HEX_T - GLAND_CAP_L, GLAND_CAP_D);
+        Rod("Nose", "Right Plane", YZ(GLAND_Y, GLAND_Z), xo - GLAND_HEX_T - GLAND_CAP_L, GlandTip(), GLAND_NOSE_D);
+        double hr = GLAND_AF / Math.Sqrt(3);
+        CheckBox("gland", new[] { GlandTip(), GLAND_Y - GLAND_AF / 2, GLAND_Z - hr, xi, GLAND_Y + GLAND_AF / 2, GLAND_Z + hr });
+        Cut("Seal holes", "Right Plane", () => { for (int i = 0; i < 3; i++) Circle(YZ(GLAND_Y + (double)WIRES[i, 2], GLAND_Z + (double)WIRES[i, 3]), SEAL_HOLE); },
+            THRU, 0, 0, 3 * CircA(SEAL_HOLE) * (xi - GlandTip()), both: true);
+        SetMaterial("Nylon 6/10");
+        SavePart("AEGIS_Gland", true);
+
+        NewPart();
+        Sketch("Right Plane"); HexYZ(GLAND_Y, GLAND_Z, GLAND_AF);
+        Boss("Nut", CX0, NUT_T);
+        CheckBox("locknut", new[] { CX0, GLAND_Y - GLAND_AF / 2, GLAND_Z - hr, CX0 + NUT_T, GLAND_Y + GLAND_AF / 2, GLAND_Z + hr });
+        Cut("Thread bore", "Right Plane", () => Circle(YZ(GLAND_Y, GLAND_Z), NUT_BORE), THRU, 0, 0, CircA(NUT_BORE) * NUT_T, both: true);
+        SetMaterial("Nylon 6/10");
+        SavePart("AEGIS_GlandNut", true);
+    }
+
+    // each wire: out of the gland along -X, back along +X to WIRE_TURN_X, across in Y to its pad row, along X to the pad,
+    // then down onto it. Segments overlap by a radius at each bend. The bare cores (through the pads) are a separate part.
+    static void BuildWires()
+    {
+        Console.WriteLine("wires");
+        double r = WIRE_D / 2, xs = GlandTip() - WIRE_OUT, zi = PAD_TOP + STRIP;
+        for (int i = 0; i < 3; i++)
+        {
+            string name = (string)WIRES[i, 0];
+            double py = (double)WIRES[i, 1], y = GLAND_Y + (double)WIRES[i, 2], z = GLAND_Z + (double)WIRES[i, 3];
+            bool turn = Math.Abs(py - y) > 0.01;
+            NewPart();
+            Rod("Through the gland", "Right Plane", YZ(y, z), xs, (turn ? WIRE_TURN_X : PAD_X) + r, WIRE_D);
+            if (turn)
+            {
+                Rod("Across", "Top Plane", XZ(WIRE_TURN_X, z), y + Math.Sign(y - py) * r, py - Math.Sign(y - py) * r, WIRE_D);
+                Rod("To the pad", "Right Plane", YZ(py, z), WIRE_TURN_X - r, PAD_X + r, WIRE_D);
+            }
+            Rod("Down", "Front Plane", XY(PAD_X, py), zi, z + r, WIRE_D);
+            CheckBox("wire " + name, new[] { xs, Math.Min(y, py) - r, Math.Min(zi, z - r), PAD_X + r, Math.Max(y, py) + r, z + r });
+            SetMaterial("PVC 0.007 Plasticized");
+            SavePart("AEGIS_Wire_" + name, true);
+        }
+        NewPart();
+        for (int i = 0; i < 3; i++)       // each core ends where its insulation starts (the lower wires' horizontal run sits below zi)
+            Rod("Core " + WIRES[i, 0], "Front Plane", XY(PAD_X, (double)WIRES[i, 1]), -1.2, Math.Min(zi, GLAND_Z + (double)WIRES[i, 3] - r), CORE_D);
+        SetMaterial("Copper");
+        SavePart("AEGIS_WireCores", true);
+    }
+
+    static void BuildScrews()
+    {
+        Console.WriteLine("screws and inserts");
+        var CH = CornerHoles();
+        // lid: M3 x 8 pan head, head on the lid top
+        NewPart();
+        Sketch("Front Plane"); for (int i = 0; i < 4; i++) Circle(XY(CH[i, 0], CH[i, 1]), M3_HEAD_D);
+        Boss("Heads", Z_TOP, M3_HEAD_H);
+        Sketch("Front Plane"); for (int i = 0; i < 4; i++) Circle(XY(CH[i, 0], CH[i, 1]), M3_SHANK);
+        Boss("Shanks", Z_TOP, M3_LEN, down: true);
+        CrossRecess(CH, 4, Z_TOP + M3_HEAD_H, 3.0, 0.7, 1.2);
+        SetMaterial("AISI 304");
+        SavePart("AEGIS_LidScrews", true);
+        // lid inserts: brass, flush with the rim
+        NewPart();
+        Sketch("Front Plane"); for (int i = 0; i < 4; i++) { Circle(XY(CH[i, 0], CH[i, 1]), INSERT_OD); Circle(XY(CH[i, 0], CH[i, 1]), INSERT_ID); }
+        Boss("Inserts", Z_RIM, INSERT_L, down: true);
+        SetMaterial("Brass");
+        SavePart("AEGIS_LidInserts", true);
+        // PCB: M2 x 6 self-tapping pan head, head on the board's top face
+        NewPart();
+        int nh = HOLES.GetLength(0);
+        Sketch("Front Plane"); for (int i = 0; i < nh; i++) Circle(XY(HOLES[i, 0], HOLES[i, 1]), M2_HEAD_D);
+        Boss("Heads", PAD_TOP, M2_HEAD_H);
+        Sketch("Front Plane"); for (int i = 0; i < nh; i++) Circle(XY(HOLES[i, 0], HOLES[i, 1]), M2_SHANK);
+        Boss("Shanks", PAD_TOP, M2_LEN, down: true);
+        CrossRecess(HOLES, nh, PAD_TOP + M2_HEAD_H, 2.2, 0.5, 0.8);
+        SetMaterial("AISI 304");
+        SavePart("AEGIS_PCBScrews", true);
+    }
+    // Phillips-style cross in each head: two slots, cut from the head top
+    static void CrossRecess(double[,] at, int n, double ztop, double len, double w, double depth)
+    {
+        Cut("Recess slot X", "Front Plane", () => { for (int i = 0; i < n; i++) Rect(at[i, 0] - len / 2, at[i, 1] - w / 2, at[i, 0] + len / 2, at[i, 1] + w / 2); },
+            BLIND, depth, ztop, n * len * w * depth);
+        Cut("Recess slot Y", "Front Plane", () => { for (int i = 0; i < n; i++) Rect(at[i, 0] - w / 2, at[i, 1] - len / 2, at[i, 0] + w / 2, at[i, 1] + len / 2); },
+            BLIND, depth, ztop, n * (len * w - w * w) * depth);
     }
 
     // the KiCad STEP opens as an assembly of ~70 parts: save it as one multibody part instead
@@ -301,7 +439,9 @@ static class G
     {
         Console.WriteLine("assembly");
         int e = 0, w = 0;
-        string[] parts = { "AEGIS_Base", "AEGIS_PCBA", "AEGIS_Gasket", "AEGIS_Lid", "AEGIS_LightPipe" };
+        string[] parts = { "AEGIS_Base", "AEGIS_PCBA", "AEGIS_Gasket", "AEGIS_Lid", "AEGIS_LightPipe", "AEGIS_Gland", "AEGIS_GlandNut",
+                           "AEGIS_Wire_12V", "AEGIS_Wire_GND", "AEGIS_Wire_BRAKE", "AEGIS_WireCores", "AEGIS_LidScrews", "AEGIS_LidInserts",
+                           "AEGIS_PCBScrews" };
         foreach (string p in parts)
             sw.OpenDoc6(Path.Combine(outDir, p + ".SLDPRT"), (int)swDocumentTypes_e.swDocPART, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w);
         string tpl = sw.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplateAssembly);
@@ -370,7 +510,7 @@ static class G
         try
         {
             if (args.Length < 2 || args[1] != "nopcba") ConvertPcba();
-            BuildBase(); BuildLid(); BuildGasket(); BuildLightPipe();
+            BuildBase(); BuildLid(); BuildGasket(); BuildLightPipe(); BuildGland(); BuildWires(); BuildScrews();
             BuildAssembly();
         }
         catch (Exception ex) { Console.WriteLine("ERROR " + ex.Message); return 2; }

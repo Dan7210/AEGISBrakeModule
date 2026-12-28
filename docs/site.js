@@ -52,9 +52,9 @@
         tip.style.left = Math.min(px + 14, innerWidth - tip.offsetWidth - 8) + 'px';
         tip.style.top = (py - tip.offsetHeight - 12) + 'px';
       };
-      hit.addEventListener('mousemove', show);
-      hit.addEventListener('touchstart', show, { passive: true });
-      hit.addEventListener('mouseleave', () => { g.classList.remove('on'); tip.hidden = true; });
+      g.addEventListener('mousemove', show);     // on the group: the bar and its labels sit on top of the hit rect
+      g.addEventListener('touchstart', show, { passive: true });
+      g.addEventListener('mouseleave', () => { g.classList.remove('on'); tip.hidden = true; });
     });
     el('line', { x1: L, x2: W - R, y1: y(0), y2: y(0), stroke: '#555', 'stroke-width': 1 }, svg);
   }

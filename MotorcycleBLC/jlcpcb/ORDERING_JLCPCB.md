@@ -74,7 +74,7 @@ Click **NEXT**. JLC shows the bare-board render; click **NEXT** again.
 JLC lists every line of the BOM. Check that:
 - **Every line is matched and ticked.** You should see 22 BOM lines and 47 placements.
 - **No line says "shortage" or "not enough stock".** If one does, stop and swap the part rather than leave it off.
-- **5 lines show "Extended part":** F1, J2, U1 (VN7140AS), U2 (CH32X035) and U8 (MMA8451Q). Each costs about $3.09 to load, per order. That's expected and already in the cost estimate. D3/D4 (SMBJ20CA) are Extended but *Preferred*, so they carry no fee. Everything else is Basic.
+- **5 lines show "Extended part":** F1, J2, U1 (VN7140AS), U2 (CH32X035) and U8 (MMA8451Q). Each costs about $3.09 to load, per order. That's expected and already in the quote. D3/D4 (SMBJ20CA) are Extended but *Preferred*, so they carry no fee. Everything else is Basic.
 - **The MPN matches the Comment column**, for example SS54 → `C22452` and VN7140ASTR → `C443994`.
 - **A "parts not in the BOM" warning** for J1, the test pads (TP1–TP4), the mounting holes (H1, H2) and the logo is fine. They aren't components.
 - **No hand-soldering line.** Rev 5 has no through-hole parts. The USB-C shell legs are soldered with the SMT parts (pin-in-paste).
@@ -107,7 +107,7 @@ Click **NEXT**.
 ## 5. Quote, customs and checkout
 
 1. **Product description.** Choose something like *Research / Education / DIY → Consumer electronics → Automotive lighting controller*. This is used for customs (HS code).
-2. **Check the quote.** For comparison, JLC quoted rev 2 on Standard assembly at $174.82 and rev 3 on Economic at $120.41, both for 5 boards. Rev 4 (ESP32 + Tokmas accelerometer) was quoted at $79.79 for 5. There should be **no X-ray Inspection line**, and no "processing of this component is difficult" note (that was the ESP32 module). My rev 5 estimate is about **$57 for 5** ($11.33 each) or **$41 for 2**, before shipping and tax. JLC's quote is the real number.
+2. **Check the quote.** For comparison, JLC quoted rev 2 on Standard assembly at $174.82 and rev 3 on Economic at $120.41, both for 5 boards. Rev 4 (ESP32 + Tokmas accelerometer) was quoted at $79.79 for 5. There should be **no X-ray Inspection line**, and no "processing of this component is difficult" note (that was the ESP32 module). JLC quoted rev 5 at **$54.67 for 5** ($10.93 each) before shipping and tax: PCB $2.00, assembly $52.67 (parts $24.70, Extended-part fees $15.45, setup $8.24, stencil $1.55, SMT $1.37, nitrogen $0.91, placement check $0.45). See `rev5_cost_5boards.pdf` in the repo root.
 3. **Save to cart**, then pay. The cheapest shipping is usually Global Standard Direct Line; DHL or FedEx is faster.
 4. **Watch for emails.** JLC may send a **DFM question** (often about the USB connector's shell legs or locating holes) and the **placement confirmation**. Approve the placement within the deadline, or the order waits.
 

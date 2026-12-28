@@ -13,12 +13,16 @@ All parts are generated in SolidWorks 2025 by `src/AegisEnclosure.cs`; the dimen
 
 | File | What it is |
 |---|---|
-| `AEGIS_Enclosure.SLDASM` | Assembly: base, PCBA, gasket, lid, 2 light pipes. Every part is modelled in board coordinates, so the components are simply fixed in place with no mates |
+| `AEGIS_Enclosure.SLDASM` | Assembly: base, PCBA, gasket, lid, 2 light pipes, the gland and its nut, the 3 wires, and all the screws and inserts. Every part is modelled in board coordinates, so the components are simply fixed in place with no mates |
 | `AEGIS_Base.SLDPRT` | Tub with 2 PCB standoffs, gasket groove, lid-screw bosses and M12 gland hole; flat floor for adhesive mounting |
 | `AEGIS_Lid.SLDPRT` | Flat 3 mm lid with two light-pipe holes in one guide tube |
 | `AEGIS_Gasket.SLDPRT` | The 1.5 mm cord, drawn compressed in its groove. For reference only; it is not printed |
 | `AEGIS_LightPipe.SLDPRT` | Plain 3 mm rod, flush with the lid top |
 | `AEGIS_PCBA.SLDPRT` | The board as one multibody part, converted from KiCad's STEP |
+| `AEGIS_Gland.SLDPRT`, `AEGIS_GlandNut.SLDPRT` | Generic M12 × 1.5 nylon gland (hex flange, dome cap, 3-hole seal) and its locknut. Reference only, you buy these |
+| `AEGIS_Wire_12V/GND/BRAKE.SLDPRT`, `AEGIS_WireCores.SLDPRT` | The three 18 AWG wires: out of the gland, into the wiring bay, and down onto the J1 pads, with the bare cores through the pads |
+| `AEGIS_LidScrews.SLDPRT`, `AEGIS_LidInserts.SLDPRT` | 4 M3 × 8 pan-head screws and the 4 brass heat-set inserts in the lid bosses |
+| `AEGIS_PCBScrews.SLDPRT` | 2 M2 × 6 self-tapping pan-head screws holding the board to the standoffs |
 | `export/*.STL`, `export/*.step` | Print and exchange files, in millimetres |
 
 **Coordinates:** the origin is the board centre and Z=0 is the board's bottom face. +Z is up out of the board, and the harness-pad/USB edge is −X. SolidWorks' **Front** view therefore looks straight down on the board.
@@ -39,7 +43,8 @@ All parts are generated in SolidWorks 2025 by `src/AegisEnclosure.cs`; the dimen
 | 4 | M3 brass heat-set insert, Ø4.0 hole, ≤ 5.7 mm long | Lid bosses |
 | 4 | M3 × 8 pan-head screw, stainless | Lid |
 | 2 | M2 × 6 self-tapping (plastite) pan-head screw, head ≤ Ø4 mm | PCB, into the Ø1.7 mm standoff pilots |
-| 1 | M12 × 1.5 nylon cable gland, 3.5–6 mm cable, with locknut | The 3-wire harness. It sits level with the J1 pads, inside the wiring bay |
+| 1 | M12 × 1.5 nylon cable gland with locknut and a **3-hole multi-seal insert** (3 × Ø2–2.5 mm) | The three loose wires. It sits level with the J1 pads, inside the wiring bay. If you'd rather use a 3-core sheathed cable, a plain 3.5–6 mm gland works too |
+| 3 | 18 AWG automotive wire (≈ Ø2.2 mm over the insulation): red, black, yellow | +12V, GND, BRAKE |
 | ~170 mm | 1.5 mm silicone O-ring cord | Gasket, cut to length; butt-join with cyanoacrylate |
 | 2 | 3 mm clear acrylic or PC rod, 12.9 mm long | Light pipes, over D1 (LAMP) and D2 (PWR). You can print `AEGIS_LightPipe.STL` in clear PETG instead, but it's dimmer |
 | — | 3M VHB tape (e.g. 5952) or Dual Lock (e.g. SJ3560) | Mounting to the bike. Dual Lock lets the case come off for servicing |

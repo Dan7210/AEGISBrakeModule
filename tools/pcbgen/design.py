@@ -6,7 +6,7 @@ Single source of truth for the schematic generator, the PCB generator and the JL
 BOARD = dict(x0=60.0, y0=60.0, x1=100.0, y1=90.0, r=2.0)
 ANTENNA_KEEPOUT = None                                 # rev 5 has no radio
 LOGO = dict(x=96.4, y=71.2, w=5.0)                     # front-silk AEGIS logo (width mm)
-REV_TEXT = ('rev 5.0', 96.4, 74.6)
+REV_TEXT = ('rev 5.0', 74.1, 88.3)                    # bottom edge, between J2 and SW1, clear of the logo
 
 # ---------------------------------------------------------------- part catalogue
 # key -> (value, footprint, LCSC, MPN, manufacturer). All Basic parts except where noted (Extended).
