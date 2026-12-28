@@ -52,7 +52,7 @@ Switch **PCB Assembly** on, below the PCB options.
 
 | Option | Setting |
 |---|---|
-| PCBA type | **Economic** (cheapest). If it refuses the J5/J6 terminal blocks, see the THT note below |
+| PCBA type | **Standard** (required). U2 (ESP32-S3-MINI-1) and U8 (LIS2DH12) have pads hidden under the body, and JLC marks them for X-ray inspection. JLC also marks J2 (USB4105) as Standard-only. Economic is refused |
 | Assembly side | **Top side** (every part is on the top) |
 | PCBA qty | **2** is the minimum and cheapest per order. 5 brings the price per board down a lot |
 | Tooling holes | Added by JLCPCB. They go in the panel rails, not the board |
@@ -74,9 +74,7 @@ JLC lists every line of the BOM. Check that:
 - **The MPN matches the Comment column**, for example AO4882 → `C477943` and VN7140ASTR → `C443994`.
 - **A "parts not in the BOM" warning** for the test points (TP1–TP9), mounting holes (H1–H4) and the logo is fine. They aren't components.
 
-**THT note.** J5 and J6 (the Degson screw terminals) are through-hole. If the Economic option won't place them:
-- either switch PCBA type to **Standard**, which costs more;
-- or untick J5/J6 and solder them yourself. They're two easy 5 mm-pitch parts.
+**THT note.** J5 and J6 (the Degson screw terminals) are through-hole; JLC lists them for hand soldering. If the hand-soldering charge looks high, untick J5/J6 and solder them yourself. They're two easy 5 mm-pitch parts.
 
 Click **NEXT**.
 
@@ -101,7 +99,7 @@ Click **NEXT**.
 ## 5. Quote, customs and checkout
 
 1. **Product description.** Choose something like *Research / Education / DIY → Consumer electronics → Automotive lighting controller*. This is used for customs (HS code).
-2. **Check the quote.** For comparison, my earlier estimate was about $92 for 2 assembled boards, $129 for 5 and $180 for 10, before shipping and tax. If the quote is much higher, check the extended parts and the PCBA type.
+2. **Check the quote.** With Standard assembly, JLC quoted $174.82 for 5 boards (about $35 each), before shipping and tax. My earlier Economic estimate ($129 for 5) is not achievable with this parts list. The Standard premium is mostly fixed per order (setup and stencil), so it costs less per board at larger quantities.
 3. **Save to cart**, then pay. The cheapest shipping is usually Global Standard Direct Line; DHL or FedEx is faster.
 4. **Watch for emails.** JLC may send a **DFM question** (often about the USB shell's NPTH holes) and the **placement confirmation**. Approve the placement within the deadline, or the order waits.
 
