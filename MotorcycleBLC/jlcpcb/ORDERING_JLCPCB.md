@@ -13,7 +13,7 @@ The harness pads (J1), test pads, mounting holes and the logo are not parts, so 
 ## 0. Before you start
 
 1. **Check stock.** Parts sell out; the BSP762T and a terminal block did while rev 2/3 were being made.
-   - Search the parts that have the least stock at <https://jlcpcb.com/parts>. On 2026-12-28 these were: SWPA4020S120MT `C96886` (about 2,950 left), SMBJ20CA `C8832` (3,800), VN7140ASTR `C443994` (7,000), LIS2DH12TR (Tokmas) `C55263869` (9,400), ESP32-C3-WROOM-02-N4 `C2934560` (15,900) and TPS560430XDBVR `C524782` (18,800).
+   - Search the parts that have the least stock at <https://jlcpcb.com/parts>. On 2026-12-28 these were: SWPA4020S120MT `C96886` (about 2,950 left), SMBJ20CA `C8832` (3,800), VN7140ASTR `C443994` (7,000), MMA8451QR1 `C118083` (3,850), ESP32-C3-WROOM-02-N4 `C2934560` (15,900) and TPS560430XDBVR `C524782` (18,800).
    - While you're there, check that every part's page still says **PCBA Type: Economic and Standard**.
    - If one is out, step 3 will flag it as a shortage. Stop there and fix the design rather than leave a part off. F1, D3, D4, D5 and U1 are safety parts.
 2. **Optional re-check in KiCad 10.**
@@ -71,10 +71,10 @@ Click **NEXT**. JLC shows the bare-board render; click **NEXT** again.
 3. Click **Process BOM & CPL**.
 
 JLC lists every line of the BOM. Check that:
-- **Every line is matched and ticked.** You should see 25 BOM lines and 52 placements.
+- **Every line is matched and ticked.** You should see 25 BOM lines and 53 placements.
 - **No line says "shortage" or "not enough stock".** If one does, stop and swap the part rather than leave it off.
-- **8 lines show "Extended part":** U1, U2, U4, U8, J2, L1, F1 and D3/D4. Each costs about $2.70 to load, per order. That's expected and already in the cost estimate. Everything else is Basic.
-- **The MPN matches the Comment column**, for example SS54 → `C22452` and VN7140ASTR → `C443994`. U8 shows as `LIS2DH12TR(TOKMAS)`: that is the intended part.
+- **8 lines show "Extended part":** U1, U2, U4, U8, J2, L1, F1 and D3/D4. Each costs about $3.09 to load, per order. That's expected and already in the cost estimate. Everything else is Basic.
+- **The MPN matches the Comment column**, for example SS54 → `C22452` and VN7140ASTR → `C443994`.
 - **A "parts not in the BOM" warning** for J1, the test pads (TP1–TP4), the mounting holes (H1, H2) and the logo is fine. They aren't components.
 - **No hand-soldering line.** Rev 4 has no through-hole parts. The USB-C shell legs are soldered with the SMT parts (pin-in-paste).
 
@@ -89,7 +89,7 @@ JLC draws its part models over the board. Zoom in and check:
 | U2 (ESP32-C3-WROOM-02) | Antenna end at the right-hand board edge, over the copper keep-out; pin 1 (3V3) at the top right, next to C5 |
 | U1 (VN7140AS) | SOIC-8 pin-1 dot at the top left, matching the silkscreen dot |
 | U4 (TPS560430X, SOT-23-6) | Pin-1 marker matches the silkscreen |
-| U8 (accelerometer, LGA-12 2 × 2 mm) | Pin-1 corner at the bottom left, next to the silkscreen dot |
+| U8 (MMA8451Q, QFN-16 3 × 3 mm) | Pin-1 corner at the top left, next to the silkscreen marker |
 | D5 (SS54) | **Cathode band on the right**, towards C18 (the +12V side). Reversed, the board gets no power |
 | D7 (B5819W) | Cathode band on the right, away from C8 |
 | D1, D2 (LEDs) | Cathode mark on the same side as the silkscreen bar |
@@ -104,7 +104,7 @@ Click **NEXT**.
 ## 5. Quote, customs and checkout
 
 1. **Product description.** Choose something like *Research / Education / DIY → Consumer electronics → Automotive lighting controller*. This is used for customs (HS code).
-2. **Check the quote.** For comparison, JLC quoted rev 2 on Standard assembly at $174.82 and rev 3 on Economic at $120.41, both for 5 boards. For rev 4, my estimate from JLC's live part prices (2026-12-28), using fees calibrated on the rev 3 quote, is about **$69 for 5** ($13.87 each) or **$50 for 2**, before shipping and tax. It's an estimate; JLC's quote is the real number.
+2. **Check the quote.** For comparison, JLC quoted rev 2 on Standard assembly at $174.82 and rev 3 on Economic at $120.41, both for 5 boards. For rev 4, JLC quoted the earlier Tokmas-accelerometer build at $79.79 for 5, including $8.25 of X-ray inspection for its LGA package. With the MMA8451Q there should be **no X-ray Inspection line**; if one appears, ask JLC why. My estimate is about **$81 for 5** ($16.17 each) or **$56 for 2**, before shipping and tax. JLC's quote is the real number.
 3. **Save to cart**, then pay. The cheapest shipping is usually Global Standard Direct Line; DHL or FedEx is faster.
 4. **Watch for emails.** JLC may send a **DFM question** (often about the USB connector's shell legs or locating holes) and the **placement confirmation**. Approve the placement within the deadline, or the order waits.
 

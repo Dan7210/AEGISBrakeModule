@@ -4,12 +4,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from design import P, CAT
 PCB, OUTDIR = sys.argv[1], sys.argv[2]
 EE = os.path.join(HERE, 'jlc_footprints')   # JLC/EasyEDA footprints (easyeda2kicad), used only to match rotations
-EEFP = {'C2934560':'BULETM-SMD_ESPRESSIF_ESP32-C3-WROOM-02-N4-4MB','C55263869':'LGA-12_L2.0-W2.0-P0.50-BL','C165948':'USB-C_SMD-TYPE-C-31-M-12_1',
+EEFP = {'C2934560':'BULETM-SMD_ESPRESSIF_ESP32-C3-WROOM-02-N4-4MB','C118083':'QFN-16_L3.0-W3.0-P0.50-TL_FXOS8700CQR1','C165948':'USB-C_SMD-TYPE-C-31-M-12_1',
         'C443994':'SO-8_L4.9-W3.9-P1.27-LS6.0-BL','C96886':'IND-SMD_L4.0-W4.0','C318884':'SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5',
         'C524782':'SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL','C8832':'SMB_L4.6-W3.6-LS5.3-BI','C22452':'SMA_L4.4-W2.8-LS5.4-R-RD',
         'C8598':'SOD-123_L2.7-W1.6-LS3.7-RD-1','C3105':'F1206','C2297':'LED0805-R-RD','C13585':'C1206'}
-# The LGA-12 rotation reference is JLC's footprint for ST's LIS2DH12 (C110926): the Tokmas part (C55263869) has no EasyEDA footprint
-# but the same package and pin-1 corner (Tokmas datasheet, top view).
+# JLC's footprint for the MMA8451Q (C118083) is its FXOS8700CQ QFN-16 3x3 land pattern: same pad numbering and pin-1 corner.
 def eefile(lcsc, fpid):
     if lcsc in EEFP: return EEFP[lcsc]
     if '0603' in fpid: return 'R0603' if 'Resistor' in fpid else 'C0603'

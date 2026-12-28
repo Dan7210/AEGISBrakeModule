@@ -8,7 +8,7 @@ firmware/
   src/main.cpp              I/O, safety interlocks, serial console, persistence
   src/board.h               pin map and analog scaling for rev 4
   src/settings.h            NVS storage of thresholds and mounting calibration
-  lib/mc3479/               accelerometer driver: Tokmas LIS2DH12TR, MC3479 register set (200 Hz, 16-bit, ±8 g, 32-sample FIFO)
+  lib/mma8451q/             accelerometer driver: NXP MMA8451Q (200 Hz, 14-bit, ±8 g, 32-sample FIFO)
   lib/brake_detector/       the detection algorithm: pure C++, no Arduino
   test_host/sim_test.cpp    simulated rides used to test the algorithm on a PC
 ```
@@ -26,7 +26,7 @@ firmware/
 ## How detection works
 
 1. **Filtering.**
-   - The accelerometer runs at 200 Hz with its internal low-pass filter at 47 Hz (IDR / 4.255). That filter is the anti-alias filter.
+   - The accelerometer runs at 200 Hz in high-resolution mode: it averages oversampled readings over each 5 ms output period, which damps vibration above 100 Hz before it can alias.
    - Each axis then passes through a 2 Hz Butterworth low-pass. This removes engine vibration and road noise.
    - Decisions are made at 50 Hz.
 2. **"Up" from gravity.**
@@ -66,7 +66,7 @@ firmware/
   - `LAMP_EN` is driven low first. R27 holds it low during reset.
 - **The lamp is driven only when all of these hold:**
   - The detector requests it.
-  - The accelerometer is healthy: its chip ID (0xA4) is correct, data is fresher than 100 ms, the output is not stuck, and the 1 s mean magnitude is plausible.
+  - The accelerometer is healthy: its WHO_AM_I (0x1A) is correct, data is fresher than 100 ms, the output is not stuck, and the 1 s mean magnitude is plausible.
   - VIN is between 8 V and 16.5 V. VIN is measured on the 12 V rail, after the SS54, so it reads about 0.4 V below the battery.
   - On USB power alone the rail sits near 4.6 V (VBUS through a B5819W), so the supply check keeps the lamp off. `status` shows "power from USB only".
 - **Output faults:**
@@ -78,7 +78,7 @@ firmware/
 - **Watchdog:**
   - A 2 s task watchdog resets the chip if the loop stalls. The lamp then goes off through the pull-down.
 - **Accelerometer recovery:**
-  - A reader task owns the I2C bus. The sensor's FIFO raises INTN1 every 4 samples; the task drains it and queues the samples (64 samples, 320 ms), so console output cannot make the loop miss samples. The FIFO itself holds another 160 ms. `status` shows dropped samples.
+  - A reader task owns the I2C bus. The sensor's FIFO raises INT1 every 4 samples; the task drains it and queues the samples (64 samples, 320 ms), so console output cannot make the loop miss samples. The FIFO itself holds another 160 ms. `status` shows dropped samples.
   - On I2C errors, or when no data arrives for 100 ms, the sensor is re-initialised, at most once per second. The lamp stays off meanwhile.
 
 ## Building and flashing
@@ -170,5 +170,5 @@ Current results:
   - [PMC7036771](https://pmc.ncbi.nlm.nih.gov/articles/PMC7036771)
   - [arXiv 2007.10543](https://arxiv.org/pdf/2007.10543)
   - [SAE 2024-26-0014](https://saemobilus.sae.org/papers/calibration-inertial-measurement-unit-impact-antilock-braking-system-performance-2024-26-0014)
-- **Accelerometer register map:** Tokmas LIS2DH12TR datasheet (LCSC C55263869). Despite the name it is not ST-compatible: the registers match the MEMSIC MC3479 (chip ID 0xA4, I2C 0x4C).
+- **Accelerometer register map:** NXP MMA8451Q datasheet, Rev. 10.3 (WHO_AM_I 0x1A, I2C 0x1C with SA0 low, FIFO in F_SETUP 0x09).
 - **ESP32-C3 strapping pins and ADC range:** Espressif ESP32-C3 datasheet and ESP32-C3-WROOM-02 datasheet

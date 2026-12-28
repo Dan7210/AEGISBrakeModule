@@ -37,7 +37,7 @@ CAT = {
     'BUCK':    ('TPS560430XDBVR', 'Package_TO_SOT_SMD:SOT-23-6', 'C524782', 'TPS560430XDBVR', 'TI'),                  # Extended
     'HSS':     ('VN7140ASTR', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', 'C443994', 'VN7140ASTR', 'STMicroelectronics'), # Extended
     'ESP32':   ('ESP32-C3-WROOM-02-N4', 'RF_Module:ESP32-C3-WROOM-02', 'C2934560', 'ESP32-C3-WROOM-02-N4', 'Espressif'),  # Extended
-    'ACC':     ('LIS2DH12TR(TOKMAS)', 'AEGIS:LGA-12_2x2mm_P0.5mm_LIS2DH12', 'C55263869', 'LIS2DH12TR(TOKMAS)', 'Tokmas'),   # Extended
+    'ACC':     ('MMA8451QR1', 'AEGIS:QFN-16_3x3mm_P0.5mm_MMA845xQ', 'C118083', 'MMA8451QR1', 'NXP'),   # Extended
     'TP':      ('TP', 'AEGIS:TestPoint_Pad_D1.5mm', '', '', ''),
     'HOLE':    ('M2', 'MountingHole:MountingHole_2.2mm_M2', '', '', ''),
 }
@@ -51,7 +51,7 @@ SYM = {
     'LED_G':'Device:LED','SS54':'Device:D_Schottky','B5819W':'Device:D_Schottky','FUSE':'Device:Fuse','TVS':'Device:D_TVS',
     'L_12u':'Device:L','SW':'Switch:SW_Push','HARNESS':'Connector_Generic:Conn_01x03',
     'USBC':'Connector:USB_C_Receptacle_USB2.0_16P','BUCK':'AEGIS:TPS560430X','HSS':'AEGIS:VN7140AS',
-    'ESP32':'RF_Module:ESP32-C3-WROOM-02','ACC':'AEGIS:LIS2DH12','TP':'Connector:TestPoint','HOLE':'Mechanical:MountingHole',
+    'ESP32':'RF_Module:ESP32-C3-WROOM-02','ACC':'AEGIS:MMA8451Q','TP':'Connector:TestPoint','HOLE':'Mechanical:MountingHole',
 }
 
 # ---------------------------------------------------------------- parts
@@ -121,7 +121,7 @@ esp = {'1':'+3.3V','2':'EN','3':'VIN_SNS','4':'I2C_SDA','5':'I2C_SCL','6':'ACC_I
        '10':'LAMP_EN','11':'RXD0','12':'TXD0','13':'USB_DN','14':'USB_DP','15':'LAMP_ISNS','16':'IO2','17':'BRK_SNS','18':NC,'19':'GND'}
 part('U2','ESP32',esp,(340.36,165.1),(98.7,79.0,-90),'Antenna at board edge, keep-out on both layers. Strapping: IO2 and IO8 pulled high, IO9 = BOOT')
 part('C5','C_100n',{'1':'+3.3V','2':'GND'},(304.8,203.2),(104.6,67.6,90))
-part('C20','C_10u',{'1':'+3.3V','2':'GND'},(314.96,203.2),(93.6,63.4,90))
+part('C20','C_10u',{'1':'+3.3V','2':'GND'},(314.96,203.2),(93.4,63.4,90))
 part('R10','R_10k',{'1':'+3.3V','2':'EN'},(386.08,195.58),(102.9,67.6,-90),'EN RC 10k/1uF per Espressif')
 part('C7','C_1u',{'1':'EN','2':'GND'},(396.24,203.2),(103.3,63.4,90))
 part('SW2','SW',{'1':'EN','2':'GND'},(386.08,215.9),(83.4,94.6,0),'RESET')
@@ -130,11 +130,11 @@ part('R32','R_10k',{'1':'+3.3V','2':'HSS_SEN_IO'},(355.6,195.58),(94.4,67.6,90),
 part('R33','R_10k',{'1':'+3.3V','2':'IO2'},(345.44,195.58),(101.9,90.4,90),'IO2 strapping pull-up; IO2 is otherwise unused')
 
 # ---- accelerometer ---------------------------------------------------------------
-# LGA-12 2x2 wired to suit both the Tokmas part (MC3479 register set, I2C 0x4C) and ST's LIS2DH12 (0x18):
-# CS high = I2C, SA0/A6 low, pins 5/7/8 to GND (ST: GND/reserved, Tokmas: NC/VPP), pin 10 to VDD (ST VDD_IO, Tokmas NC)
-part('U8','ACC',{'1':'I2C_SCL','2':'+3.3V','3':'GND','4':'I2C_SDA','5':'GND','6':'GND','7':'GND','8':'GND','9':'+3.3V',
-                 '10':'+3.3V','11':NC,'12':'ACC_INT1'},(66.04,226.06),(98.6,63.4,0),
-     'Tokmas LIS2DH12TR = MC3479-type registers, I2C 0x4C, INT1 set push-pull active-high by firmware')
+# NXP MMA8451Q, QFN-16 3x3 (no X-ray at JLC, unlike LGA parts). Same pinout as rev 3's MMA8452Q. SA0 = GND -> I2C 0x1C.
+part('U8','ACC',{'1':'+3.3V','2':'ACC_BYP','3':NC,'4':'I2C_SCL','5':'GND','6':'I2C_SDA','7':'GND','8':NC,'9':NC,'10':'GND',
+                 '11':'ACC_INT1','12':'GND','13':NC,'14':'+3.3V','15':NC,'16':NC},(66.04,226.06),(98.2,63.4,0),
+     'I2C address 0x1C (SA0=GND). INT1 to IO7, INT2 unused. Pin 3 is do-not-connect')
+part('C22','C_100n',{'1':'ACC_BYP','2':'GND'},(132.08,231.14),(95.4,63.4,90),'MMA8451Q BYP capacitor (75-470nF)')
 part('C11','C_100n',{'1':'+3.3V','2':'GND'},(91.44,231.14),(101.2,63.4,90))
 part('R18','R_4k7',{'1':'+3.3V','2':'I2C_SDA'},(111.76,223.52),(97.8,67.6,90))
 part('R19','R_4k7',{'1':'+3.3V','2':'I2C_SCL'},(121.92,223.52),(96.1,67.6,90))
@@ -159,7 +159,7 @@ BLOCKS = [  # schematic section titles: (text, x, y)
     ('LAMP DRIVER (VN7140AS) + SENSE', 330.2, 33.02),
     ('USB-C service port (5.1k CC pull-downs); VBUS -> 12V rail through B5819W', 20.32, 132.08),
     ('ESP32-C3-WROOM-02 (native USB on IO18/IO19)', 299.72, 132.08),
-    ('ACCELEROMETER (Tokmas LIS2DH12TR, MC3479-type, I2C 0x4C)', 20.32, 205.74),
+    ('ACCELEROMETER (NXP MMA8451Q, 14-bit, I2C 0x1C)', 20.32, 205.74),
     ('TEST PADS / MOUNTING', 157.48, 205.74),
 ]
 NOTES = [

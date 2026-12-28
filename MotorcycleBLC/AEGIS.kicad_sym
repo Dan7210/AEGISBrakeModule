@@ -2,7 +2,7 @@
 	(version 20251024)
 	(generator "kicad_symbol_editor")
 	(generator_version "10.0")
-	(symbol "LIS2DH12"
+	(symbol "MMA8451Q"
 		(pin_names
 			(offset 1.016)
 		)
@@ -12,7 +12,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at -7.62 8.89 0)
+			(at -7.62 16.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22,8 +22,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "LIS2DH12"
-			(at -7.62 -12.12 0)
+		(property "Value" "MMA8451Q"
+			(at -7.62 -19.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -55,7 +55,7 @@
 				)
 			)
 		)
-		(property "Description" "3-axis accelerometer, LGA-12 2x2: Tokmas LIS2DH12TR (MC3479-type registers) or ST LIS2DH12"
+		(property "Description" "NXP MMA8451Q 3-axis 14-bit accelerometer with FIFO, QFN-16 3x3"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66,10 +66,10 @@
 				)
 			)
 		)
-		(symbol "LIS2DH12_0_1"
+		(symbol "MMA8451Q_0_1"
 			(rectangle
-				(start -7.62 7.62)
-				(end 7.62 -7.62)
+				(start -7.62 15.24)
+				(end 7.62 -15.24)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -79,11 +79,11 @@
 				)
 			)
 		)
-		(symbol "LIS2DH12_1_1"
-			(pin input line
-				(at 10.16 5.08 180)
+		(symbol "MMA8451Q_1_1"
+			(pin power_in line
+				(at -10.16 10.16 0)
 				(length 2.54)
-				(name "SCL"
+				(name "VDDIO"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -98,10 +98,10 @@
 					)
 				)
 			)
-			(pin input line
-				(at -10.16 0 0)
+			(pin passive line
+				(at -10.16 7.62 0)
 				(length 2.54)
-				(name "CS"
+				(name "BYP"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -116,10 +116,10 @@
 					)
 				)
 			)
-			(pin input line
-				(at -10.16 -2.54 0)
+			(pin no_connect line
+				(at 10.16 2.54 180)
 				(length 2.54)
-				(name "SA0/A6"
+				(name "DNC"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -134,10 +134,10 @@
 					)
 				)
 			)
-			(pin bidirectional line
-				(at 10.16 2.54 180)
+			(pin input line
+				(at 10.16 12.7 180)
 				(length 2.54)
-				(name "SDA"
+				(name "SCL"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -152,10 +152,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -10.16 90)
+			(pin power_in line
+				(at 0 -17.78 90)
 				(length 2.54)
-				(name "GND/NC"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -170,10 +170,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -5.08 -10.16 90)
+			(pin bidirectional line
+				(at 10.16 10.16 180)
 				(length 2.54)
-				(name "GND"
+				(name "SDA"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -188,10 +188,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 5.08 -10.16 90)
+			(pin input line
+				(at -10.16 5.08 0)
 				(length 2.54)
-				(name "GND/VPP"
+				(name "SA0"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -206,11 +206,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -10.16 90)
+			(pin no_connect line
+				(at 10.16 0 180)
 				(length 2.54)
-				(hide yes)
-				(name "GND/NC"
+				(name "NC"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -225,10 +224,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -10.16 5.08 0)
+			(pin output line
+				(at 10.16 5.08 180)
 				(length 2.54)
-				(name "VDD"
+				(name "INT2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -244,9 +243,10 @@
 				)
 			)
 			(pin passive line
-				(at -10.16 2.54 0)
+				(at 0 -17.78 90)
 				(length 2.54)
-				(name "VDD_IO/NC"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -262,9 +262,9 @@
 				)
 			)
 			(pin output line
-				(at 10.16 -2.54 180)
+				(at 10.16 7.62 180)
 				(length 2.54)
-				(name "INT2"
+				(name "INT1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -279,10 +279,11 @@
 					)
 				)
 			)
-			(pin output line
-				(at 10.16 0 180)
+			(pin passive line
+				(at 0 -17.78 90)
 				(length 2.54)
-				(name "INT1"
+				(hide yes)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -290,6 +291,78 @@
 					)
 				)
 				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 10.16 -2.54 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -10.16 12.7 0)
+				(length 2.54)
+				(name "VDD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 10.16 -5.08 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 10.16 -7.62 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
 					(effects
 						(font
 							(size 1.27 1.27)

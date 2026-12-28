@@ -16,7 +16,7 @@
 #include <esp_task_wdt.h>
 #include "board.h"
 #include "brake_detector.h"
-#include "mc3479.h"
+#include "mma8451q.h"
 #include "settings.h"
 
 using aegis::BrakeDetector;
@@ -34,10 +34,10 @@ constexpr int FAULT_LATCH_COUNT = 3;
 constexpr uint32_t WDT_TIMEOUT_MS = 2000;
 
 constexpr float VIN_USB_ONLY = 6.0f;                  // below this the 12 V rail is fed from USB VBUS only
-constexpr MC3479::Odr ACC_ODR = MC3479::ODR_200;
+constexpr MMA8451Q::Odr ACC_ODR = MMA8451Q::ODR_200;
 constexpr int ACC_HZ = 200;                          // must match ACC_ODR; the detector decimates to 50 Hz
 
-MC3479 acc(Wire, board::ACC_ADDR);
+MMA8451Q acc(Wire, board::ACC_ADDR);
 BrakeDetector det;
 
 // ---- sensor health
@@ -78,10 +78,10 @@ void setLamp(bool on) {
 }
 
 // Feed every queued sample to the detector and keep basic plausibility checks.
-// The accelerometer reader task (lib/mc3479) owns the I2C bus and re-initialises the sensor itself.
+// The accelerometer reader task (lib/mma8451q) owns the I2C bus and re-initialises the sensor itself.
 void serviceAccelerometer() {
     const uint32_t now = millis();
-    MC3479::Sample buf[32];
+    MMA8451Q::Sample buf[32];
     uint32_t dropped = 0;
     const int n = acc.readSamples(buf, 32, &dropped);
     samples_dropped += dropped;
@@ -90,7 +90,7 @@ void serviceAccelerometer() {
             last_reinit_ms = now;
             stuck_count = 0;
             acc.requestReinit();
-            Serial.printf("[acc] no data (sensor %s, chip ID 0x%02X), re-initialising\n", acc.ok() ? "up" : "down",
+            Serial.printf("[acc] no data (sensor %s, WHO_AM_I 0x%02X), re-initialising\n", acc.ok() ? "up" : "down",
                           acc.whoAmI());
         }
         return;
@@ -377,7 +377,7 @@ void setup() {
 
     Wire.begin(board::PIN_SDA, board::PIN_SCL, 400000);
     Wire.setTimeOut(20);
-    if (!acc.start(board::PIN_ACC_INT1, ACC_ODR, MC3479::FS_8G)) Serial.println("[acc] cannot start reader task");
+    if (!acc.start(board::PIN_ACC_INT1, ACC_ODR, MMA8451Q::FS_8G)) Serial.println("[acc] cannot start reader task");
     last_sample_ms = last_reinit_ms = millis();
 
     // prime the analog filters

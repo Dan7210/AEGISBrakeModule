@@ -18,7 +18,7 @@ Review date: 2026-12-27 · Revision reviewed: git `480b928` (PCB rev 1.1, gerber
 | USB ESD array removed | U5 USBLC6 | USB is a lid-off service port |
 | Terminal blocks → solder pads | J5, J6 → **J1**, 3 pads (+12V, GND, BRAKE), 4.8 mm pitch | No through-hole parts, no hand-soldering fee, one less Extended part, and no 11.6 mm tall part |
 | Fixed buck → adjustable | U4 TPS560430**X3F** → TPS560430**X** `C524782`, R34 47k / R35 20k | $0.40 instead of $1.38. VOUT = 1.00 V × (1 + 47/20) = 3.35 V |
-| Accelerometer | U8 MMA8452QR1 (end of life) → Tokmas **LIS2DH12TR** `C55263869`; C22 removed | $0.68 instead of $2.82, Economic. MC3479-type registers (see Firmware) |
+| Accelerometer | U8 MMA8452QR1 (end of life) → NXP **MMA8451QR1** `C118083`; C22 BYP capacitor kept | Same QFN-16 land pattern and pinout, Economic, and not X-rayed. Built first with the Tokmas LIS2DH12TR `C55263869`, but JLC's quote added $8.25 of X-ray inspection for its LGA package (see Cost) |
 | 0805 → 0603 | All resistors, the 100 nF and 1 µF capacitors | All Basic. 10 µF / 22 µF stay 0805 (1206 for 50 V) to keep their capacitance under bias |
 | VIN_SNS moved | IO0 → IO4 (PWR_ST is gone); now measured on +12V, after D5 | Reads about 0.4 V below the battery; on USB alone it reads about 4.6 V, which the firmware treats as "no bike supply" |
 
@@ -38,9 +38,9 @@ Unchanged: F1 2 A fuse, D3/D4 SMBJ20CA, the VN7140AS lamp driver with its MultiS
 - **Board geometry:** the outline, keep-out, logo position and pour all come from `tools/pcbgen/design.py`.
 - **Light pipes:** D1 and D2 are 6 mm apart, so the enclosure's light pipes fit.
 
-**JLC files.** 25 BOM lines and 52 placements. 8 Extended parts: U1, U2, U4, U8, J2, L1, F1 and D3/D4. Every rotation was matched against JLC's own footprint for that LCSC part:
+**JLC files.** 25 BOM lines and 53 placements. 8 Extended parts: U1, U2, U4, U8, J2, L1, F1 and D3/D4. Every rotation was matched against JLC's own footprint for that LCSC part:
 - **D5 (SS54):** JLC's footprint numbers the pads the other way round from KiCad's (JLC: pad 1 = anode). `jlc.py` swaps them, the same way it does for the LEDs.
-- **U8:** matched against JLC's LIS2DH12 footprint `C110926` (same package and pin-1 corner). The Tokmas part has no EasyEDA footprint.
+- **U8:** JLC's footprint for the MMA8451Q is its FXOS8700CQ QFN-16 3×3 land pattern: same pad numbering, rotation 0, centroid offset 0.
 
 **Verification.**
 - ERC: 0 violations.
@@ -48,17 +48,18 @@ Unchanged: F1 2 A fuse, D3/D4 SMBJ20CA, the VN7140AS lamp driver with its MultiS
 - Firmware builds with no warnings, and the host simulation passes.
 - Enclosure rebuilt in SolidWorks: 0 interferences.
 
-**Firmware.** New driver `firmware/lib/mc3479`. The Tokmas LIS2DH12TR is not register-compatible with ST's LIS2DH12: its register map is the MEMSIC MC3479 one.
-- **Detection:** chip ID 0xA4 at 0x18, I2C 0x4C with DOUT_A6 low.
-- **Setup:** 200 Hz, ±8 g at 4096 LSB/g, internal low-pass at 47 Hz.
-- **Sampling:** the 32-sample FIFO raises its threshold interrupt every 4 samples on INTN1, which is set push-pull active-high. Until then the MCU pin uses its pull-down, because INTN1 starts open-drain active-low.
+**Firmware.** New driver `firmware/lib/mma8451q`: the rev 3 MMA8452Q driver, extended for the MMA8451Q's FIFO.
+- **Detection:** WHO_AM_I 0x1A, I2C 0x1C with SA0 low.
+- **Setup:** 200 Hz, ±8 g at 1024 LSB/g (14-bit), high-resolution oversampling.
+- **Sampling:** the 32-sample FIFO (circular mode) raises its watermark interrupt every 4 samples on INT1, push-pull active-high. The task drains it into a 64-sample ring; an F_OVF flag counts as dropped samples.
 - **USB-only power** is now detected from VIN_SNS (below 6 V), not PWR_ST.
 
-**Cost.** About **$69.36 for 5 boards ($13.87 each)**, or $49.64 for 2. That's from JLC's live prices on 2026-12-28, with fees calibrated on the rev 3 quote ($8.24 setup, $1.55 stencil, $2.68 per Extended part, $0.91 nitrogen reflow). Rev 3 was quoted $120.41.
+**Cost.** JLC quoted the Tokmas build at **$79.79 for 5 boards**: $32.22 parts, $24.72 for 8 Extended parts ($3.09 each), $8.25 X-ray inspection for the LGA-12, plus setup, stencil, SMT, placement confirmation and nitrogen. Rev 3 was quoted $120.41.
+- `tools/pcbgen/cost.py` now uses these fees and charges X-ray per LGA/BGA part fitted (JLC's tiers: $1.64 each for 1–10, $0.82 for 11–50). Run on the quoted BOM it gives $81.29, $1.50 high, because JLC's part prices have dropped since it fetched them.
+- With the MMA8451Q: about **$80.84 for 5** ($16.17 each), $56.47 for 2 and $113.80 for 10. At 5 boards that is only about $0.45 less than the Tokmas build: the MMA8451Q costs $2.38 against $0.84, which cancels most of the $8.20 X-ray saving. At 10 or more boards the Tokmas part would be cheaper.
 
 **Open risks.**
-- **Accelerometer:** the Tokmas part is a less proven second source. Check on the first boards that `status` shows chip ID 0xA4 and no dropped samples.
-- **ST LIS2DH12 fallback:** the land pattern also fits ST's LIS2DH12 (Standard assembly only), but that would need the rev 2 driver back.
+- **Accelerometer FIFO:** the driver's FIFO handling is new (rev 3 read one sample per interrupt). Check on the first boards that `status` shows WHO_AM_I 0x1A and no dropped samples.
 - **No USB ESD protection:** plug USB in with the lid off and the bike off.
 
 

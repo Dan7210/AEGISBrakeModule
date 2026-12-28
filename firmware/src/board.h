@@ -5,11 +5,11 @@
 
 namespace board {
 
-// I2C to the Tokmas LIS2DH12TR (MC3479 register set; 4.7 k pull-ups; DOUT_A6 = GND -> address 0x4C)
+// I2C to the NXP MMA8451Q (4.7 k pull-ups; SA0 = GND -> address 0x1C)
 constexpr int PIN_SDA = 5;
 constexpr int PIN_SCL = 6;
-constexpr uint8_t ACC_ADDR = 0x4C;
-constexpr int PIN_ACC_INT1 = 7;    // INTN1: FIFO threshold, set push-pull active high by the driver (INTN2 not connected)
+constexpr uint8_t ACC_ADDR = 0x1C;
+constexpr int PIN_ACC_INT1 = 7;    // INT1: FIFO watermark, push-pull active high (INT2 not connected)
 
 // VN7140AS high-side switch
 constexpr int PIN_LAMP_EN = 10;    // INPUT via 10 k, 100 k pull-down; green LED D1 on this net

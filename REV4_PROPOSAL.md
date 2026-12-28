@@ -10,11 +10,11 @@
 | Reverse battery and brake-wire back-feed | B5819W on the logic supply + a diode in the VN7140 GND network | **SS54 (5 A, 40 V, Basic, `C22452`) in series with the whole 12 V rail**, feeding both the VN7140 and the buck. Approved after the failure-mode discussion: it also stops the bike's brake switch back-feeding the 12 V input through the VN7140's output body diode. The GND-network diode is then not needed; R5 stays |
 | Harness | Solder pads | 3 solder pads, J1 (+12V, GND, BRAKE), 4.8 mm pitch, for 0.75 mm² (18 AWG) wire |
 | BOOT / RESET | Buttons or test pads | Buttons kept |
-| Accelerometer | Tokmas LIS2DH12TR | Tokmas LIS2DH12TR `C55263869`. **Its registers are MEMSIC MC3479-type, not ST's**, so it has its own new driver (`firmware/lib/mc3479`); rev 2's ST driver was not reused. Its data is more than enough: 16-bit, 4096 LSB/g at ±8 g, 0.7 mg RMS noise, 200 Hz, 32-sample FIFO. The pads are wired to suit either chip, but the firmware supports only the Tokmas one |
+| Accelerometer | Tokmas LIS2DH12TR | Built first with the Tokmas part `C55263869` (MC3479-type registers, its own driver). JLC's quote then added **$8.25 of X-ray inspection** for its LGA package, so U8 is now NXP's **MMA8451QR1** `C118083`: same QFN-16 land pattern as rev 3, 14-bit, 32-sample FIFO, no X-ray. Driver `firmware/lib/mma8451q` |
 | Buck divider | 100k / 43k | 47k / 20k: 43k 0603 is Extended, 47k and 20k are Basic. VOUT = 3.35 V |
 | Board | ≈ 50 × 38 mm | **52 × 38 mm**, two M2 holes |
 | Enclosure | ≈ 66 × 52 × 15 mm | **75.5 × 50 × 23.6 mm** (83 × 57.4 across the corner bosses). The height stays because the M12 gland's locknut sets it, not the board |
-| Cost, 5 boards | ≈ $68 | ≈ **$69.36** ($13.87 each); 8 Extended parts, no hand soldering. JLC's quote is the real number |
+| Cost, 5 boards | ≈ $68 | JLC quoted the Tokmas build at **$79.79**: the estimate missed the X-ray and placement-confirmation fees, and the Extended fee is now $3.09 a part. MMA8451Q build ≈ **$80.84** ($16.17 each); 8 Extended parts, no hand soldering |
 
 
 ## Summary

@@ -21,10 +21,11 @@ CUSTOM = {
  'VN7140AS': ('U', 7.62, [('8','VCC','power_in'),('5','VCC','power_in'),('1','INPUT','input'),('2','SEn','input')],
              [('6','OUTPUT','output'),('7','OUTPUT','output'),('4','MultiSense','output')], [('3','GND','passive')], [],
              'ST VN7140AS single-channel automotive high-side driver, 140 mOhm, MultiSense, SO-8'),
- 'LIS2DH12': ('U', 7.62, [('9','VDD','power_in'),('10','VDD_IO/NC','passive'),('2','CS','input'),('3','SA0/A6','input')],
-             [('1','SCL','input'),('4','SDA','bidirectional'),('12','INT1','output'),('11','INT2','output')],
-             [('6','GND','power_in'),('5','GND/NC','passive'),('7','GND/VPP','passive'),('8','GND/NC','passive')], [],
-             '3-axis accelerometer, LGA-12 2x2: Tokmas LIS2DH12TR (MC3479-type registers) or ST LIS2DH12'),
+ 'MMA8451Q': ('U', 7.62, [('14','VDD','power_in'),('1','VDDIO','power_in'),('2','BYP','passive'),('7','SA0','input')],
+             [('4','SCL','input'),('6','SDA','bidirectional'),('11','INT1','output'),('9','INT2','output'),('3','DNC','no_connect'),
+              ('8','NC','no_connect'),('13','NC','no_connect'),('15','NC','no_connect'),('16','NC','no_connect')],
+             [('5','GND','power_in'),('10','GND','power_in'),('12','GND','power_in')], [],
+             'NXP MMA8451Q 3-axis 14-bit accelerometer with FIFO, QFN-16 3x3'),
 }
 def eff(hide=False, justify=None):
     j = ' (justify %s)' % justify if justify else ''
@@ -208,7 +209,7 @@ for p in P:
 
 head = ['(kicad_sch', '(version 20250114)', '(generator "eeschema")', '(generator_version "9.0")', '(uuid "%s")' % ROOT_UUID,
         '(paper "A3")',
-        '(title_block (title "AEGIS Motorcycle Brake Light Controller") (date "2026-12-28") (rev "4") (company "") (comment 1 "Rev 4: 52 x 38 mm, Economic PCBA, SS54 rail diode, Tokmas accelerometer") (comment 4 "Author: Daniel Marquez"))',
+        '(title_block (title "AEGIS Motorcycle Brake Light Controller") (date "2026-12-28") (rev "4") (company "") (comment 1 "Rev 4: 52 x 38 mm, Economic PCBA, SS54 rail diode, MMA8451Q") (comment 4 "Author: Daniel Marquez"))',
         '(lib_symbols']
 for lib_id in sorted(used):
     head.append(renamed(lib_id))
