@@ -2,6 +2,8 @@
 
 *Prepared 2026-12-27. Part data comes from JLCPCB's part pages and parts API on that date. Stock and prices change daily, so re-check them before ordering.*
 
+> **Update: implemented as rev 3** on branch `rev3-economic-assembly`, with U2 → ESP32-C3-WROOM-02-N4 and U8 → MMA8452QR1. One correction to the summary below: J2's page does say "Economic and Standard", but it also rates the USB4105 "Assembly Difficulty: High" and adds a special-part fee. That is the likely reason JLC flagged it. Rev 3 therefore also swaps J2 for the HRO TYPE-C-31-M-12 (`C165948`), which has neither. See `DESIGN_REVIEW_JLCPCB.md` §R3.
+
 ## Summary
 
 - **Why the order is Standard.** Two parts force Standard assembly: **U2, the ESP32-S3-MINI-1**, and **U8, the LIS2DH12**. Both have their solder pads hidden under the body, and JLC marks both "Standard Only". Every other part, including J2 (the USB-C connector), is marked "Economic and Standard" on JLC's own part page.

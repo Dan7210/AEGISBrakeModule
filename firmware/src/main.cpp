@@ -1,4 +1,4 @@
-// AEGIS engine-braking brake-light controller, ESP32-S3 firmware.
+// AEGIS engine-braking brake-light controller, ESP32-C3 firmware (board rev 3).
 //
 // The board sits between the bike's switched +12 V, ground and the brake-lamp
 // wire. When the rider brakes, the bike's own switch powers the lamp wire. When
@@ -16,7 +16,7 @@
 #include <esp_task_wdt.h>
 #include "board.h"
 #include "brake_detector.h"
-#include "lis2dh12.h"
+#include "mma8452q.h"
 #include "settings.h"
 
 using aegis::BrakeDetector;
@@ -33,16 +33,15 @@ constexpr uint32_t FAULT_RETRY_MS = 10000;
 constexpr int FAULT_LATCH_COUNT = 3;
 constexpr uint32_t WDT_TIMEOUT_MS = 2000;
 
-LIS2DH12 acc(Wire, board::ACC_ADDR);
+constexpr MMA8452Q::Odr ACC_ODR = MMA8452Q::ODR_200;
+constexpr int ACC_HZ = 200;                          // must match ACC_ODR; the detector decimates to 50 Hz
+
+MMA8452Q acc(Wire, board::ACC_ADDR);
 BrakeDetector det;
 
-volatile bool acc_irq = false;
-void IRAM_ATTR onAccInt() { acc_irq = true; }
-
 // ---- sensor health
-bool acc_ok = false;
 uint32_t last_sample_ms = 0, last_reinit_ms = 0;
-uint32_t samples_total = 0, fifo_overruns = 0;
+uint32_t samples_total = 0, samples_dropped = 0;
 Vec3 last_raw;
 uint32_t stuck_count = 0;
 Vec3 mag_acc;
@@ -77,38 +76,21 @@ void setLamp(bool on) {
     digitalWrite(board::PIN_LAMP_EN, on ? HIGH : LOW);
 }
 
-void initAccelerometer() {
-    last_reinit_ms = millis();
-    acc_ok = acc.begin(LIS2DH12::ODR_400, LIS2DH12::FS_8G, 16);
-    last_sample_ms = millis();
-    stuck_count = 0;
-    Serial.printf("[acc] LIS2DH12 init %s (WHO_AM_I=0x%02X)\n", acc_ok ? "ok" : "FAILED", acc.whoAmI());
-}
-
-// Feed every FIFO sample to the detector and keep basic plausibility checks.
+// Feed every queued sample to the detector and keep basic plausibility checks.
+// The MMA8452Q reader task (lib/mma8452q) owns the I2C bus and re-initialises the sensor itself.
 void serviceAccelerometer() {
     const uint32_t now = millis();
-    if (!acc_ok) {
-        if (now - last_reinit_ms > 1000) initAccelerometer();
-        return;
-    }
-    if (!acc_irq && now - last_sample_ms < 10) return;   // INT1 or a 10 ms poll
-    acc_irq = false;
-    LIS2DH12::Sample buf[32];
-    bool ovr = false;
-    int n = acc.readFifo(buf, 32, &ovr);
-    if (n < 0) {
-        if (now - last_sample_ms > SENSOR_TIMEOUT_MS) {
-            acc_ok = false;
-            Serial.println("[acc] bus errors, re-initialising");
-        }
-        return;
-    }
-    if (ovr) fifo_overruns++;
+    MMA8452Q::Sample buf[32];
+    uint32_t dropped = 0;
+    const int n = acc.readSamples(buf, 32, &dropped);
+    samples_dropped += dropped;
     if (n == 0) {
-        if (now - last_sample_ms > SENSOR_TIMEOUT_MS) {
-            acc_ok = false;
-            Serial.println("[acc] no data, re-initialising");
+        if (now - last_sample_ms > SENSOR_TIMEOUT_MS && now - last_reinit_ms > 1000) {
+            last_reinit_ms = now;
+            stuck_count = 0;
+            acc.requestReinit();
+            Serial.printf("[acc] no data (sensor %s, WHO_AM_I=0x%02X), re-initialising\n", acc.ok() ? "up" : "down",
+                          acc.whoAmI());
         }
         return;
     }
@@ -122,7 +104,7 @@ void serviceAccelerometer() {
         else stuck_count = 0;
         last_raw = a;
         mag_acc += a;
-        if (++mag_n >= 400) {   // 1 s mean must look like gravity plus motion
+        if (++mag_n >= ACC_HZ) {   // 1 s mean must look like gravity plus motion
             float m = aegis::norm(mag_acc / static_cast<float>(mag_n));
             acc_plausible = m > 3.0f && m < 25.0f;
             mag_acc = Vec3();
@@ -158,7 +140,7 @@ void recordFault(const char* why) {
 
 void serviceLamp() {
     const uint32_t now = millis();
-    const bool sensor_ok = acc_ok && acc_plausible && stuck_count < 400 && now - last_sample_ms < SENSOR_TIMEOUT_MS;
+    const bool sensor_ok = acc.ok() && acc_plausible && stuck_count < ACC_HZ && now - last_sample_ms < SENSOR_TIMEOUT_MS;
     const bool supply_ok = vin_v >= VIN_MIN && vin_v <= VIN_MAX;
     const bool fault_ok = !fault_latched && static_cast<int32_t>(now - fault_until_ms) >= 0;
     const bool testing = test_until_ms && static_cast<int32_t>(test_until_ms - now) > 0;
@@ -194,8 +176,9 @@ void printStatus() {
     const Vec3 u = det.upAxis(), f = det.forwardAxis();
     static const char* cal_names[] = {"waiting for gravity (hold still)", "learning forward (brake normally a few times)",
                                       "ready"};
-    Serial.printf("AEGIS  uptime %lus  samples %lu  fifo overruns %lu  i2c errors %lu\n", millis() / 1000,
-                  (unsigned long)samples_total, (unsigned long)fifo_overruns, (unsigned long)acc.busErrors());
+    Serial.printf("AEGIS  uptime %lus  samples %lu  dropped %lu  i2c errors %lu  sensor inits %lu\n", millis() / 1000,
+                  (unsigned long)samples_total, (unsigned long)samples_dropped, (unsigned long)acc.busErrors(),
+                  (unsigned long)acc.inits());
     Serial.printf("  calibration: %s  (learn %.0f%%, %lu rider brake events)\n", cal_names[(int)t.cal],
                   t.learn_progress * 100, (unsigned long)c.brake_events);
     Serial.printf("  up  (sensor) = %+.3f %+.3f %+.3f\n", u.x, u.y, u.z);
@@ -207,7 +190,7 @@ void printStatus() {
                   (unsigned long)t.rejected_slow, (unsigned long)t.remounts);
     Serial.printf("  VIN %.2f V  brake wire %.2f V (%s)  lamp current ~%.2f A  power from %s\n", vin_v, brk_v,
                   brake_wire_high ? "high" : "low", lampCurrentA(), digitalRead(board::PIN_PWR_ST) ? "12 V" : "USB");
-    Serial.printf("  sensor %s  faults %d%s  last fault: %s\n", acc_ok && acc_plausible ? "ok" : "FAULT", fault_count,
+    Serial.printf("  sensor %s  faults %d%s  last fault: %s\n", acc.ok() && acc_plausible ? "ok" : "FAULT", fault_count,
                   fault_latched ? " (LATCHED)" : "", last_fault);
 }
 
@@ -372,7 +355,6 @@ void setup() {
     pinMode(board::PIN_HSS_SEN, OUTPUT);
     digitalWrite(board::PIN_HSS_SEN, HIGH);   // MultiSense on: current/fault feedback
     pinMode(board::PIN_PWR_ST, INPUT);
-    pinMode(board::PIN_ACC_INT1, INPUT);
 
     analogReadResolution(12);
     analogSetPinAttenuation(board::PIN_VIN_SNS, ADC_11db);
@@ -385,6 +367,7 @@ void setup() {
 
     aegis::DetectorConfig cfg;
     const bool have_cfg = settings::loadConfig(cfg);
+    cfg.sample_hz = ACC_HZ;   // fixed by the sensor setup, never taken from stored settings
     det.setConfig(cfg);
     aegis::Calibration cal;
     const bool have_cal = settings::loadCalibration(cal);
@@ -394,8 +377,8 @@ void setup() {
 
     Wire.begin(board::PIN_SDA, board::PIN_SCL, 400000);
     Wire.setTimeOut(20);
-    initAccelerometer();
-    attachInterrupt(digitalPinToInterrupt(board::PIN_ACC_INT1), onAccInt, RISING);
+    if (!acc.start(board::PIN_ACC_INT1, ACC_ODR, MMA8452Q::FS_8G)) Serial.println("[acc] cannot start reader task");
+    last_sample_ms = last_reinit_ms = millis();
 
     // prime the analog filters
     vin_v = readVolts(board::PIN_VIN_SNS) * board::DIVIDER;

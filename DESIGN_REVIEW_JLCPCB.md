@@ -2,7 +2,54 @@
 
 Review date: 2026-12-27 · Revision reviewed: git `480b928` (PCB rev 1.1, gerbers in `MotorcycleBLC/Gerbers/AEGIS-Rev1-1.zip`)
 
-> **Status: resolved in rev 2.** Section 0 describes the redesign and the cost estimate. Sections 1–7 are the original rev 1.1 review, kept as the record.
+> **Status: resolved in rev 2, cost-reduced in rev 3.** Section R3 describes the rev 3 changes for Economic assembly. Section 0 describes the rev 2 redesign. Sections 1–7 are the original rev 1.1 review, kept as the record.
+
+## R3. Rev 3 — redesign for JLC Economic assembly (2026-12-27, branch `rev3-economic-assembly`)
+
+Rev 2 needed JLC's Standard assembly ($174.82 quoted for 5). Rev 3 swaps the three parts responsible, so Economic should be accepted. `COST_REDUCTION_REPORT.md` has the background. The circuit, protection and lamp path are otherwise unchanged.
+
+| Ref | Rev 2 | Rev 3 | Why |
+|---|---|---|---|
+| U2 | ESP32-S3-MINI-1-N8 `C2913206` (Standard only, X-ray) | **ESP32-C3-WROOM-02-N4** `C2934560` | Castellated module, "Economic and Standard". KiCad library symbol and footprint |
+| U8 | LIS2DH12TR `C110926` (LGA, Standard only, X-ray) | **MMA8452QR1** `C11360` | QFN-16 3×3, "Economic and Standard". NXP lists it as end-of-life: about 2,800 in stock at JLC |
+| J2 | GCT USB4105-GF-A `C3020560` | **HRO TYPE-C-31-M-12** `C165948` | JLC rates the USB4105 "Assembly Difficulty: High" and charges a special-part fee. The HRO part has neither, is common at JLC (174k in stock) and has a KiCad footprint. Same pinout and position |
+
+**New parts.** C22 (100 nF, MMA8452Q BYP pin). R32 and R33 (10 k pull-ups on the IO8 and IO2 strapping pins).
+
+**Pin map (ESP32-C3).**
+
+| Function | Pin | Function | Pin |
+|---|---|---|---|
+| Supply ADC `VIN_SNS` | IO0 | I2C SDA / SCL | IO5 / IO6 |
+| Brake-wire ADC `BRK_SNS` | IO1 | Accel INT1 (data ready) | IO7 |
+| Lamp current ADC `LAMP_ISNS` | IO3 | MultiSense enable `HSS_SEN` (R32 pull-up) | IO8 |
+| Mux status `PWR_ST` | IO4 | BOOT button (SW1) | IO9 |
+| Lamp enable `LAMP_EN` | IO10 | USB D− / D+ | IO18 / IO19 |
+| UART RX / TX (test pads) | IO20 / IO21 | Spare (R33 pull-up) | IO2 |
+
+- `LAMP_EN` moved from the S3's GPIO40 to IO10, which has no strapping role. That removes the rev 2 open question about a power-up glitch.
+- All three analog inputs are on ADC1.
+- The C3 ADC reads up to about 2.5 V at 11 dB:
+  - The 100 k / 10 k dividers still cover 27 V.
+  - The MultiSense fault threshold moves to 2.4 V, which is about 1.1 A of lamp current. That's still well above an LED brake lamp.
+
+**Layout.**
+- The module sits where the S3 did, with its antenna at the right-hand edge. The copper keep-out under the antenna is redrawn for the new module.
+- The decoupling, the EN RC and the IO8 pull-up sit along its top row of pins. The ADC filters and the IO2 pull-up sit along the bottom row.
+- The board was re-placed, autorouted and poured from scratch.
+- Outline, holes, connectors, logo and silkscreen labels are unchanged.
+- The obsolete USB4105 DRC rule was removed.
+
+**Verification.**
+- ERC: 0 violations.
+- DRC (all severities, with schematic parity): 0 violations, 0 unconnected, 0 parity issues.
+- JLC files: 31 BOM lines, 67 placements. Every rotation was checked against JLC's own footprint; U2, U8 and J2 match exactly.
+- Every BOM part's JLC page read "PCBA Type: Economic and Standard" on 2026-12-27.
+- Firmware builds for the ESP32-C3, and the host simulation passes at the new 200 Hz sample rate.
+
+**Cost.** About $120 for 5 boards on Economic: an estimate from live JLC prices, before shipping. Rev 2 was quoted $174.82 on Standard.
+
+**Open risk.** JLC also rates the ESP32-C3-WROOM-02-N4 "Assembly Difficulty: High", though it has no special fee and is listed as Economic. A September 2025 build write-up reports it assembled on Economic. If JLC's quote still forces Standard, the order page names the part responsible.
 
 ## 0. Rev 2 — what was changed (2026-12-27)
 

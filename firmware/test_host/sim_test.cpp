@@ -16,7 +16,7 @@
 
 using namespace aegis;
 
-static const float FS = 400.0f;
+static const float FS = 200.0f;   // MMA8452Q output data rate on rev 3
 static int g_failures = 0;
 #define CHECK(cond, ...)                                                   \
     do {                                                                   \

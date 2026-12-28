@@ -1,14 +1,14 @@
 # AEGIS firmware: engine-braking brake light
 
-This is firmware for the ESP32-S3 on the AEGIS rev 2 board. It lights the brake lamp when the motorcycle slows hard enough to be engine braking. The board can be mounted at any angle.
+This is firmware for the ESP32-C3 on the AEGIS rev 3 board. It lights the brake lamp when the motorcycle slows hard enough to be engine braking. The board can be mounted at any angle.
 
 ```
 firmware/
-  platformio.ini            PlatformIO project (Arduino on ESP32-S3-MINI-1-N8)
+  platformio.ini            PlatformIO project (Arduino on ESP32-C3-WROOM-02-N4)
   src/main.cpp              I/O, safety interlocks, serial console, persistence
-  src/board.h               pin map and analog scaling for rev 2
+  src/board.h               pin map and analog scaling for rev 3
   src/settings.h            NVS storage of thresholds and mounting calibration
-  lib/lis2dh12/             accelerometer driver (400 Hz, HR 12-bit, ±8 g, FIFO + INT1)
+  lib/mma8452q/             accelerometer driver (200 Hz, high-resolution 12-bit, ±8 g, data-ready on INT1)
   lib/brake_detector/       the detection algorithm: pure C++, no Arduino
   test_host/sim_test.cpp    simulated rides used to test the algorithm on a PC
 ```
@@ -26,7 +26,7 @@ firmware/
 ## How detection works
 
 1. **Filtering.**
-   - The sensor's high-resolution mode has a bandwidth of ODR/9, about 44 Hz, which acts as the anti-alias filter.
+   - The MMA8452Q runs at 200 Hz in high-resolution mode, which averages 8 internal samples per output. That averaging is the anti-alias filter.
    - Each axis then passes through a 2 Hz Butterworth low-pass. This removes engine vibration and road noise.
    - Decisions are made at 50 Hz.
 2. **"Up" from gravity.**
@@ -70,25 +70,26 @@ firmware/
   - VIN is between 8 V and 16.5 V.
 - **Output faults:**
   - A fault is one of:
-    - MultiSense at its fault clamp, or above about 1.3 A.
+    - MultiSense at its fault clamp, or above about 1.1 A. The ESP32-C3 ADC tops out near 2.5 V, so the threshold is 2.4 V.
     - The brake wire not rising while AEGIS drives it.
   - Either one switches the output off for 10 s.
   - Three faults latch the output off until the next power cycle, or until `clearfault`.
 - **Watchdog:**
   - A 2 s task watchdog resets the chip if the loop stalls. The lamp then goes off through the pull-down.
 - **Accelerometer recovery:**
-  - On I2C errors, the accelerometer is re-initialised once per second. The lamp stays off meanwhile.
+  - The MMA8452Q has no FIFO. A reader task owns the I2C bus: it reads every sample on the data-ready interrupt and queues it (64 samples, 320 ms), so console output cannot make the loop miss samples. `status` shows dropped samples.
+  - On I2C errors, or when no data arrives for 100 ms, the sensor is re-initialised, at most once per second. The lamp stays off meanwhile.
 
 ## Building and flashing
 
 ```
 pio run                 # build
-pio run -t upload       # flash over the USB-C port (hold BOOT, tap RESET if it does not enter download mode)
+pio run -t upload       # flash over the USB-C port (USB-Serial/JTAG; hold BOOT = IO9, tap RESET if it does not enter download mode)
 pio device monitor      # console at 115200
 ```
 
 - PlatformIO on Windows can fail with `CreateProcess: No such file or directory`. This happens when the project or `PLATFORMIO_CORE_DIR` sits in a deep path: the compiler command line exceeds the Windows limit. Build from a short path to fix it.
-- Current build size: RAM 7 %, flash 10 %.
+- Current build size: RAM 6 %, flash 24 % (4 MB module, default partitions).
 
 ## Console commands
 
@@ -115,7 +116,7 @@ Use the USB-C port with any serial terminal.
 
 The detector is tested against synthetic rides. The simulation includes:
 - a random sensor orientation;
-- LIS2DH12 offset, noise and quantisation;
+- accelerometer offset, noise and 12-bit ±8 g quantisation, sampled at 200 Hz;
 - engine vibration and potholes;
 - slopes, crests and leaned corners;
 - rider braking, gear shifts, coasting and acceleration.
@@ -131,9 +132,9 @@ Current results:
 
 | Test | Result |
 |---|---|
-| 40 random mountings, including flat, vertical and upside-down | all calibrate; forward axis within 4.1°; no missed events; worst onset 0.45 s; worst release 0.96 s |
+| 40 random mountings, including flat, vertical and upside-down | all calibrate; forward axis within 3.6°; no missed events; worst onset 0.47 s; worst release 0.73 s; 1.0 s of false-on in total across all 40 rides |
 | Downhill entry, hill crest, 45° lean, upshifts, rough road, gentle coast | lamp stays dark |
-| Engine braking at 1.6 to 3 m/s², on an 8 % downhill, mid-corner, on a rough road | lamp lights within 0.45 s |
+| Engine braking at 1.6 to 3 m/s², on an 8 % downhill, mid-corner, on a rough road | lamp lights within 0.44 s |
 | Remount | the new mounting is re-learned to within 1.5° |
 | Before calibration | the lamp is never driven |
 
@@ -147,11 +148,9 @@ Current results:
   - Lower `set on` if you want more sensitivity.
 - **Not yet tested on a real motorcycle.**
   - Log a few rides with `stream on` and check the decel trace before trusting it.
-- **Hardware to verify on the bench: GPIO40 (`LAMP_EN`) at reset.**
-  - The ESP32-S3 TRM describes GPIO40 (MTDO) as having no pull at reset.
-  - Some users report it going high briefly after reset, apparently tied to the USB-OTG download mode.
-  - With R27 at 100 k, check `LAMP_EN` on a scope at power-up.
-  - If it glitches, either burn `EFUSE_DIS_USB_OTG_DOWNLOAD_MODE`, or move `LAMP_EN` to a GPIO with a defined reset state in a future revision.
+- **Hardware to verify on the bench: strapping pins.**
+  - Rev 3 moves `LAMP_EN` to IO10, which has no strapping role, so the rev 2 GPIO40 glitch question is gone.
+  - IO8 doubles as the MultiSense enable and must be high for ROM download: R32 (10 k) pulls it up. Check that `pio run -t upload` enters download mode with BOOT held.
 
 ## Sources
 
@@ -170,5 +169,5 @@ Current results:
   - [PMC7036771](https://pmc.ncbi.nlm.nih.gov/articles/PMC7036771)
   - [arXiv 2007.10543](https://arxiv.org/pdf/2007.10543)
   - [SAE 2024-26-0014](https://saemobilus.sae.org/papers/calibration-inertial-measurement-unit-impact-antilock-braking-system-performance-2024-26-0014)
-- **LIS2DH12 register map:** ST datasheet (LCSC C110926)
-- **GPIO40 reset behaviour:** [esp32.com thread](https://esp32.com/viewtopic.php?p=112047)
+- **MMA8452Q register map:** [NXP MMA8452Q datasheet](https://www.nxp.com/docs/en/data-sheet/MMA8452Q.pdf) (also LCSC C11360)
+- **ESP32-C3 strapping pins and ADC range:** Espressif ESP32-C3 datasheet and ESP32-C3-WROOM-02 datasheet
