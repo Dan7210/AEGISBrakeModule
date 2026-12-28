@@ -65,7 +65,7 @@ AEGIS **adds** current to the brake-lamp wire. It never breaks the bike's own br
   - One outline drawn around the stacked terminal pair.
   - Labelled test pads: VIN_F, +12V, +3V3B, +3V3U, +3.3V, GND, TXD0, RXD0, BRAKE.
   - Passive reference designators are on the fab layer, which keeps the silk legible.
-  - The A.E.G.I.S. logo (traced from `Logo.png`, 19.1 × 21 mm) sits on the back silkscreen, top centre. It is the `AEGIS:AEGIS_Logo` footprint, excluded from the BOM and placement files.
+  - The A.E.G.I.S. logo (traced from `Logo.png`, 15.0 × 16.5 mm) sits on the front silkscreen, in the open area between U1 and U2. The back keeps only the wiring labels. It is the `AEGIS:AEGIS_Logo` footprint, excluded from the BOM and placement files.
 - New project libraries: `AEGIS.kicad_sym`, `AEGIS.pretty`, `AEGIS.3dshapes`. The old `1_Library.kicad_sym` is no longer used.
 
 ### 0.4 JLCPCB files (`MotorcycleBLC/jlcpcb/`)
