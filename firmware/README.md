@@ -37,10 +37,11 @@ firmware/
 3. **"Forward" from the rider's own braking.**
    - While the rider brakes, deceleration appears in the horizontal plane, pointing backwards.
    - Several such events are combined: about 2 s of braking above 1.2 m/s², in a consistent direction.
+   - Only the part of a brake event that actually decelerates counts. Holding the brake at a standstill (at a light, on flat ground or a hill) gives no deceleration, so those samples are below the 1.2 m/s² floor and are ignored; an event with less than 0.3 s of real deceleration is dropped entirely.
    - The result fixes both the forward axis and its sign. Sign ambiguity is the usual weakness of accelerometer auto-calibration.
    - Roll about the forward axis does not matter, so any mounting works.
    - **The lamp is never driven until this calibration is complete.**
-   - The calibration is saved to flash.
+   - The calibration (up and forward) is saved to flash: once as soon as it's first learned, then at most once a minute. It's loaded at power-up, so the bike doesn't have to re-learn it every time you turn the ignition on.
 4. **Remount detection.**
    - If steady gravity moves more than 25° from the stored "up", calibration restarts. No road is steep enough to cause that.
    - It also restarts after three consecutive rider-braking events that disagree with the stored forward axis by more than 35°.
@@ -159,6 +160,7 @@ Current results:
 | Engine braking at 1.6 to 3 m/s², on an 8 % downhill, mid-corner, on a rough road | lamp lights within 0.44 s |
 | Remount | the new mounting is re-learned to within 1.5° |
 | Before calibration | the lamp is never driven |
+| Brake held at a stop, flat and ±10–15 % grades | standstill holds alone never calibrate; stops that end in a 20 s hold learn the same axis as stops without it; lamp never driven while stopped |
 
 ## Known limitations
 

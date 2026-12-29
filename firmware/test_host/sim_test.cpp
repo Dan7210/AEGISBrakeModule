@@ -5,6 +5,7 @@
 // vibration, potholes) and checks the detector's lamp decisions.
 //
 // Build:  zig c++ -std=c++17 -O2 -I../lib/brake_detector sim_test.cpp ../lib/brake_detector/brake_detector.cpp
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -478,6 +479,56 @@ static void testUncalibratedStaysDark() {
     CHECK(res.on_time == 0, "lamp driven while uncalibrated");
 }
 
+// 7) Holding the brake at a standstill gives no deceleration. It must neither
+//    teach a forward axis nor disturb one already learned, on flat ground or on a hill.
+static Ride stopAndHold(float t0, float decel, float hold, float grade, float dur) {
+    Ride r;
+    r.duration = dur;
+    r.a_long = [=](float t) { return pulse(t, t0, t0 + 2.5f, decel, 0.3f); };
+    r.rider_brake = [=](float t) { return t >= t0 && t <= t0 + 2.5f + hold; };
+    r.grade = [=](float t) { return grade * ramp(t, t0 - 6, 3); };   // ride onto the slope, then stop on it
+    return r;
+}
+static void testBrakeHeldAtStop() {
+    std::printf("[brake held at a stop]\n");
+    for (float grade : {0.0f, 0.10f, -0.10f, 0.15f, -0.15f}) {
+        std::mt19937 rng(500 + (int)(grade * 100));
+        Sensor M = makeSensor(randomRotation(rng), rng);
+        const Vec3 truth = M.M.mul(Vec3(1, 0, 0));
+
+        // a) uncalibrated: three brake holds at a dead stop (no stopping decel at all) must not calibrate
+        BrakeDetector fresh;
+        Result r0;
+        Ride holds = stopAndHold(10, 0.0f, 20, grade, 40);
+        for (int i = 0; i < 3; i++) simulate(holds, M, fresh, r0, rng);
+        CHECK(fresh.telemetry().cal != CalState::Ready, "grade %.2f: calibrated from standstill brake holds", grade);
+
+        // b) ordinary stops that end in a 20 s brake hold must give the same axis as the same stops without the hold
+        std::mt19937 rng2 = rng;
+        BrakeDetector ref;
+        calibrate(ref, M, rng2);
+        Result rr;
+        for (int i = 0; i < 4; i++) simulate(stopAndHold(10, -2.5f, 0, grade, 40), M, ref, rr, rng2);
+        const float ref_err = angleDeg(ref.forwardAxis(), truth);
+        BrakeDetector det;
+        calibrate(det, M, rng);
+        const float before = angleDeg(det.forwardAxis(), truth);
+        const int cal_before = (int)det.telemetry().cal;
+        Result r;
+        for (int i = 0; i < 4; i++) simulate(stopAndHold(10, -2.5f, 20, grade, 40), M, det, r, rng);
+        const float after = angleDeg(det.forwardAxis(), truth);
+        // lamp time outside each stop's own deceleration (the switch already lights the lamp there; harmless)
+        float late_on = 0;
+        for (auto& iv : r.on_intervals) late_on += std::max(0.0f, iv.second - std::max(iv.first, 10 + 2.5f + 0.8f));
+        std::printf("  grade %+4.0f %%: holds-only cal=%d, cal before=%d, axis %.1f -> %.1f deg, remounts %u, lamp on during holds %.2f s\n",
+                    grade * 100, (int)fresh.telemetry().cal, cal_before, before, after, det.telemetry().remounts, late_on + r0.on_time);
+        CHECK(det.telemetry().cal == CalState::Ready, "grade %.2f: lost calibration", grade);
+        std::printf("    same stops without the hold: %.1f deg\n", ref_err);
+        CHECK(after < ref_err + 2.0f, "grade %.2f: the hold moved the axis (%.1f vs %.1f deg)", grade, after, ref_err);
+        CHECK(late_on + r0.on_time == 0, "grade %.2f: lamp driven while stopped", grade);
+    }
+}
+
 int main() {
     testRandomMountings();
     testRejections();
@@ -485,6 +536,7 @@ int main() {
     testMaxOn();
     testRemount();
     testUncalibratedStaysDark();
+    testBrakeHeldAtStop();
     std::printf(g_failures ? "\n%d CHECK(S) FAILED\n" : "\nALL TESTS PASSED\n", g_failures);
     return g_failures ? 1 : 0;
 }

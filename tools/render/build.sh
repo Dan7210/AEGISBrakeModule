@@ -17,9 +17,8 @@ render() {  # name view samples width height [enclosure]
     "$(W "$OUT/rev5.pcb3d")" "$(W "$OUT/$1.png")" "$2" "$3" "${6:--}" "$4" "$5" | grep -E "RENDERED|Error"
 }
 ENC="$(W ../../mechanical/export)"
-render rev5_hero iso 384 2000 1300
-render rev5_top top 256 2000 1500
-render rev5_low low 256 2000 1100
-render case_open case_open 384 2000 1400 "$ENC"
-render case_closed case_closed 256 2000 1400 "$ENC"
-"$KP" towebp.py "$OUT" ../../docs rev5_hero rev5_top rev5_low case_open case_closed
+render rev5_hero iso 1024 2400 1560            # also used for rev 5 in the timeline (same angle as revs 1-4)
+render rev5_top top 1024 2400 1800
+render case_open case_open 1024 2400 1680 "$ENC"
+render case_closed case_closed 1024 2400 1680 "$ENC"
+"$KP" towebp.py "$OUT" ../../docs rev5_hero rev5_top case_open case_closed

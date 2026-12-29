@@ -13,12 +13,12 @@
 <header class="top">
   <a class="brand" href="#top"><img src="img/logo_small.png" alt="" width="32" height="32"><span>A.E.G.I.S.</span></a>
   <nav>
-    <a href="#what">What it does</a>
+    <a href="#what">AEGIS</a>
     <a href="#revisions">Revisions</a>
     <a href="#safety">Safety</a>
     <a href="#firmware">Firmware</a>
     <a href="#build">Build it</a>
-    <a class="gh" href="https://github.com/Dan7210/MotoBikeLights">GitHub</a>
+    <a class="gh" href="https://github.com/Dan7210/AEGISBrakeModule">GitHub</a>
   </nav>
 </header>
 
@@ -28,12 +28,12 @@
 <section class="hero">
   <div class="hero-text">
     <p class="eyebrow">Open hardware · KiCad 10 · JLCPCB Economic assembly</p>
-    <h1>A brake light for engine braking.</h1>
+    <h1>Engine braking light module</h1>
     <p class="acronym"><b>A</b>utomatic <b>E</b>ngine-braking <b>G</b>uard &amp; <b>I</b>llumination <b>S</b>ystem</p>
-    <p class="lede">When you roll off the throttle, a motorcycle slows down hard and the brake light stays off. AEGIS watches an accelerometer and turns the brake light on when the bike is slowing down, like an EV does under regen.</p>
+    <p class="lede">When you roll off the throttle or downshift, a motorcycle slows down hard and the brake light stays off. AEGIS watches an accelerometer and turns the brake light on when the bike is slowing down, like an EV does under regen.</p>
     <dl class="stats">
       <div><dt>Board</dt><dd>40 × 30 mm</dd></div>
-      <div><dt>Assembled</dt><dd>$10.93 each<small>JLCPCB quote, 5 boards</small></dd></div>
+      <div><dt>Assembled</dt><dd>$10.93 each</dd></div>
       <div><dt>Revision</dt><dd>5</dd></div>
     </dl>
   </div>
@@ -47,16 +47,16 @@
   <h2>What it does</h2>
   <div class="cols">
     <div>
-      <h3>Three wires</h3>
-      <p>AEGIS connects to switched +12 V, ground, and the brake light wire. The bike's brake switch already puts 12 V on that wire when you use the brakes. AEGIS puts 12 V on the same wire when it detects engine braking.</p>
-      <p>Nothing on the board sits between the brake switch and the lamp, so AEGIS can turn the light on but can't stop it from coming on. If the board dies, the brake light works the way it always did.</p>
+      <h3>Three wires connect the board to your motorcycle</h3>
+      <p>AEGIS connects to +12V, ground, and the brake light wire. The bike's brake switch already puts 12V on that wire when you use the brakes. AEGIS puts 12V on the same wire when it detects engine braking.</p>
+      <p>Nothing on the board sits between the brake switch and the lamp, so AEGIS can turn the light on but can't stop it from coming on. If the board dies, the brake light works the way it always did. The board is only powered while the ignition is on, so it won't drain your battery while the bike is parked.</p>
     </div>
     <div>
       <table class="spec">
         <caption>Harness pads (J1)</caption>
         <thead><tr><th>Pad</th><th>Net</th><th>Connect to</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>+12V</td><td>Switched +12 V, on with the ignition</td></tr>
+          <tr><td>1</td><td>+12V</td><td>Switched +12V, on with the ignition</td></tr>
           <tr><td>2</td><td>GND</td><td>Ground (battery −)</td></tr>
           <tr><td>3</td><td>BRAKE</td><td>The brake light wire</td></tr>
         </tbody>
@@ -109,13 +109,12 @@
             <li>The TVS diode on the input only worked in one direction. With the battery hooked up backwards it would have conducted straight across the supply and defeated the reverse-polarity protection.</li>
             <li>The lamp current ran through 0.2–0.3 mm traces, and the switch's thermal pad had no copper to spread heat into.</li>
           </ul>
-          <p>Several parts were also out of stock or not carried by LCSC, and the BOM had no LCSC part numbers.</p>
         </div>
       </div>
     </li>
 
     <li class="rev">
-      <div class="rev-head"><span class="tag">Rev 2</span><h3>Fixes, and a board JLC could build</h3><span class="date">Dec 27, 2026</span></div>
+      <div class="rev-head"><span class="tag">Rev 2</span><h3>LCSC parts and design fixes</h3><span class="date">December 2026</span></div>
       <div class="rev-body">
         <figure><img src="img/rev2_iso.webp" alt="Render of the rev 2 board, same outline as rev 1, with two interlocking terminal blocks" width="1200" height="777" loading="lazy"></figure>
         <div>
@@ -133,7 +132,7 @@
     </li>
 
     <li class="rev">
-      <div class="rev-head"><span class="tag">Rev 3</span><h3>Economic assembly</h3><span class="date">Dec 27, 2026</span></div>
+      <div class="rev-head"><span class="tag">Rev 3</span><h3>Economic assembly</h3><span class="date">December 2026</span></div>
       <div class="rev-body">
         <figure><img src="img/rev3_iso.webp" alt="Render of the rev 3 board with an ESP32-C3-WROOM-02 module at one edge" width="1200" height="777" loading="lazy"></figure>
         <div>
@@ -149,12 +148,12 @@
     </li>
 
     <li class="rev">
-      <div class="rev-head"><span class="tag">Rev 4</span><h3>Smaller and simpler</h3><span class="date">Dec 28, 2026</span></div>
+      <div class="rev-head"><span class="tag">Rev 4</span><h3>Smaller and simpler</h3><span class="date">December 2026</span></div>
       <div class="rev-body">
         <figure><img src="img/rev4_iso.webp" alt="Render of the rev 4 board, 52 by 38 mm, with solder pads instead of terminal blocks" width="1200" height="777" loading="lazy"></figure>
         <div>
           <ul>
-            <li>The ideal-diode stage and its FETs became one SS54 Schottky in series with the whole 12 V rail. It blocks a backwards battery, and it stops the bike's brake switch from back-feeding the supply through the lamp driver. The Safety section covers what this costs.</li>
+            <li>The ideal-diode stage and its FETs became one SS54 Schottky in series with the whole 12V rail. It blocks a backwards battery, and it stops the bike's brake switch from back-feeding the supply through the lamp driver. The Safety section covers what this protects.</li>
             <li>I dropped the power mux, the USB LDO and the USB ESD chip. USB now feeds the logic supply through a Schottky.</li>
             <li>The terminal blocks became three solder pads, so there are no through-hole parts and no hand-soldering fee.</li>
             <li>0805 passives went to 0603, and the board shrank to 52 × 38 mm.</li>
@@ -166,9 +165,9 @@
     </li>
 
     <li class="rev current">
-      <div class="rev-head"><span class="tag">Rev 5</span><h3>A $0.42 microcontroller</h3><span class="date">Dec 28, 2026 · current</span></div>
+      <div class="rev-head"><span class="tag">Rev 5</span><h3>A $0.42 microcontroller</h3><span class="date">December 2026 · current</span></div>
       <div class="rev-body">
-        <figure><img src="img/rev5_low.webp" alt="Low-angle render of the rev 5 board with the USB-C connector in front" width="1200" height="452" loading="lazy"></figure>
+        <figure><img src="img/rev5_hero.webp" alt="Render of the rev 5 board, 40 by 30 mm, with the AEGIS logo on the right" width="1800" height="1172" loading="lazy"></figure>
         <div>
           <p>The board gets programmed once on the bench and then potted, so it never needed Wi-Fi or Bluetooth. I replaced the ESP32.</p>
           <ul>
@@ -215,18 +214,18 @@
     <thead><tr><th>Failure</th><th>What happens</th><th>Mitigation</th></tr></thead>
     <tbody>
       <tr><th>AEGIS dies or loses power</th><td>The brake light can't be lit by AEGIS anymore.</td><td>The bike's brake switch drives the lamp directly and nothing on the board is in that path, so the brakes still light it as stock.</td></tr>
-      <tr><th>Battery connected backwards</th><td>Reverse voltage on every input.</td><td>The SS54 in series with the 12 V rail blocks it, and the bidirectional TVS doesn't conduct at battery voltage. An LED brake lamp is just reverse-biased.</td></tr>
-      <tr><th>Brake switch back-feeding the board</th><td>Pressing the brake with the ignition off would try to power the board backwards through the lamp driver's output diode.</td><td>The same SS54 blocks it.</td></tr>
-      <tr><th>Load dump and voltage spikes</th><td>Spikes well above 12 V when a battery connection comes loose with the engine running.</td><td>SMBJ20CA TVS diodes on the supply and the brake wire clamp at 32.4 V or less. Every part on the 12 V side is rated for 35 V or more.</td></tr>
-      <tr><th>Charging system stuck high</th><td>A failed regulator holds the supply above normal.</td><td>There's no overvoltage cutoff since rev 4. The parts ride it out up to their ratings, the firmware won't drive the lamp above 16.5 V, and past about 22 V the TVS conducts until the 2 A fuse blows. A regulator failure that high is already wrecking the battery and bulbs.</td></tr>
+      <tr><th>Wired backwards</th><td>The battery is connected backwards, or the board's 12V and ground wires are swapped.</td><td>The board stays off and isn't damaged. Once the wiring is fixed, it works normally. A diode on the 12V input blocks the reverse current, and the surge protection ignores reversed battery voltage.</td></tr>
+      <tr><th>Brake switch back-feeding the board</th><td>Pressing the brake puts 12V on the brake wire. Without protection, that 12V could flow backwards through the lamp driver into the board's 12V input. With the ignition off, it would power the board, and anything else on the ignition circuit, from the brake switch.</td><td>The same diode on the 12V input blocks that path, so the brake wire can only ever power the lamp. Turning the ignition off turns AEGIS off.</td></tr>
+      <tr><th>Load dump and voltage spikes</th><td>Spikes well above 12V when a battery connection comes loose with the engine running.</td><td>SMBJ20CA TVS diodes on the supply and the brake wire clamp at 32.4 V or less. Every part on the 12V side is rated for 35 V or more.</td></tr>
+      <tr><th>Charging system stuck high</th><td>A failed regulator holds the supply above normal.</td><td>There's no overvoltage cutoff since rev 4. The parts ride it out up to their ratings, the firmware won't drive the lamp above 16.5 V, and past about 22 V the TVS conducts until the 2 A fuse blows. This failure damages the bike's battery, bulbs and electronics whether or not AEGIS is installed.</td></tr>
       <tr><th>Short on the board</th><td>Overcurrent from the battery.</td><td>The 2 A fast fuse opens.</td></tr>
       <tr><th>Short on the brake wire, or too big a lamp</th><td>The lamp driver sees overcurrent.</td><td>The VN7140AS limits current and shuts down when it overheats. The firmware shuts the output off above about 1.1 A, retries after 10 s, and latches off after three faults until the next power cycle.</td></tr>
       <tr><th>Firmware hangs</th><td>The output could be stuck in whatever state it was in.</td><td>A 2 s hardware watchdog resets the chip. A pull-down holds the lamp output off through reset and boot.</td></tr>
       <tr><th>Accelerometer fails or gives bad data</th><td>Garbage deceleration readings.</td><td>The lamp only turns on when the sensor ID is right, data is fresher than 100 ms, the readings aren't frozen and their size makes sense. The sensor gets re-initialized on I2C errors, with the lamp off meanwhile.</td></tr>
-      <tr><th>False trigger</th><td>The brake light comes on without real deceleration, on a fast downhill entry for example.</td><td>Deceleration has to rise quickly to trigger (closing the throttle does that, a hill doesn't), new triggers are blocked in hard corners, and the light can't stay on for more than 15 s. A brake light that's on when it shouldn't be is an annoyance, not a hazard.</td></tr>
-      <tr><th>Missed trigger</th><td>No light during light engine braking, or on an uphill.</td><td>That's the same as a stock bike. The 1.3 m/s² threshold matches R13-H.</td></tr>
+      <tr><th>False trigger</th><td>The brake light comes on without real deceleration, on a fast downhill entry for example.</td><td>Deceleration has to rise quickly to trigger (closing the throttle does that, a hill doesn't), new triggers are blocked in hard corners, and the light can't stay on for more than 15 s. If it does misfire, the rider behind you sees a brake light for a few seconds when you weren't slowing down much.</td></tr>
+      <tr><th>Missed trigger</th><td>No light during light engine braking, or on an uphill.</td><td>That's the same as a stock bike. The 1.3 m/s² threshold comes from UN R13-H, the UN brake regulation for passenger cars, which requires the brake lights to come on when regen braking slows a car by 1.3 m/s² or more.</td></tr>
       <tr><th>Mounting angle unknown or changed</th><td>The firmware doesn't know which way is forward.</td><td>The lamp is never driven until a few real brake stops have taught it the forward direction. If you remount the board, it notices and learns the new angle.</td></tr>
-      <tr><th>Running on USB</th><td>Bench use without the bike supply.</td><td>USB only powers the logic. The firmware won't drive the lamp below 8 V on the 12 V rail.</td></tr>
+      <tr><th>Running on USB</th><td>Bench use without the bike supply.</td><td>USB only powers the logic. The firmware won't drive the lamp below 8 V on the 12V rail.</td></tr>
       <tr><th>Water and vibration</th><td>Corrosion and broken joints.</td><td>A gasketed case with a sealed cable gland, plus conformal coating or potting. The firmware filters out vibration with a 2 Hz low-pass.</td></tr>
     </tbody>
   </table>
@@ -256,7 +255,7 @@
     <div>
       <p>The detection code is plain C++, so it also builds and runs on a PC. I test it against simulated rides with 40 random mounting angles, hills, crests, 45° leans, gear shifts and rough roads.</p>
       <p>In those tests every mounting calibrated, with the forward axis within 3.6°. Engine braking lit the lamp within 0.44 s, and the lamp stayed dark through downhill entries, crests, leans, upshifts and rough road.</p>
-      <p><a href="https://github.com/Dan7210/MotoBikeLights/tree/main/firmware">Firmware source and README →</a></p>
+      <p><a href="https://github.com/Dan7210/AEGISBrakeModule/tree/main/firmware">Firmware source and README →</a></p>
     </div>
   </div>
 </section>
@@ -272,12 +271,12 @@
       <h3>Order the boards</h3>
       <ol>
         <li>Check stock at <a href="https://jlcpcb.com/parts">jlcpcb.com/parts</a>. The SMBJ20CA <code>C19077576</code> is the one most likely to run out (about 400 were left last time I looked; the backup is <code>C19077577</code>). Also check the MMA8451QR1 <code>C118083</code>, CH32X035G8U6 <code>C7437027</code> and VN7140ASTR <code>C443994</code>.</li>
-        <li>Upload <code>AEGIS_rev5_gerbers.zip</code>. Leave the defaults: 2 layers, 1.6 mm, green, HASL, 1 oz copper.</li>
+        <li>Upload <code>AEGIS_rev5_gerbers.zip</code>. Use 2 layers, 1.6 mm thickness and 1 oz copper. Any solder mask color and surface finish works.</li>
         <li>Turn on PCB Assembly, pick Economic and top side, and check Confirm Parts Placement.</li>
         <li>Upload <code>AEGIS_BOM_JLCPCB.csv</code> and <code>AEGIS_CPL_JLCPCB.csv</code>. You should get 22 lines and 47 placements. F1, J2, U1, U2 and U8 are Extended. If an X-ray line shows up, something's wrong.</li>
-        <li>In the placement preview, make sure D5's stripe faces the +12 V side and U1, U2 and U8 have pin 1 in the right corner.</li>
+        <li>In the placement preview, make sure D5's stripe faces the +12V side and U1, U2 and U8 have pin 1 in the right corner.</li>
       </ol>
-      <p><a href="https://github.com/Dan7210/MotoBikeLights/blob/main/MotorcycleBLC/jlcpcb/ORDERING_JLCPCB.md">Full ordering guide →</a></p>
+      <p><a href="https://github.com/Dan7210/AEGISBrakeModule/blob/main/MotorcycleBLC/jlcpcb/ORDERING_JLCPCB.md">Full ordering guide →</a></p>
     </div>
   </div>
 
@@ -297,8 +296,8 @@ pio device monitor       # serial console; type: status</code></pre>
     <div>
       <h3>Test it on the bench</h3>
       <ul>
-        <li>On USB alone, TP4 (3V3) should read 3.3 V and <code>status</code> should say it's on USB power. The lamp output stays off without 12 V.</li>
-        <li>Use a current-limited 12 V supply with an LED lamp on the pads. <code>test 2</code> lights the lamp for 2 s, and <code>status</code> shows the lamp current and brake wire voltage.</li>
+        <li>On USB alone, TP4 (3V3) should read 3.3 V and <code>status</code> should say it's on USB power. The lamp output stays off without 12V.</li>
+        <li>Use a current-limited 12V supply with an LED lamp on the pads. <code>test 2</code> lights the lamp for 2 s, and <code>status</code> shows the lamp current and brake wire voltage.</li>
         <li>Disconnect the lamp and briefly connect the supply backwards. Nothing should happen.</li>
         <li><code>status</code> should report accelerometer ID 0x1A, no dropped samples and no I2C errors.</li>
       </ul>
@@ -311,7 +310,7 @@ pio device monitor       # serial console; type: status</code></pre>
       <h3>Print the case and put it together</h3>
       <div class="cols tight">
         <div>
-          <p>Print <code>AEGIS_Base.STL</code> and <code>AEGIS_Lid.STL</code> in ASA. PETG is OK if the case won't sit in direct sun, but PLA will soften. Use 0.2 mm layers, 4 walls, 30 % infill and no supports. Print the base open side up and the lid top side down.</p>
+          <p>Print <code>AEGIS_Base.STL</code> and <code>AEGIS_Lid.STL</code> in ASA. PETG is OK if the case won't sit in direct sun, but PLA will soften. Most installs go under the passenger (pillion) seat, out of the sun and rain. Use 0.2 mm layers, 4 walls, 30 % infill and no supports. Print the base open side up and the lid top side down.</p>
           <ol>
             <li>Melt the 4 M3 heat-set inserts into the lid bosses.</li>
             <li>Fit the M12 cable gland and locknut. Run three 18 AWG wires through its 3-hole seal and solder them to the pads: red to 12V, black to GND, yellow to BRAKE.</li>
@@ -319,7 +318,7 @@ pio device monitor       # serial console; type: status</code></pre>
             <li>Glue two 3 mm clear rods into the lid, flush with the top, as light pipes.</li>
             <li>Lay about 170 mm of 1.5 mm silicone cord in the groove, screw the lid on with 4 M3 × 8 screws, then tighten the gland.</li>
           </ol>
-          <p><a href="https://github.com/Dan7210/MotoBikeLights/blob/main/mechanical/README.md">Parts list and dimensions →</a></p>
+          <p><a href="https://github.com/Dan7210/AEGISBrakeModule/blob/main/mechanical/README.md">Parts list and dimensions →</a></p>
         </div>
         <figure>
           <img src="img/case_open.webp" alt="Exploded render of the case: the base with the board inside, the red gasket, the cable gland with red, black and yellow wires, and the lid with its screws lifted above" width="1400" height="1273" loading="lazy">
@@ -371,7 +370,7 @@ pio device monitor       # serial console; type: status</code></pre>
   <p>AEGIS is an experimental, hobbyist prototype. It has not been tested, certified, homologated or approved by any government agency, standards body or testing laboratory, including NHTSA (FMVSS No. 108) and UNECE. References to any regulation are for background only and are not a claim of compliance. Laws on vehicle lighting and vehicle modification vary by jurisdiction. You are solely responsible for determining whether building, installing or using such a device is lawful where you ride, and for complying with all applicable laws, inspection requirements and insurance terms.</p>
   <p>Modifying a vehicle's lighting or electrical system carries inherent risks, including electrical fire, vehicle damage, failure of the vehicle's lighting, collision, serious bodily injury and death. ANY BUILD, INSTALLATION, MODIFICATION OR USE OF THE MATERIALS, OR OF ANY DEVICE MADE FROM THEM, IS ENTIRELY AT YOUR OWN RISK. You are solely responsible for the workmanship, inspection, testing and installation of any device, and for making sure the vehicle's original brake light works as required by law at all times.</p>
   <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE AUTHOR OR ANY CONTRIBUTOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MATERIALS OR ANY DEVICE MADE FROM THEM. THIS INCLUDES, WITHOUT LIMITATION, DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE OR CONSEQUENTIAL DAMAGES, PERSONAL INJURY OR DEATH, AND PROPERTY DAMAGE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. You agree to indemnify and hold harmless the author and contributors from any claim arising from your use of the Materials.</p>
-  <p>By downloading, building, installing or using the Materials, you agree to these terms and to the full <a href="https://github.com/Dan7210/MotoBikeLights/blob/main/DISCLAIMER.md">DISCLAIMER.md</a>. If you do not agree, do not use the Materials.</p>
+  <p>By downloading, building, installing or using the Materials, you agree to these terms and to the full <a href="https://github.com/Dan7210/AEGISBrakeModule/blob/main/DISCLAIMER.md">DISCLAIMER.md</a>. If you do not agree, do not use the Materials.</p>
 </section>
 
 </main>
