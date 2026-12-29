@@ -15,7 +15,7 @@
   <nav>
     <a href="#what">What it does</a>
     <a href="#revisions">Revisions</a>
-    <a href="#decisions">Decisions</a>
+    <a href="#safety">Safety</a>
     <a href="#firmware">Firmware</a>
     <a href="#build">Build it</a>
     <a class="gh" href="https://github.com/Dan7210/MotoBikeLights">GitHub</a>
@@ -30,7 +30,7 @@
     <p class="eyebrow">Open hardware · KiCad 10 · JLCPCB Economic assembly</p>
     <h1>A brake light for engine braking.</h1>
     <p class="acronym"><b>A</b>utomatic <b>E</b>ngine-braking <b>G</b>uard &amp; <b>I</b>llumination <b>S</b>ystem</p>
-    <p class="lede">Roll off the throttle on a motorcycle and it slows down hard, but the brake light stays off. AEGIS fixes that. It reads deceleration from an accelerometer and turns on the brake light when you're slowing down, the same way an EV's regen braking does.</p>
+    <p class="lede">When you roll off the throttle, a motorcycle slows down hard and the brake light stays off. AEGIS watches an accelerometer and turns the brake light on when the bike is slowing down, like an EV does under regen.</p>
     <dl class="stats">
       <div><dt>Board</dt><dd>40 × 30 mm</dd></div>
       <div><dt>Assembled</dt><dd>$10.93 each<small>JLCPCB quote, 5 boards</small></dd></div>
@@ -47,9 +47,9 @@
   <h2>What it does</h2>
   <div class="cols">
     <div>
-      <h3>It shares the brake light wire</h3>
-      <p>AEGIS has three wires: switched +12 V (on with the ignition), ground, and the brake light wire. The bike's brake switch already powers that last wire when you pull the lever or press the pedal. AEGIS powers the same wire when it sees engine braking.</p>
-      <p><strong>It can only add light, never take it away.</strong> Nothing on the board sits between the brake switch and the lamp. If the board dies, the brake light works exactly like it did before. A shorted output is handled by the lamp driver's own protection, and there's a 2 A fuse behind that.</p>
+      <h3>Three wires</h3>
+      <p>AEGIS connects to switched +12 V, ground, and the brake light wire. The bike's brake switch already puts 12 V on that wire when you use the brakes. AEGIS puts 12 V on the same wire when it detects engine braking.</p>
+      <p>Nothing on the board sits between the brake switch and the lamp, so AEGIS can turn the light on but can't stop it from coming on. If the board dies, the brake light works the way it always did.</p>
     </div>
     <div>
       <table class="spec">
@@ -62,9 +62,9 @@
         </tbody>
       </table>
       <ul class="ticks">
-        <li>LED brake lights only. The output shuts off above about 1.1 A.</li>
-        <li>Mount it at any angle. It figures out which way is up and which way is forward on its own.</li>
-        <li>On/off thresholds come from UN R13-H, the rule for regen-braking brake lights on cars.</li>
+        <li>LED brake lights only. The firmware shuts the output off above about 1.1 A.</li>
+        <li>You can mount it at any angle. It works out which way is up and which way is forward by itself.</li>
+        <li>The on and off thresholds come from UN R13-H, the regulation for regen brake lights on cars.</li>
       </ul>
     </div>
   </div>
@@ -77,37 +77,22 @@
 <!-- ============================================================ revisions -->
 <section id="revisions">
   <h2>Five revisions</h2>
-  <p class="section-lede">I drew rev 1 by hand and soldered it myself. Every revision after that had the same goal: get JLCPCB to build the whole board for as little money as possible, without making it any less safe on a bike's electrical system. From rev 2 on, a Python script generates the whole board.</p>
+  <p class="section-lede">I designed and hand-soldered rev 1 about a year ago. Since then, every revision has tried to get JLCPCB to build the whole board for less money without making it less safe. Revs 2 through 5 come out of a Python script instead of being drawn by hand.</p>
 
   <div class="charts">
     <figure class="chart" id="chart-cost" aria-describedby="cost-desc">
       <figcaption>
-        <h3>JLCPCB price for 5 assembled boards</h3>
-        <p id="cost-desc">US dollars, before shipping. All four are JLC's own quotes. I soldered rev 1 by hand.</p>
+        <h3>Cost of 5 boards</h3>
+        <p id="cost-desc">US dollars, before shipping. Rev 1 was hand-soldered. Revs 2–5 are JLCPCB assembly quotes.</p>
       </figcaption>
-      <div class="plot" data-unit="$" data-series='[["Rev 2",174.82,"Standard assembly"],["Rev 3",120.41,"Economic assembly"],["Rev 4",79.79,"Economic assembly"],["Rev 5",54.67,"Economic assembly"]]'></div>
-      <details><summary>Table view</summary>
-        <table class="spec"><thead><tr><th>Revision</th><th>5 boards</th><th>Assembly</th></tr></thead><tbody>
-          <tr><td>Rev 2</td><td>$174.82</td><td>Standard</td></tr>
-          <tr><td>Rev 3</td><td>$120.41</td><td>Economic</td></tr>
-          <tr><td>Rev 4</td><td>$79.79</td><td>Economic</td></tr>
-          <tr><td>Rev 5</td><td>$54.67</td><td>Economic</td></tr>
-        </tbody></table>
-      </details>
+      <div class="plot" data-unit="$" data-series='[["Rev 1",205.00,"Hand-soldered"],["Rev 2",174.82,"JLCPCB Standard assembly"],["Rev 3",120.41,"JLCPCB Economic assembly"],["Rev 4",79.79,"JLCPCB Economic assembly"],["Rev 5",54.67,"JLCPCB Economic assembly"]]'></div>
     </figure>
     <figure class="chart" id="chart-area" aria-describedby="area-desc">
       <figcaption>
         <h3>Board area</h3>
-        <p id="area-desc">Square centimeters. Revs 1–3 kept the original 77 × 62 mm outline so they'd still fit the first case.</p>
+        <p id="area-desc">Square centimeters. Revs 1–3 kept the original 77 × 62 mm outline so they'd fit the first case.</p>
       </figcaption>
       <div class="plot" data-unit="cm²" data-series='[["Rev 1",47.7,"77 × 62 mm"],["Rev 2",47.7,"77 × 62 mm"],["Rev 3",47.7,"77 × 62 mm"],["Rev 4",19.8,"52 × 38 mm"],["Rev 5",12.0,"40 × 30 mm"]]'></div>
-      <details><summary>Table view</summary>
-        <table class="spec"><thead><tr><th>Revision</th><th>Outline</th><th>Area</th></tr></thead><tbody>
-          <tr><td>Rev 1–3</td><td>77 × 62 mm</td><td>47.7 cm²</td></tr>
-          <tr><td>Rev 4</td><td>52 × 38 mm</td><td>19.8 cm²</td></tr>
-          <tr><td>Rev 5</td><td>40 × 30 mm</td><td>12.0 cm²</td></tr>
-        </tbody></table>
-      </details>
     </figure>
   </div>
 
@@ -117,32 +102,32 @@
       <div class="rev-body">
         <figure><img src="img/rev1_iso.webp" alt="Render of the rev 1 board, 77 by 62 mm, with a four-way terminal block, an ESP32-S3 module and a large inductor" width="1200" height="770" loading="lazy"></figure>
         <div>
-          <p>The first board was 77 × 62 mm and soldered by hand. It had an ESP32-S3 module, an LTC4365 for reverse-battery and overvoltage protection, a buck converter and a USB LDO feeding a power mux, a ROHM high-side switch for the lamp, and an MC3419 accelerometer. The wires went into a Phoenix terminal block.</p>
-          <p>A year later I had it reviewed before sending it to JLCPCB. Three problems would probably have killed it:</p>
+          <p>77 × 62 mm, soldered by hand. It used an ESP32-S3 module, an LTC4365 for reverse-battery and overvoltage protection, a buck converter and a USB LDO into a power mux, a ROHM high-side switch for the lamp, an MC3419 accelerometer and a Phoenix terminal block.</p>
+          <p>A year later I had the design reviewed before sending it to JLCPCB. The review turned up three problems that would probably have killed it:</p>
           <ul>
-            <li><strong>The 3.3 V buck was a fixed-output part wired like an adjustable one.</strong> It would have put far more than 3.3 V on the ESP32 and the accelerometer.</li>
-            <li><strong>The TVS diode across the input was one-directional.</strong> Hook the battery up backwards and it conducts straight across the supply, which defeats the reverse-polarity protection.</li>
-            <li><strong>The lamp current ran through 0.2–0.3 mm traces</strong>, and the switch's thermal pad had nothing to dump heat into.</li>
+            <li>The 3.3 V buck was a fixed-output part, but it was wired with the feedback divider for an adjustable one. It would have put well over 3.3 V on the ESP32 and the accelerometer.</li>
+            <li>The TVS diode on the input only worked in one direction. With the battery hooked up backwards it would have conducted straight across the supply and defeated the reverse-polarity protection.</li>
+            <li>The lamp current ran through 0.2–0.3 mm traces, and the switch's thermal pad had no copper to spread heat into.</li>
           </ul>
-          <p>On top of that, several parts were out of stock or not sold by LCSC at all, and the BOM had no LCSC part numbers.</p>
+          <p>Several parts were also out of stock or not carried by LCSC, and the BOM had no LCSC part numbers.</p>
         </div>
       </div>
     </li>
 
     <li class="rev">
-      <div class="rev-head"><span class="tag">Rev 2</span><h3>Fix it, then make it buildable</h3><span class="date">Dec 27, 2026</span></div>
+      <div class="rev-head"><span class="tag">Rev 2</span><h3>Fixes, and a board JLC could build</h3><span class="date">Dec 27, 2026</span></div>
       <div class="rev-body">
         <figure><img src="img/rev2_iso.webp" alt="Render of the rev 2 board, same outline as rev 1, with two interlocking terminal blocks" width="1200" height="777" loading="lazy"></figure>
         <div>
-          <p>Same outline, new everything else, and every part stocked at JLCPCB.</p>
+          <p>Same outline as rev 1. Everything else changed, and every part came from JLCPCB's stock.</p>
           <ul>
-            <li>A 2 A fast fuse, then a <strong>bidirectional</strong> SMBJ20CA TVS that survives a backwards battery.</li>
-            <li>An LM74502 ideal-diode controller with back-to-back 40 V FETs for reverse battery and overvoltage (it trips at about 17.9 V).</li>
-            <li>An <strong>ST VN7140AS</strong> to drive the lamp. It's an automotive high-side switch with current limiting, thermal shutdown, and a current-sense output the firmware reads.</li>
-            <li>A second TVS on the brake wire, plus voltage dividers so the firmware can see the brake wire and the supply.</li>
-            <li>Lamp current routed by hand on 1.2–1.5 mm traces. The autorouter did the rest.</li>
+            <li>A 2 A fast fuse, followed by a bidirectional SMBJ20CA TVS that survives a backwards battery.</li>
+            <li>An LM74502 ideal-diode controller with back-to-back 40 V FETs for reverse battery and overvoltage. It cut off at about 17.9 V.</li>
+            <li>An ST VN7140AS to drive the lamp. It's an automotive high-side switch with its own current limit, thermal shutdown and a current-sense output the firmware reads.</li>
+            <li>A second TVS on the brake wire, and voltage dividers so the firmware can read the brake wire and the supply.</li>
+            <li>The lamp path was routed by hand with 1.2–1.5 mm traces. The autorouter did the rest.</li>
           </ul>
-          <p class="outcome">JLC could build it, but only with their <strong>Standard</strong> service. The ESP32-S3 module and the LGA accelerometer need X-ray inspection. Quote: <strong>$174.82</strong> for 5.</p>
+          <p class="outcome">JLC would only build it with their Standard service, because the ESP32-S3 module and the LGA accelerometer need X-ray inspection. The quote was $174.82 for 5.</p>
         </div>
       </div>
     </li>
@@ -150,15 +135,15 @@
     <li class="rev">
       <div class="rev-head"><span class="tag">Rev 3</span><h3>Economic assembly</h3><span class="date">Dec 27, 2026</span></div>
       <div class="rev-body">
-        <figure><img src="img/rev3_iso.webp" alt="Render of the rev 3 board with an ESP32-C3-WROOM-02 module at the right edge" width="1200" height="777" loading="lazy"></figure>
+        <figure><img src="img/rev3_iso.webp" alt="Render of the rev 3 board with an ESP32-C3-WROOM-02 module at one edge" width="1200" height="777" loading="lazy"></figure>
         <div>
-          <p>Three parts were forcing Standard assembly, so I swapped them out:</p>
+          <p>Economic assembly costs about a third as much to set up as Standard, so I swapped out the three parts that ruled it out:</p>
           <ul>
-            <li>ESP32-S3-MINI → <strong>ESP32-C3-WROOM-02</strong>, a castellated module JLC builds on Economic.</li>
-            <li>LIS2DH12 (LGA) → <strong>NXP MMA8452Q</strong> (QFN-16).</li>
-            <li>GCT USB-C → <strong>HRO TYPE-C-31-M-12</strong>. JLC flags the GCT part as hard to place and charges extra for it. The HRO is everywhere at JLC.</li>
+            <li>ESP32-S3-MINI → ESP32-C3-WROOM-02, a castellated module JLC places on Economic.</li>
+            <li>LIS2DH12 (LGA) → NXP MMA8452Q (QFN-16).</li>
+            <li>GCT USB-C → HRO TYPE-C-31-M-12. JLC flags the GCT part as hard to place and charges extra. The HRO part is one of the most common connectors they stock.</li>
           </ul>
-          <p class="outcome">Quote: <strong>$120.41</strong> for 5. Now the money was in the parts ($61.62) and in $40.17 of Extended-part fees for 15 part numbers.</p>
+          <p class="outcome">$120.41 for 5. Most of that was parts ($61.62) and Extended-part fees ($40.17 for 15 part numbers). JLC charges a flat $3.09 per order for each Extended part, however many boards you order.</p>
         </div>
       </div>
     </li>
@@ -169,13 +154,13 @@
         <figure><img src="img/rev4_iso.webp" alt="Render of the rev 4 board, 52 by 38 mm, with solder pads instead of terminal blocks" width="1200" height="777" loading="lazy"></figure>
         <div>
           <ul>
-            <li>The ideal-diode stage and its FETs → one <strong>SS54 Schottky in series with the whole 12 V rail</strong>. It blocks a backwards battery, and it keeps the brake switch from back-feeding the supply through the lamp driver.</li>
-            <li>Dropped the power mux, the USB LDO and the USB ESD chip. USB now feeds the rail through a Schottky.</li>
-            <li>Terminal blocks → three <strong>solder pads</strong>. No through-hole parts means no hand-soldering fee.</li>
-            <li>0805 passives → 0603, and the board shrank to <strong>52 × 38 mm</strong>.</li>
-            <li>Accelerometer → <strong>MMA8451Q</strong>. I tried a cheaper LGA clone first, but JLC added $8.25 of X-ray inspection for it.</li>
+            <li>The ideal-diode stage and its FETs became one SS54 Schottky in series with the whole 12 V rail. It blocks a backwards battery, and it stops the bike's brake switch from back-feeding the supply through the lamp driver. The Safety section covers what this costs.</li>
+            <li>I dropped the power mux, the USB LDO and the USB ESD chip. USB now feeds the logic supply through a Schottky.</li>
+            <li>The terminal blocks became three solder pads, so there are no through-hole parts and no hand-soldering fee.</li>
+            <li>0805 passives went to 0603, and the board shrank to 52 × 38 mm.</li>
+            <li>The accelerometer became an MMA8451Q. I tried a cheaper LGA clone first, but JLC added $8.25 of X-ray inspection for it.</li>
           </ul>
-          <p class="outcome">Quote: <strong>$79.79</strong> for 5. The catch was the ESP32 module: every order got a "processing of this component is difficult" review. Eight Extended parts were left.</p>
+          <p class="outcome">$79.79 for 5, with 8 Extended parts left. JLC also flagged the ESP32 module as difficult to process, which meant a manual review of every order.</p>
         </div>
       </div>
     </li>
@@ -185,15 +170,15 @@
       <div class="rev-body">
         <figure><img src="img/rev5_low.webp" alt="Low-angle render of the rev 5 board with the USB-C connector in front" width="1200" height="452" loading="lazy"></figure>
         <div>
-          <p>A brake light doesn't need Wi-Fi or Bluetooth. This gets programmed once on the bench and then potted, so the ESP32 had to go.</p>
+          <p>The board gets programmed once on the bench and then potted, so it never needed Wi-Fi or Bluetooth. I replaced the ESP32.</p>
           <ul>
-            <li><strong>WCH CH32X035G8U6</strong>: a RISC-V chip in QFN-28 for $0.42. It does USB without a crystal and has a USB bootloader in ROM, so a blank chip still flashes over USB-C.</li>
-            <li>The buck converter and inductor → an <strong>L78M05 and an XC6206</strong>, both linear and both Basic parts. The board only draws about 25 mA, so the heat doesn't matter.</li>
-            <li>The SMBJ20CA TVS → JLC's <strong>Preferred</strong> listing of the same part, which has no loading fee.</li>
-            <li><strong>40 × 30 mm</strong>, 22 BOM lines, 47 placements and <strong>5 Extended parts</strong>.</li>
+            <li>WCH CH32X035G8U6: a $0.42 RISC-V chip in QFN-28. It runs USB without a crystal and has a USB bootloader in ROM, so a blank chip can be flashed over USB-C.</li>
+            <li>The buck converter and its inductor became an L78M05 and an XC6206. Both are linear regulators and both are Basic parts. The board draws about 25 mA, so they barely get warm.</li>
+            <li>The SMBJ20CA TVS moved to JLC's Preferred listing of the same part, which has no loading fee.</li>
+            <li>The board is 40 × 30 mm, with 22 BOM lines, 47 placements and 5 Extended parts. I compared six cheap USB-flashable chips first (STM32F072, CH32X035, STM32F030 with a CP2102, a bare ESP32-C3, RP2040, STM32F103). The CH32X035 saved about $10 per order, and I ported the firmware to it to confirm USB serial worked before committing.</li>
             <li>The firmware moved from ESP32 FreeRTOS to WCH's Arduino core. The detection code and its tests didn't change.</li>
           </ul>
-          <p class="outcome">Quote: <strong>$54.67</strong> for 5, or $10.93 a board. I haven't built or tested one yet.</p>
+          <p class="outcome">$54.67 for 5, or $10.93 a board. I haven't built or tested one yet.</p>
         </div>
       </div>
     </li>
@@ -212,51 +197,47 @@
       <tr><th>Wiring</th><td>Terminal block</td><td>2 terminal blocks</td><td>2 terminal blocks</td><td>Solder pads</td><td>Solder pads</td></tr>
       <tr><th>Board</th><td>77 × 62 mm</td><td>77 × 62 mm</td><td>77 × 62 mm</td><td>52 × 38 mm</td><td>40 × 30 mm</td></tr>
       <tr><th>BOM lines / placements</th><td>—</td><td>31 / 64</td><td>31 / 67</td><td>25 / 53</td><td>22 / 47</td></tr>
+      <tr><th>Extended parts</th><td>—</td><td>14</td><td>15</td><td>8</td><td>5</td></tr>
       <tr><th>Assembly</th><td>By hand</td><td>Standard</td><td>Economic</td><td>Economic</td><td>Economic</td></tr>
-      <tr><th>5 boards</th><td>—</td><td>$174.82</td><td>$120.41</td><td>$79.79</td><td>$54.67</td></tr>
+      <tr><th>5 boards</th><td>$205.00</td><td>$174.82</td><td>$120.41</td><td>$79.79</td><td>$54.67</td></tr>
     </tbody>
   </table>
   </div>
 </section>
 
-<!-- ============================================================ decisions -->
-<section id="decisions" class="band">
-  <h2>Decisions</h2>
-  <p class="section-lede">Where the money actually went, where the risk was, and what I gave up to cut each one.</p>
-  <div class="cards">
-    <article>
-      <h3>Economic, not Standard</h3>
-      <p>JLC's Standard service costs about three times as much to set up. Anything that needs X-ray (LGA, BGA) or gets flagged as difficult pushes you onto it, or adds an inspection fee. So from rev 3 on, every part is QFN or has leads, the USB-C connector is a common one, and there are no modules.</p>
-    </article>
-    <article>
-      <h3>Extended-part fees</h3>
-      <p>JLC charges $3.09 per order for every Extended part number, no matter how many boards you get. On rev 3 that was a third of the bill. The count went 14, 15, 8, then <strong>5</strong>. I got there by cutting parts, switching to Basic ones, and using JLC's Preferred listings, which don't have the fee.</p>
-    </article>
-    <article>
-      <h3>One diode for reverse battery</h3>
-      <p>Rev 4 swapped the ideal-diode controller and its FETs for a single SS54 in series with the 12 V rail. You lose overvoltage cutoff. Every part on the 12 V side is rated for 35 V or more and the TVS clamps at 32.4 V, so a sustained overvoltage blows the fuse instead, which is the safe way to fail. The diode drops about 0.4 V and burns about 0.5 W at 1 A.</p>
-    </article>
-    <article>
-      <h3>What I kept</h3>
-      <p>The fuse and the VN7140AS are both Extended parts, and I kept both. The lamp driver's current limit, thermal shutdown and current sensing are what make it OK to share a wire with the bike's brake switch.</p>
-    </article>
-    <article>
-      <h3>Linear instead of a buck</h3>
-      <p>The ESP32 pulled hundreds of mA during Wi-Fi bursts. The CH32X035 board pulls about 25 mA. At that current a 78M05 only burns a fraction of a watt, and dropping the buck took its inductor and two Extended fees with it.</p>
-    </article>
-    <article>
-      <h3>Picking the MCU</h3>
-      <p>I compared six cheap chips that can be flashed over USB: STM32F072, CH32X035, STM32F030 with a CP2102, a bare ESP32-C3, RP2040 and STM32F103. The CH32X035 was about $10 cheaper per order. Before committing to it, I ported the firmware to make sure USB serial and the toolchain actually worked.</p>
-    </article>
-    <article>
-      <h3>Generated, not drawn</h3>
-      <p>Since rev 2, <code>tools/pcbgen/design.py</code> generates the schematic, part placement, power routing, ground pours and JLC files. Freerouting handles the signal traces. The script also matches each part's KiCad pads to JLC's own footprint, so the placement file comes out with the right rotations.</p>
-    </article>
-    <article>
-      <h3>The case</h3>
-      <p>A script builds the enclosure in SolidWorks and checks it for interference. It's a gasketed ASA box with an M12 cable gland, light pipes over the two LEDs, and a flat bottom for 3M VHB or Dual Lock. Rev 5's case is 63.5 × 43 × 23.6 mm, down from 75.5 × 50.</p>
-    </article>
+<!-- ============================================================ safety -->
+<section id="safety" class="band">
+  <h2>Safety</h2>
+  <p class="section-lede">Most of what can go wrong ends with the brake light behaving like stock, which is the point of the design. Below is each failure I've thought through, what the board does about it, and the risks that are still there.</p>
+
+  <div class="compare-wrap">
+  <table class="spec safety">
+    <thead><tr><th>Failure</th><th>What happens</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><th>AEGIS dies or loses power</th><td>The brake light can't be lit by AEGIS anymore.</td><td>The bike's brake switch drives the lamp directly and nothing on the board is in that path, so the brakes still light it as stock.</td></tr>
+      <tr><th>Battery connected backwards</th><td>Reverse voltage on every input.</td><td>The SS54 in series with the 12 V rail blocks it, and the bidirectional TVS doesn't conduct at battery voltage. An LED brake lamp is just reverse-biased.</td></tr>
+      <tr><th>Brake switch back-feeding the board</th><td>Pressing the brake with the ignition off would try to power the board backwards through the lamp driver's output diode.</td><td>The same SS54 blocks it.</td></tr>
+      <tr><th>Load dump and voltage spikes</th><td>Spikes well above 12 V when a battery connection comes loose with the engine running.</td><td>SMBJ20CA TVS diodes on the supply and the brake wire clamp at 32.4 V or less. Every part on the 12 V side is rated for 35 V or more.</td></tr>
+      <tr><th>Charging system stuck high</th><td>A failed regulator holds the supply above normal.</td><td>There's no overvoltage cutoff since rev 4. The parts ride it out up to their ratings, the firmware won't drive the lamp above 16.5 V, and past about 22 V the TVS conducts until the 2 A fuse blows. A regulator failure that high is already wrecking the battery and bulbs.</td></tr>
+      <tr><th>Short on the board</th><td>Overcurrent from the battery.</td><td>The 2 A fast fuse opens.</td></tr>
+      <tr><th>Short on the brake wire, or too big a lamp</th><td>The lamp driver sees overcurrent.</td><td>The VN7140AS limits current and shuts down when it overheats. The firmware shuts the output off above about 1.1 A, retries after 10 s, and latches off after three faults until the next power cycle.</td></tr>
+      <tr><th>Firmware hangs</th><td>The output could be stuck in whatever state it was in.</td><td>A 2 s hardware watchdog resets the chip. A pull-down holds the lamp output off through reset and boot.</td></tr>
+      <tr><th>Accelerometer fails or gives bad data</th><td>Garbage deceleration readings.</td><td>The lamp only turns on when the sensor ID is right, data is fresher than 100 ms, the readings aren't frozen and their size makes sense. The sensor gets re-initialized on I2C errors, with the lamp off meanwhile.</td></tr>
+      <tr><th>False trigger</th><td>The brake light comes on without real deceleration, on a fast downhill entry for example.</td><td>Deceleration has to rise quickly to trigger (closing the throttle does that, a hill doesn't), new triggers are blocked in hard corners, and the light can't stay on for more than 15 s. A brake light that's on when it shouldn't be is an annoyance, not a hazard.</td></tr>
+      <tr><th>Missed trigger</th><td>No light during light engine braking, or on an uphill.</td><td>That's the same as a stock bike. The 1.3 m/s² threshold matches R13-H.</td></tr>
+      <tr><th>Mounting angle unknown or changed</th><td>The firmware doesn't know which way is forward.</td><td>The lamp is never driven until a few real brake stops have taught it the forward direction. If you remount the board, it notices and learns the new angle.</td></tr>
+      <tr><th>Running on USB</th><td>Bench use without the bike supply.</td><td>USB only powers the logic. The firmware won't drive the lamp below 8 V on the 12 V rail.</td></tr>
+      <tr><th>Water and vibration</th><td>Corrosion and broken joints.</td><td>A gasketed case with a sealed cable gland, plus conformal coating or potting. The firmware filters out vibration with a 2 Hz low-pass.</td></tr>
+    </tbody>
+  </table>
   </div>
+
+  <h3 class="sub">What's not covered</h3>
+  <ul class="ticks">
+    <li>If the VN7140AS fails shorted, the brake light stays on whenever the ignition is on. The firmware can't tell that apart from you holding the brake. It's obvious from behind the bike, and the brakes still work.</li>
+    <li>There's no speed sensor, so a sudden steep downhill can look like braking for up to 15 s.</li>
+    <li>None of this has been tested on a real motorcycle yet. The detection code has only been run against simulated rides, and no rev 5 board has been built.</li>
+  </ul>
 </section>
 
 <!-- ============================================================ firmware -->
@@ -265,23 +246,16 @@
   <div class="cols">
     <div>
       <ol class="steps">
-        <li><strong>Filter.</strong> The MMA8451Q samples at 200 Hz. Each axis goes through a 2 Hz low-pass to get rid of engine vibration, and the firmware makes a decision 50 times a second.</li>
-        <li><strong>Find "up".</strong> Any time the readings hold steady for 1.5 s, the average is gravity.</li>
-        <li><strong>Find "forward" from your own braking.</strong> If the brake wire is high and AEGIS isn't the one driving it, you're braking, and the deceleration points backwards. A few hard stops pin down the forward direction. The light never comes on before that.</li>
-        <li><strong>Correct for hills.</strong> A slow-moving offset soaks up road grade and sensor error. It stops updating while the light is on.</li>
-        <li><strong>Decide.</strong> The light turns on at 1.3 m/s² held for 0.25 s and turns off below 0.7 m/s² for 0.4 s. It stays on for at least 1 s and at most 15 s. Rolling onto a downhill doesn't build fast enough to trigger it, and hard leans are ignored.</li>
+        <li><strong>Filter.</strong> The MMA8451Q samples at 200 Hz. Each axis goes through a 2 Hz low-pass to cut out engine vibration, and the firmware decides 50 times a second.</li>
+        <li><strong>Find up.</strong> Whenever the readings hold steady for 1.5 s, the average is gravity.</li>
+        <li><strong>Learn forward from your braking.</strong> When the brake wire is high and AEGIS isn't driving it, you're using the brakes, so the deceleration points backwards. A few firm stops pin down the forward direction. The light never comes on before that.</li>
+        <li><strong>Correct for hills.</strong> A slow offset tracks road grade and sensor drift. It stops updating while the light is on.</li>
+        <li><strong>Decide.</strong> The light turns on at 1.3 m/s² held for 0.25 s, and off below 0.7 m/s² for 0.4 s. It stays on at least 1 s and at most 15 s.</li>
       </ol>
     </div>
     <div>
-      <h3>Safety interlocks</h3>
-      <ul class="ticks">
-        <li>A pull-down holds the lamp output off through reset and boot.</li>
-        <li>The light only comes on if the accelerometer checks out (right ID, fresh data, sane readings) and the supply is between 8 and 16.5 V.</li>
-        <li>Too much current, or the brake wire not going high when driven, shuts the output off. Three faults and it stays off.</li>
-        <li>A 2 s hardware watchdog resets the chip if it hangs.</li>
-        <li>If you remount the board, it notices and learns the new angle.</li>
-      </ul>
-      <p>The detection code is plain C++, so it runs on a PC too. I test it against simulated rides: 40 random mounting angles, hills, crests, 45° leans, gear shifts and rough roads.</p>
+      <p>The detection code is plain C++, so it also builds and runs on a PC. I test it against simulated rides with 40 random mounting angles, hills, crests, 45° leans, gear shifts and rough roads.</p>
+      <p>In those tests every mounting calibrated, with the forward axis within 3.6°. Engine braking lit the lamp within 0.44 s, and the lamp stayed dark through downhill entries, crests, leans, upshifts and rough road.</p>
       <p><a href="https://github.com/Dan7210/MotoBikeLights/tree/main/firmware">Firmware source and README →</a></p>
     </div>
   </div>
@@ -290,18 +264,18 @@
 <!-- ============================================================ build -->
 <section id="build" class="band">
   <h2>Build one</h2>
-  <p class="section-lede">Everything's in the repo. <code>MotorcycleBLC/jlcpcb/</code> has the Gerbers, BOM and placement file, <code>firmware/</code> has the code, and <code>mechanical/export/</code> has the case STLs.</p>
+  <p class="section-lede">The order files are in <code>MotorcycleBLC/jlcpcb/</code>, the code is in <code>firmware/</code>, and the case STLs are in <code>mechanical/export/</code>. Read the <a href="#legal">disclaimer</a> first.</p>
 
   <div class="build-step">
     <div class="num">1</div>
     <div>
       <h3>Order the boards</h3>
       <ol>
-        <li>Check stock first at <a href="https://jlcpcb.com/parts">jlcpcb.com/parts</a>. The SMBJ20CA <code>C19077576</code> is the one to watch (about 400 left last time I checked; the backup is <code>C19077577</code>). Also check the MMA8451QR1 <code>C118083</code>, the CH32X035G8U6 <code>C7437027</code> and the VN7140ASTR <code>C443994</code>.</li>
-        <li>Upload <code>AEGIS_rev5_gerbers.zip</code>. The defaults are fine: 2 layers, 1.6 mm, green, HASL, 1 oz copper.</li>
-        <li>Turn on <strong>PCB Assembly</strong> and pick <strong>Economic</strong>, top side, with <strong>Confirm Parts Placement</strong> checked.</li>
-        <li>Upload <code>AEGIS_BOM_JLCPCB.csv</code> and <code>AEGIS_CPL_JLCPCB.csv</code>. You should see 22 lines and 47 placements. Five are Extended (F1, J2, U1, U2, U8), and there shouldn't be an X-ray line.</li>
-        <li>In the placement preview, check that D5's stripe faces the +12 V side and that U1, U2 and U8 have pin 1 in the right corner.</li>
+        <li>Check stock at <a href="https://jlcpcb.com/parts">jlcpcb.com/parts</a>. The SMBJ20CA <code>C19077576</code> is the one most likely to run out (about 400 were left last time I looked; the backup is <code>C19077577</code>). Also check the MMA8451QR1 <code>C118083</code>, CH32X035G8U6 <code>C7437027</code> and VN7140ASTR <code>C443994</code>.</li>
+        <li>Upload <code>AEGIS_rev5_gerbers.zip</code>. Leave the defaults: 2 layers, 1.6 mm, green, HASL, 1 oz copper.</li>
+        <li>Turn on PCB Assembly, pick Economic and top side, and check Confirm Parts Placement.</li>
+        <li>Upload <code>AEGIS_BOM_JLCPCB.csv</code> and <code>AEGIS_CPL_JLCPCB.csv</code>. You should get 22 lines and 47 placements. F1, J2, U1, U2 and U8 are Extended. If an X-ray line shows up, something's wrong.</li>
+        <li>In the placement preview, make sure D5's stripe faces the +12 V side and U1, U2 and U8 have pin 1 in the right corner.</li>
       </ol>
       <p><a href="https://github.com/Dan7210/MotoBikeLights/blob/main/MotorcycleBLC/jlcpcb/ORDERING_JLCPCB.md">Full ordering guide →</a></p>
     </div>
@@ -311,7 +285,7 @@
     <div class="num">2</div>
     <div>
       <h3>Flash the firmware</h3>
-      <p>You need <a href="https://platformio.org/">PlatformIO</a>. A new chip is blank, so the first time, hold <strong>BOOT</strong> while you plug in USB-C, then let go. After that you can just type <code>bootloader</code> in the serial console.</p>
+      <p>Install <a href="https://platformio.org/">PlatformIO</a>. A new chip is blank, so the first time you flash it, hold BOOT while plugging in USB-C, then let go. After that, typing <code>bootloader</code> in the serial console does the same thing.</p>
 <pre><code>cd firmware
 pio run -t upload        # flashes over USB with wchisp
 pio device monitor       # serial console; type: status</code></pre>
@@ -323,10 +297,10 @@ pio device monitor       # serial console; type: status</code></pre>
     <div>
       <h3>Test it on the bench</h3>
       <ul>
-        <li>On USB alone, TP4 (3V3) should read 3.3 V, and <code>status</code> should say it's running on USB. The light never turns on without 12 V.</li>
-        <li>With a current-limited 12 V supply and an LED lamp on the pads, <code>test 2</code> turns the lamp on for 2 s. <code>status</code> shows the lamp current and the brake wire voltage.</li>
-        <li>Disconnect the lamp and briefly hook the supply up backwards. The board should stay dead.</li>
-        <li><code>status</code> should show the accelerometer ID as 0x1A, with no dropped samples and no I2C errors.</li>
+        <li>On USB alone, TP4 (3V3) should read 3.3 V and <code>status</code> should say it's on USB power. The lamp output stays off without 12 V.</li>
+        <li>Use a current-limited 12 V supply with an LED lamp on the pads. <code>test 2</code> lights the lamp for 2 s, and <code>status</code> shows the lamp current and brake wire voltage.</li>
+        <li>Disconnect the lamp and briefly connect the supply backwards. Nothing should happen.</li>
+        <li><code>status</code> should report accelerometer ID 0x1A, no dropped samples and no I2C errors.</li>
       </ul>
     </div>
   </div>
@@ -334,16 +308,16 @@ pio device monitor       # serial console; type: status</code></pre>
   <div class="build-step">
     <div class="num">4</div>
     <div>
-      <h3>Print and put together the case</h3>
+      <h3>Print the case and put it together</h3>
       <div class="cols tight">
         <div>
-          <p>Print <code>AEGIS_Base.STL</code> and <code>AEGIS_Lid.STL</code> in ASA. PETG works if it stays out of direct sun. Don't use PLA. 0.2 mm layers, 4 walls, 30 % infill, no supports. Print the base open side up and the lid top side down.</p>
+          <p>Print <code>AEGIS_Base.STL</code> and <code>AEGIS_Lid.STL</code> in ASA. PETG is OK if the case won't sit in direct sun, but PLA will soften. Use 0.2 mm layers, 4 walls, 30 % infill and no supports. Print the base open side up and the lid top side down.</p>
           <ol>
-            <li>Melt in the 4 M3 heat-set inserts for the lid screws.</li>
-            <li>Mount the M12 cable gland and its locknut. Run three 18 AWG wires through its 3-hole seal and solder them to the pads: red to 12V, black to GND, yellow to BRAKE.</li>
+            <li>Melt the 4 M3 heat-set inserts into the lid bosses.</li>
+            <li>Fit the M12 cable gland and locknut. Run three 18 AWG wires through its 3-hole seal and solder them to the pads: red to 12V, black to GND, yellow to BRAKE.</li>
             <li>Screw the board down with 2 M2 × 6 self-tapping screws.</li>
-            <li>Glue two 3 mm clear rods into the lid, flush with the top. These are the light pipes.</li>
-            <li>Lay about 170 mm of 1.5 mm silicone cord in the groove, screw the lid on with 4 M3 × 8 screws, and tighten the gland last.</li>
+            <li>Glue two 3 mm clear rods into the lid, flush with the top, as light pipes.</li>
+            <li>Lay about 170 mm of 1.5 mm silicone cord in the groove, screw the lid on with 4 M3 × 8 screws, then tighten the gland.</li>
           </ol>
           <p><a href="https://github.com/Dan7210/MotoBikeLights/blob/main/mechanical/README.md">Parts list and dimensions →</a></p>
         </div>
@@ -357,19 +331,19 @@ pio device monitor       # serial console; type: status</code></pre>
   <div class="build-step">
     <div class="num">5</div>
     <div>
-      <h3>Put it on the bike</h3>
+      <h3>Install it on the bike</h3>
       <ol>
-        <li>Brush conformal coating on the board, but keep it off the USB-C port and the BOOT button. Stick the case down with 3M VHB or Dual Lock. Any angle works.</li>
-        <li>Connect 12V to something that's only on with the ignition, GND to ground, and BRAKE to the brake light wire.</li>
-        <li>Turn the ignition on and let the bike sit still for 2 s. Then do at least 3 firm stops in a straight line using the brakes. After that, <code>status</code> says <code>calibration: ready</code>.</li>
-        <li>Log a few rides with <code>stream on</code> and look at the deceleration data before you trust it.</li>
+        <li>Brush conformal coating on the board, keeping it off the USB-C port and BOOT button. Stick the case down with 3M VHB or Dual Lock, at any angle.</li>
+        <li>Connect 12V to a wire that's only live with the ignition on, GND to ground, and BRAKE to the brake light wire.</li>
+        <li>Turn the ignition on and let the bike sit still for 2 s. Then make at least 3 firm stops in a straight line with the brakes. <code>status</code> should then say <code>calibration: ready</code>.</li>
+        <li>Log a few rides with <code>stream on</code> and look over the deceleration data before you rely on it.</li>
       </ol>
     </div>
   </div>
 
   <figure class="wide">
     <img src="img/case_closed.webp" alt="Render of the closed case with the cable gland and three wires coming out of the end, and the two light pipes in the lid" width="1600" height="950" loading="lazy">
-    <figcaption>The rev 5 case, closed: 63.5 × 43 × 23.6 mm, with a gasket and a cable gland.</figcaption>
+    <figcaption>The closed rev 5 case: 63.5 × 43 × 23.6 mm, with a gasket and a cable gland.</figcaption>
   </figure>
 </section>
 
@@ -381,20 +355,30 @@ pio device monitor       # serial console; type: status</code></pre>
     <tbody>
       <tr><td><code>MotorcycleBLC/</code></td><td>The KiCad 10 project: schematic, board, libraries and 3D models. <code>jlcpcb/</code> has the order files and the ordering guide.</td></tr>
       <tr><td><code>tools/pcbgen/</code></td><td>The board generator. <code>./build.sh fromses install</code> rebuilds everything from <code>design.py</code>.</td></tr>
-      <tr><td><code>firmware/</code></td><td>The PlatformIO project for the CH32X035, the detection library, and its PC tests.</td></tr>
+      <tr><td><code>firmware/</code></td><td>The PlatformIO project for the CH32X035, the detection library and its PC tests.</td></tr>
       <tr><td><code>mechanical/</code></td><td>The SolidWorks case generator, the parts, and STL/STEP exports.</td></tr>
-      <tr><td><code>tools/render/</code></td><td>The scripts behind the renders on this page.</td></tr>
+      <tr><td><code>tools/render/</code></td><td>The scripts that made the renders on this page, using Blender Cycles and <a href="https://github.com/30350n/pcb2blender">pcb2blender</a>.</td></tr>
       <tr><td><code>DESIGN_REVIEW_JLCPCB.md</code>, <code>REV4_PROPOSAL.md</code>, <code>REV5_PROPOSAL.md</code></td><td>The reasoning behind each revision.</td></tr>
+      <tr><td><code>DISCLAIMER.md</code></td><td>The full disclaimer.</td></tr>
     </tbody>
   </table>
-  <p class="note">I made the renders in Blender Cycles from the KiCad boards, using <a href="https://github.com/30350n/pcb2blender">pcb2blender</a> to export them.</p>
+</section>
+
+<!-- ============================================================ legal -->
+<section id="legal" class="band legal">
+  <h2>Disclaimer</h2>
+  <p>THE DESIGNS, SCHEMATICS, PCB LAYOUTS, GERBER FILES, BILLS OF MATERIALS, FIRMWARE, ENCLOSURE MODELS, DOCUMENTATION AND ALL OTHER MATERIALS ON THIS SITE AND IN THE ASSOCIATED REPOSITORY (THE "MATERIALS") ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS, IMPLIED OR STATUTORY. THIS INCLUDES, WITHOUT LIMITATION, ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, ACCURACY, RELIABILITY OR SAFETY.</p>
+  <p>AEGIS is an experimental, hobbyist prototype. It has not been tested, certified, homologated or approved by any government agency, standards body or testing laboratory, including NHTSA (FMVSS No. 108) and UNECE. References to any regulation are for background only and are not a claim of compliance. Laws on vehicle lighting and vehicle modification vary by jurisdiction. You are solely responsible for determining whether building, installing or using such a device is lawful where you ride, and for complying with all applicable laws, inspection requirements and insurance terms.</p>
+  <p>Modifying a vehicle's lighting or electrical system carries inherent risks, including electrical fire, vehicle damage, failure of the vehicle's lighting, collision, serious bodily injury and death. ANY BUILD, INSTALLATION, MODIFICATION OR USE OF THE MATERIALS, OR OF ANY DEVICE MADE FROM THEM, IS ENTIRELY AT YOUR OWN RISK. You are solely responsible for the workmanship, inspection, testing and installation of any device, and for making sure the vehicle's original brake light works as required by law at all times.</p>
+  <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE AUTHOR OR ANY CONTRIBUTOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MATERIALS OR ANY DEVICE MADE FROM THEM. THIS INCLUDES, WITHOUT LIMITATION, DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE OR CONSEQUENTIAL DAMAGES, PERSONAL INJURY OR DEATH, AND PROPERTY DAMAGE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. You agree to indemnify and hold harmless the author and contributors from any claim arising from your use of the Materials.</p>
+  <p>By downloading, building, installing or using the Materials, you agree to these terms and to the full <a href="https://github.com/Dan7210/MotoBikeLights/blob/main/DISCLAIMER.md">DISCLAIMER.md</a>. If you do not agree, do not use the Materials.</p>
 </section>
 
 </main>
 
 <footer>
   <img src="img/logo_small.png" alt="" width="40" height="40">
-  <p>A.E.G.I.S. is an open-hardware engine-braking brake light. It isn't a certified lighting device, so check your local vehicle laws before you put one on a bike.</p>
+  <p>A.E.G.I.S. is an experimental open-hardware project, not a certified lighting device. Use at your own risk. See the <a href="#legal">disclaimer</a>.</p>
 </footer>
 
 <div class="tip" role="tooltip" hidden></div>
