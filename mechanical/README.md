@@ -47,9 +47,10 @@ All parts are generated in SolidWorks 2025 by `src/AegisEnclosure.cs`; the dimen
 | 3 | 18 AWG TXL or GXL automotive wire (≈ Ø2.2 mm over the insulation or less): red, black, yellow, about 200 mm each | +12V, GND, BRAKE pigtail |
 | 1 | Deutsch DT04-3P receptacle + W3P wedgelock + 3 size-16 pin contacts | On the end of the pigtail, about 150 mm outside the gland. Pin 1 red (+12V), 2 black (GND), 3 yellow (BRAKE) |
 | 1 | Deutsch DT06-3S plug + W3S wedgelock + 3 size-16 socket contacts | Bike-side harness. The live 12V side gets the sockets, so no bare pins are exposed when unplugged |
-| 1 | Add-a-circuit fuse tap (match the bike's fuse type) + 2 A fuse | Bike-side harness, +12V from an ignition-switched fuse slot |
-| 1 | Ring terminal (M6 or to suit) | Bike-side harness, GND to battery − or a frame bolt |
-| 1 | Solder-seal heat-shrink butt connector, 16–22 AWG | Bike-side harness, the one splice: both cut ends of the brake light wire plus the yellow lead |
+| 3 | 18 AWG TXL or GXL wire, red, black, yellow, about 300 mm each | Bike-side harness leads, crimped into the DT06-3S |
+| 1 | Sealed inline mini-blade fuse holder + 2 A fuse | Bike-side harness, in the red lead near its free end. The bike's own fuse on that circuit is usually 10–15 A, too big to protect an 18 AWG lead |
+| 3 | Solder-seal heat-shrink butt connector, 16–14 AWG (blue), sized for two 18 AWG wires in one end | One per bike wire: the cut wire's two ends plus the harness lead. Shipped with the harness |
+| — | Zip ties | Supporting the harness so the plug doesn't hang off the splices |
 | — | Potting compound or RTV silicone | Fills the wiring bay over the J1 joints, so vibration can't flex the wires at the pads |
 | ~170 mm | 1.5 mm silicone O-ring cord | Gasket, cut to length; butt-join with cyanoacrylate |
 | 2 | 3 mm clear acrylic or PC rod, 12.9 mm long | Light pipes, over D1 (LAMP) and D2 (PWR). You can print `AEGIS_LightPipe.STL` in clear PETG instead, but it's dimmer |

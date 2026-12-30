@@ -335,13 +335,14 @@ pio device monitor       # serial console; type: status</code></pre>
     <div class="num">5</div>
     <div>
       <h3>Install it on the bike</h3>
-      <p>The bike side is a short harness ending in the mating Deutsch DT06-3S plug. Build it once, and installing takes a screwdriver, a fuse puller and a heat gun:</p>
+      <p>The bike side is a prebuilt harness: a Deutsch DT06-3S plug with red, black and yellow leads about 300 mm long, and a sealed inline 2 A fuse on the red lead. All the crimping is done on the bench. On the bike you make the same splice three times, using a multimeter, wire strippers and a heat gun:</p>
       <ol>
-        <li>Before closing the case, fill the wiring bay with potting compound or RTV silicone so the wires can't flex at the solder pads. Keep it off the USB-C port and BOOT button. Stick the case down with 3M VHB or Dual Lock, at any angle.</li>
-        <li><strong>12V:</strong> plug an add-a-circuit fuse tap with a 2 A fuse into a fuse slot that's only live with the ignition on. Check with a test light first. No wire cutting.</li>
-        <li><strong>GND:</strong> put a ring terminal under the battery's negative bolt or a frame ground bolt.</li>
-        <li><strong>BRAKE:</strong> this is the only splice. Cut the brake light wire, then join both cut ends and the harness's yellow wire with a solder-seal heat-shrink connector. A heat gun melts the solder and seals it in one step. If someone makes a plug-in brake light T-harness for your bike, use that instead.</li>
-        <li>Plug the harness into AEGIS. Avoid insulation-piercing taps (Scotchloks and similar). Vibration and water make them the most common failure in add-on lighting.</li>
+        <li>Before closing the case, fill the wiring bay with potting compound or RTV silicone so the wires can't flex at the solder pads. Keep it off the USB-C port and BOOT button. Stick the case down with 3M VHB or Dual Lock, at any angle. Under the seat is the usual spot.</li>
+        <li>Find the three wires with a multimeter before you cut anything. <strong>12V</strong> reads about 12V with the ignition on and 0V with it off. <strong>BRAKE</strong> reads 0V until you pull the lever or press the pedal, then 12V. <strong>GND</strong> reads close to 0 Ω to the battery's negative terminal.</li>
+        <li>Disconnect the battery's negative terminal.</li>
+        <li>Splice each wire the same way: red to 12V, black to GND, yellow to BRAKE. Cut the bike wire where it has some slack and strip about 8 mm off both cut ends and the harness lead. Twist the harness lead together with one cut end and push them into one side of a solder-seal heat-shrink connector, then push the other cut end into the other side. Heat it with a heat gun until the solder ring flows and the glue seeps out at both ends. A lighter tends to scorch the sleeve before the solder melts. Once it cools, tug each wire. Stagger the three splices a few centimeters apart so they don't stack into one lump.</li>
+        <li>Reconnect the battery and check that the brake light still works from the lever and the pedal. AEGIS isn't plugged in yet, so this shows the splices didn't break the bike's own wiring.</li>
+        <li>Plug the harness into AEGIS until the connector clicks, and zip-tie the harness so the plug doesn't hang off the splices. Don't swap in insulation-piercing taps (Scotchloks and similar). Vibration and water make them the most common failure in add-on lighting. If someone makes a plug-in T-harness for your bike, that works too.</li>
         <li>Turn the ignition on and let the bike sit still for 2 s. Then make at least 3 firm stops in a straight line with the brakes. <code>status</code> should then say <code>calibration: ready</code>.</li>
         <li>Log a few rides with <code>stream on</code> and look over the deceleration data before you rely on it.</li>
       </ol>
