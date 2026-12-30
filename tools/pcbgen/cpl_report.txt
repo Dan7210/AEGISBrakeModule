@@ -4,6 +4,7 @@ C3   C14663    kicad_rot= -90.0 jlc_rot= 270.0 corr=  0 offset=(-0.00,-0.00) res
 D5   C22452    kicad_rot= 180.0 jlc_rot= 180.0 corr=  0 offset=(0.00,0.00) residual=0.500 pads=2
 C18  C13585    kicad_rot= -90.0 jlc_rot= 270.0 corr=  0 offset=(-0.00,-0.00) residual=0.115 pads=2
 C19  C14663    kicad_rot= -90.0 jlc_rot= 270.0 corr=  0 offset=(-0.00,-0.00) residual=0.075 pads=2
+C24  C13585    kicad_rot= -90.0 jlc_rot= 270.0 corr=  0 offset=(0.00,0.00) residual=0.115 pads=2
 R24  C25803    kicad_rot=  90.0 jlc_rot=  90.0 corr=  0 offset=(0.00,0.00) residual=0.075 pads=2
 R25  C25804    kicad_rot=  90.0 jlc_rot=  90.0 corr=  0 offset=(-0.00,0.00) residual=0.075 pads=2
 C16  C14663    kicad_rot=  90.0 jlc_rot=  90.0 corr=  0 offset=(-0.00,0.00) residual=0.075 pads=2

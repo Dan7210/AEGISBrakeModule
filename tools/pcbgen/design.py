@@ -6,7 +6,7 @@ Single source of truth for the schematic generator, the PCB generator and the JL
 BOARD = dict(x0=60.0, y0=60.0, x1=100.0, y1=90.0, r=2.0)
 ANTENNA_KEEPOUT = None                                 # rev 5 has no radio
 LOGO = dict(x=96.4, y=71.2, w=5.0)                     # front-silk AEGIS logo (width mm)
-REV_TEXT = ('rev 5.0', 74.1, 88.3)                    # bottom edge, between J2 and SW1, clear of the logo
+REV_TEXT = ('rev 5.1', 74.1, 88.3)                    # bottom edge, between J2 and SW1, clear of the logo
 
 # ---------------------------------------------------------------- part catalogue
 # key -> (value, footprint, LCSC, MPN, manufacturer). All Basic parts except where noted (Extended).
@@ -68,6 +68,7 @@ part('D5','SS54',{'1':'+12V','2':'VIN_F'},(101.6,40.64),(73.6,62.4,180),
      'Series Schottky for the whole 12V rail: blocks reverse battery and brake-wire back-feed into the 12V input (5A, 40V)')
 part('C18','C_10u50',{'1':'+12V','2':'GND'},(132.08,58.42),(78.35,64.0,-90))
 part('C19','C_100n',{'1':'+12V','2':'GND'},(142.24,58.42),(78.35,67.9,-90))
+part('C24','C_10u50',{'1':'+12V','2':'GND'},(152.4,58.42),(75.75,67.25,-90),'Second 10uF 50V: X5R keeps only ~3-5uF each at 12-14V DC bias (rev 5.1)')
 part('R24','R_100k',{'1':'+12V','2':'VIN_SNS'},(160.02,58.42),(81.3,66.8,90),'Supply sense 100k/10k. Reads 0V when only USB powers the board')
 part('R25','R_10k',{'1':'VIN_SNS','2':'GND'},(170.18,58.42),(86.0,85.6,90))
 part('C16','C_100n',{'1':'VIN_SNS','2':'GND'},(180.34,58.42),(87.6,85.6,90))

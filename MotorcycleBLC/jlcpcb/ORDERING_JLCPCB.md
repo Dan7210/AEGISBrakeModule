@@ -1,4 +1,4 @@
-# Ordering AEGIS rev 5 from JLCPCB (PCB + Economic assembly)
+# Ordering AEGIS rev 5.1 from JLCPCB (PCB + Economic assembly)
 
 This folder has the three files JLCPCB needs:
 
@@ -6,7 +6,7 @@ This folder has the three files JLCPCB needs:
 |---|---|---|
 | `AEGIS_rev5_gerbers.zip` | step 1 | Gerbers (copper, mask, silk, paste, outline) and PTH/NPTH drill, KiCad 10 |
 | `AEGIS_BOM_JLCPCB.csv` | step 3 | Bill of materials: `Comment, Designator, Footprint, LCSC Part #`. 22 lines |
-| `AEGIS_CPL_JLCPCB.csv` | step 3 | Placement file: 47 parts, top side, rotations already corrected for JLC's part models |
+| `AEGIS_CPL_JLCPCB.csv` | step 3 | Placement file: 48 parts, top side, rotations already corrected for JLC's part models |
 
 The harness pads (J1), test pads, mounting holes and the logo are not parts, so they are in neither file. You solder the three bike wires to J1 yourself (see the enclosure README).
 
@@ -72,7 +72,7 @@ Click **NEXT**. JLC shows the bare-board render; click **NEXT** again.
 3. Click **Process BOM & CPL**.
 
 JLC lists every line of the BOM. Check that:
-- **Every line is matched and ticked.** You should see 22 BOM lines and 47 placements.
+- **Every line is matched and ticked.** You should see 22 BOM lines and 48 placements. Rev 5.1 adds C24, a second copy of C18 (C13585), so the line count is unchanged.
 - **No line says "shortage" or "not enough stock".** If one does, stop and swap the part rather than leave it off.
 - **5 lines show "Extended part":** F1, J2, U1 (VN7140AS), U2 (CH32X035) and U8 (MMA8451Q). Each costs about $3.09 to load, per order. That's expected and already in the quote. D3/D4 (SMBJ20CA) are Extended but *Preferred*, so they carry no fee. Everything else is Basic.
 - **The MPN matches the Comment column**, for example SS54 → `C22452` and VN7140ASTR → `C443994`.
@@ -107,7 +107,7 @@ Click **NEXT**.
 ## 5. Quote, customs and checkout
 
 1. **Product description.** Choose something like *Research / Education / DIY → Consumer electronics → Automotive lighting controller*. This is used for customs (HS code).
-2. **Check the quote.** For comparison, JLC quoted rev 2 on Standard assembly at $174.82 and rev 3 on Economic at $120.41, both for 5 boards. Rev 4 (ESP32 + Tokmas accelerometer) was quoted at $79.79 for 5. There should be **no X-ray Inspection line**, and no "processing of this component is difficult" note (that was the ESP32 module). JLC quoted rev 5 at **$54.67 for 5** ($10.93 each) before shipping and tax: PCB $2.00, assembly $52.67 (parts $24.70, Extended-part fees $15.45, setup $8.24, stencil $1.55, SMT $1.37, nitrogen $0.91, placement check $0.45). See `rev5_cost_5boards.pdf` in the repo root.
+2. **Check the quote.** For comparison, JLC quoted rev 2 on Standard assembly at $174.82 and rev 3 on Economic at $120.41, both for 5 boards. Rev 4 (ESP32 + Tokmas accelerometer) was quoted at $79.79 for 5. There should be **no X-ray Inspection line**, and no "processing of this component is difficult" note (that was the ESP32 module). JLC quoted rev 5 at **$54.67 for 5** ($10.93 each) before shipping and tax: PCB $2.00, assembly $52.67 (parts $24.70, Extended-part fees $15.45, setup $8.24, stencil $1.55, SMT $1.37, nitrogen $0.91, placement check $0.45). See `rev5_cost_5boards.pdf` in the repo root. Rev 5.1 adds one placement of a Basic part (C24), which costs a few cents more.
 3. **Save to cart**, then pay. The cheapest shipping is usually Global Standard Direct Line; DHL or FedEx is faster.
 4. **Watch for emails.** JLC may send a **DFM question** (often about the USB connector's shell legs or locating holes) and the **placement confirmation**. Approve the placement within the deadline, or the order waits.
 

@@ -34,11 +34,11 @@
     <dl class="stats">
       <div><dt>Board</dt><dd>40 × 30 mm</dd></div>
       <div><dt>Assembled</dt><dd>$10.93 each</dd></div>
-      <div><dt>Revision</dt><dd>5</dd></div>
+      <div><dt>Revision</dt><dd>5.1</dd></div>
     </dl>
   </div>
   <figure class="hero-img">
-    <img src="img/rev5_hero.webp" alt="Render of the AEGIS rev 5 board: a small green PCB with a USB-C port, lamp driver, voltage regulator, CH32X035 microcontroller and accelerometer, with the AEGIS logo on the right" width="1800" height="1172">
+    <img src="img/rev5_hero.webp" alt="Render of the AEGIS board: a small green PCB with a USB-C port, lamp driver, voltage regulator, CH32X035 microcontroller and accelerometer, with the AEGIS logo on the right" width="1800" height="1172">
   </figure>
 </section>
 
@@ -69,8 +69,8 @@
     </div>
   </div>
   <figure class="wide">
-    <img src="img/rev5_top.webp" alt="Top view of the rev 5 board with the harness pads labeled 12V, GND and BRAKE on the left edge" width="1600" height="1202" loading="lazy">
-    <figcaption>Rev 5 from above. Harness pads on the left, USB-C bottom left, BOOT button at the bottom, status LEDs on the right edge.</figcaption>
+    <img src="img/rev5_top.webp" alt="Top view of the board with the harness pads labeled 12V, GND and BRAKE on the left edge" width="1600" height="1202" loading="lazy">
+    <figcaption>The board from above. Harness pads on the left, USB-C bottom left, BOOT button at the bottom, status LEDs on the right edge.</figcaption>
   </figure>
 </section>
 
@@ -85,14 +85,14 @@
         <h3>Cost of 5 boards</h3>
         <p id="cost-desc">US dollars, before shipping. Rev 1 was hand-soldered. Revs 2–5 are JLCPCB assembly quotes.</p>
       </figcaption>
-      <div class="plot" data-unit="$" data-series='[["Rev 1",205.00,"Hand-soldered"],["Rev 2",174.82,"JLCPCB Standard assembly"],["Rev 3",120.41,"JLCPCB Economic assembly"],["Rev 4",79.79,"JLCPCB Economic assembly"],["Rev 5",54.67,"JLCPCB Economic assembly"]]'></div>
+      <div class="plot" data-unit="$" data-series='[["Rev 1",205.00,"Hand-soldered"],["Rev 2",174.82,"JLCPCB Standard assembly"],["Rev 3",120.41,"JLCPCB Economic assembly"],["Rev 4",79.79,"JLCPCB Economic assembly"],["Rev 5.1",54.67,"JLCPCB Economic assembly"]]'></div>
     </figure>
     <figure class="chart" id="chart-area" aria-describedby="area-desc">
       <figcaption>
         <h3>Board area</h3>
         <p id="area-desc">Square centimeters. Revs 1–3 kept the original 77 × 62 mm outline so they'd fit the first case.</p>
       </figcaption>
-      <div class="plot" data-unit="cm²" data-series='[["Rev 1",47.7,"77 × 62 mm"],["Rev 2",47.7,"77 × 62 mm"],["Rev 3",47.7,"77 × 62 mm"],["Rev 4",19.8,"52 × 38 mm"],["Rev 5",12.0,"40 × 30 mm"]]'></div>
+      <div class="plot" data-unit="cm²" data-series='[["Rev 1",47.7,"77 × 62 mm"],["Rev 2",47.7,"77 × 62 mm"],["Rev 3",47.7,"77 × 62 mm"],["Rev 4",19.8,"52 × 38 mm"],["Rev 5.1",12.0,"40 × 30 mm"]]'></div>
     </figure>
   </div>
 
@@ -165,16 +165,20 @@
     </li>
 
     <li class="rev current">
-      <div class="rev-head"><span class="tag">Rev 5</span><h3>A $0.42 microcontroller</h3><span class="date">December 2026 · current</span></div>
+      <div class="rev-head"><span class="tag">Rev 5.1</span><h3>A $0.42 microcontroller</h3><span class="date">December 2026 · current</span></div>
       <div class="rev-body">
-        <figure><img src="img/rev5_hero.webp" alt="Render of the rev 5 board, 40 by 30 mm, with the AEGIS logo on the right" width="1800" height="1172" loading="lazy"></figure>
+        <figure><img src="img/rev5_hero.webp" alt="Render of the board, 40 by 30 mm, with the AEGIS logo on the right" width="1800" height="1172" loading="lazy"></figure>
         <div>
           <p>The board gets programmed once on the bench and then potted, so it never needed Wi-Fi or Bluetooth. I replaced the ESP32.</p>
           <ul>
             <li>WCH CH32X035G8U6: a $0.42 RISC-V chip in QFN-28. It runs USB without a crystal and has a USB bootloader in ROM, so a blank chip can be flashed over USB-C.</li>
             <li>The buck converter and its inductor became an L78M05 and an XC6206. Both are linear regulators and both are Basic parts. The board draws about 25 mA, so they barely get warm.</li>
             <li>The SMBJ20CA TVS moved to JLC's Preferred listing of the same part, which has no loading fee.</li>
-            <li>The board is 40 × 30 mm, with 22 BOM lines, 47 placements and 5 Extended parts. I compared six cheap USB-flashable chips first (STM32F072, CH32X035, STM32F030 with a CP2102, a bare ESP32-C3, RP2040, STM32F103). The CH32X035 saved about $10 per order, and I ported the firmware to it to confirm USB serial worked before committing.</li>
+            <li>Two 10 µF 50V capacitors on the 12V rail. Ceramic capacitors lose a lot of their capacitance at 12–14V, so each one is really worth about 3 µF.</li>
+            <li>The 5V regulator's tab joins the ground copper solidly instead of through thin spokes, with a ring of vias into the bottom ground layer to carry heat away.</li>
+            <li>A row of ground vias along both sides of the lamp output where it runs on the bottom layer, so the top and bottom ground copper stays tied together across it.</li>
+            <li>A sealed Deutsch DT connector on the harness instead of wiring the board straight to the bike, and potting over the solder pads, so vibration can't crack the joints.</li>
+            <li>The board is 40 × 30 mm, with 22 BOM lines, 48 placements and 5 Extended parts. I compared six cheap USB-flashable chips first (STM32F072, CH32X035, STM32F030 with a CP2102, a bare ESP32-C3, RP2040, STM32F103). The CH32X035 saved about $10 per order, and I ported the firmware to it to confirm USB serial worked before committing.</li>
             <li>The firmware moved from ESP32 FreeRTOS to WCH's Arduino core. The detection code and its tests didn't change.</li>
           </ul>
           <p class="outcome">$54.67 for 5, or $10.93 a board. I haven't built or tested one yet.</p>
@@ -186,16 +190,16 @@
   <div class="compare-wrap">
   <table class="spec compare">
     <caption>Side by side</caption>
-    <thead><tr><th></th><th>Rev 1</th><th>Rev 2</th><th>Rev 3</th><th>Rev 4</th><th>Rev 5</th></tr></thead>
+    <thead><tr><th></th><th>Rev 1</th><th>Rev 2</th><th>Rev 3</th><th>Rev 4</th><th>Rev 5.1</th></tr></thead>
     <tbody>
       <tr><th>MCU</th><td>ESP32-S3-MINI-1</td><td>ESP32-S3-MINI-1</td><td>ESP32-C3-WROOM-02</td><td>ESP32-C3-WROOM-02</td><td>CH32X035G8U6</td></tr>
       <tr><th>Accelerometer</th><td>MC3419</td><td>LIS2DH12 (LGA)</td><td>MMA8452Q</td><td>MMA8451Q</td><td>MMA8451Q</td></tr>
       <tr><th>Lamp switch</th><td>BV1HJ180</td><td>VN7140AS</td><td>VN7140AS</td><td>VN7140AS</td><td>VN7140AS</td></tr>
       <tr><th>Reverse battery</th><td>LTC4365 + FETs</td><td>LM74502 + FETs</td><td>LM74502 + FETs</td><td>SS54 diode</td><td>SS54 diode</td></tr>
       <tr><th>3.3 V supply</th><td>Buck + LDO + mux</td><td>Buck + LDO + mux</td><td>Buck + LDO + mux</td><td>Buck</td><td>78M05 + XC6206</td></tr>
-      <tr><th>Wiring</th><td>Terminal block</td><td>2 terminal blocks</td><td>2 terminal blocks</td><td>Solder pads</td><td>Solder pads</td></tr>
+      <tr><th>Wiring</th><td>Terminal block</td><td>2 terminal blocks</td><td>2 terminal blocks</td><td>Solder pads</td><td>Deutsch DT pigtail</td></tr>
       <tr><th>Board</th><td>77 × 62 mm</td><td>77 × 62 mm</td><td>77 × 62 mm</td><td>52 × 38 mm</td><td>40 × 30 mm</td></tr>
-      <tr><th>BOM lines / placements</th><td>—</td><td>31 / 64</td><td>31 / 67</td><td>25 / 53</td><td>22 / 47</td></tr>
+      <tr><th>BOM lines / placements</th><td>—</td><td>31 / 64</td><td>31 / 67</td><td>25 / 53</td><td>22 / 48</td></tr>
       <tr><th>Extended parts</th><td>—</td><td>14</td><td>15</td><td>8</td><td>5</td></tr>
       <tr><th>Assembly</th><td>By hand</td><td>Standard</td><td>Economic</td><td>Economic</td><td>Economic</td></tr>
       <tr><th>5 boards</th><td>$205.00</td><td>$174.82</td><td>$120.41</td><td>$79.79</td><td>$54.67</td></tr>
@@ -226,7 +230,7 @@
       <tr><th>Missed trigger</th><td>No light during light engine braking, or on an uphill.</td><td>That's the same as a stock bike. The 1.3 m/s² threshold comes from UN R13-H, the UN brake regulation for passenger cars, which requires the brake lights to come on when regen braking slows a car by 1.3 m/s² or more.</td></tr>
       <tr><th>Mounting angle unknown or changed</th><td>The firmware doesn't know which way is forward.</td><td>The lamp is never driven until a few real brake stops have taught it the forward direction. If you remount the board, it notices and learns the new angle.</td></tr>
       <tr><th>Running on USB</th><td>Bench use without the bike supply.</td><td>USB only powers the logic. The firmware won't drive the lamp below 8 V on the 12V rail.</td></tr>
-      <tr><th>Water and vibration</th><td>Corrosion and broken joints.</td><td>A gasketed case with a sealed cable gland, plus conformal coating or potting. The firmware filters out vibration with a 2 Hz low-pass.</td></tr>
+      <tr><th>Water and vibration</th><td>Corrosion and broken joints.</td><td>A gasketed case, a sealed cable gland and a sealed Deutsch DT connector. The wiring bay is potted so the wires can't flex at the solder joints. The firmware filters out vibration with a 2 Hz low-pass.</td></tr>
     </tbody>
   </table>
   </div>
@@ -235,7 +239,7 @@
   <ul class="ticks">
     <li>If the VN7140AS fails shorted, the brake light stays on whenever the ignition is on. The firmware can't tell that apart from you holding the brake. It's obvious from behind the bike, and the brakes still work.</li>
     <li>There's no speed sensor, so a sudden steep downhill can look like braking for up to 15 s.</li>
-    <li>None of this has been tested on a real motorcycle yet. The detection code has only been run against simulated rides, and no rev 5 board has been built.</li>
+    <li>None of this has been tested on a real motorcycle yet. The detection code has only been run against simulated rides, and no rev 5.1 board has been built.</li>
   </ul>
 </section>
 
@@ -273,7 +277,7 @@
         <li>Check stock at <a href="https://jlcpcb.com/parts">jlcpcb.com/parts</a>. The SMBJ20CA <code>C19077576</code> is the one most likely to run out (about 400 were left last time I looked; the backup is <code>C19077577</code>). Also check the MMA8451QR1 <code>C118083</code>, CH32X035G8U6 <code>C7437027</code> and VN7140ASTR <code>C443994</code>.</li>
         <li>Upload <code>AEGIS_rev5_gerbers.zip</code>. Use 2 layers, 1.6 mm thickness and 1 oz copper. Any solder mask color and surface finish works.</li>
         <li>Turn on PCB Assembly, pick Economic and top side, and check Confirm Parts Placement.</li>
-        <li>Upload <code>AEGIS_BOM_JLCPCB.csv</code> and <code>AEGIS_CPL_JLCPCB.csv</code>. You should get 22 lines and 47 placements. F1, J2, U1, U2 and U8 are Extended. If an X-ray line shows up, something's wrong.</li>
+        <li>Upload <code>AEGIS_BOM_JLCPCB.csv</code> and <code>AEGIS_CPL_JLCPCB.csv</code>. You should get 22 lines and 48 placements. F1, J2, U1, U2 and U8 are Extended. If an X-ray line shows up, something's wrong.</li>
         <li>In the placement preview, make sure D5's stripe faces the +12V side and U1, U2 and U8 have pin 1 in the right corner.</li>
       </ol>
       <p><a href="https://github.com/Dan7210/AEGISBrakeModule/blob/main/MotorcycleBLC/jlcpcb/ORDERING_JLCPCB.md">Full ordering guide →</a></p>
@@ -313,7 +317,7 @@ pio device monitor       # serial console; type: status</code></pre>
           <p>Print <code>AEGIS_Base.STL</code> and <code>AEGIS_Lid.STL</code> in ASA. PETG is OK if the case won't sit in direct sun, but PLA will soften. Most installs go under the passenger (pillion) seat, out of the sun and rain. Use 0.2 mm layers, 4 walls, 30 % infill and no supports. Print the base open side up and the lid top side down.</p>
           <ol>
             <li>Melt the 4 M3 heat-set inserts into the lid bosses.</li>
-            <li>Fit the M12 cable gland and locknut. Run three 18 AWG wires through its 3-hole seal and solder them to the pads: red to 12V, black to GND, yellow to BRAKE.</li>
+            <li>Fit the M12 cable gland and locknut. Run three 18 AWG TXL wires through its 3-hole seal and solder them to the pads: red to 12V, black to GND, yellow to BRAKE. Leave about 150 mm outside the gland and crimp a Deutsch DT04-3P connector onto the ends (pin 1 red, 2 black, 3 yellow).</li>
             <li>Screw the board down with 2 M2 × 6 self-tapping screws.</li>
             <li>Glue two 3 mm clear rods into the lid, flush with the top, as light pipes.</li>
             <li>Lay about 170 mm of 1.5 mm silicone cord in the groove, screw the lid on with 4 M3 × 8 screws, then tighten the gland.</li>
@@ -331,9 +335,13 @@ pio device monitor       # serial console; type: status</code></pre>
     <div class="num">5</div>
     <div>
       <h3>Install it on the bike</h3>
+      <p>The bike side is a short harness ending in the mating Deutsch DT06-3S plug. Build it once, and installing takes a screwdriver, a fuse puller and a heat gun:</p>
       <ol>
-        <li>Brush conformal coating on the board, keeping it off the USB-C port and BOOT button. Stick the case down with 3M VHB or Dual Lock, at any angle.</li>
-        <li>Connect 12V to a wire that's only live with the ignition on, GND to ground, and BRAKE to the brake light wire.</li>
+        <li>Before closing the case, fill the wiring bay with potting compound or RTV silicone so the wires can't flex at the solder pads. Keep it off the USB-C port and BOOT button. Stick the case down with 3M VHB or Dual Lock, at any angle.</li>
+        <li><strong>12V:</strong> plug an add-a-circuit fuse tap with a 2 A fuse into a fuse slot that's only live with the ignition on. Check with a test light first. No wire cutting.</li>
+        <li><strong>GND:</strong> put a ring terminal under the battery's negative bolt or a frame ground bolt.</li>
+        <li><strong>BRAKE:</strong> this is the only splice. Cut the brake light wire, then join both cut ends and the harness's yellow wire with a solder-seal heat-shrink connector. A heat gun melts the solder and seals it in one step. If someone makes a plug-in brake light T-harness for your bike, use that instead.</li>
+        <li>Plug the harness into AEGIS. Avoid insulation-piercing taps (Scotchloks and similar). Vibration and water make them the most common failure in add-on lighting.</li>
         <li>Turn the ignition on and let the bike sit still for 2 s. Then make at least 3 firm stops in a straight line with the brakes. <code>status</code> should then say <code>calibration: ready</code>.</li>
         <li>Log a few rides with <code>stream on</code> and look over the deceleration data before you rely on it.</li>
       </ol>
@@ -342,7 +350,7 @@ pio device monitor       # serial console; type: status</code></pre>
 
   <figure class="wide">
     <img src="img/case_closed.webp" alt="Render of the closed case with the cable gland and three wires coming out of the end, and the two light pipes in the lid" width="1600" height="950" loading="lazy">
-    <figcaption>The closed rev 5 case: 63.5 × 43 × 23.6 mm, with a gasket and a cable gland.</figcaption>
+    <figcaption>The closed case: 63.5 × 43 × 23.6 mm, with a gasket and a cable gland.</figcaption>
   </figure>
 </section>
 

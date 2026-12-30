@@ -36,6 +36,7 @@ c18 = pad('C18', '1'); seg(XY(c18), (c18[0], BY), 1.0, n12)
 path([(TX, BY), (TX, u5[1])], 1.0, n12)
 seg(XY(u8), (TX, u8[1]), 0.8, n12); seg(XY(u5), (TX, u5[1]), 0.8, n12)
 c19 = pad('C19', '1'); seg(XY(c19), (TX, c19[1]), 0.5, n12)
+c24 = pad('C24', '1'); seg(XY(c24), (c24[0], BY), 1.0, n12)     # straight up into the SS54 cathode pad
 r24 = pad('R24', '1'); seg(XY(r24), (TX, r24[1]), 0.4, n12)
 # BRAKE: U1 OUT (6,7, between the VCC pins) -> 2 vias -> B.Cu -> J1.3 ; TVS D4.1 on F.Cu to J1.3
 nb = u6[2]; j3 = pad('J1', '3'); d4 = pad('D4', '1')
